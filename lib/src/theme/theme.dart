@@ -24,13 +24,18 @@ ThemeData appTheme() => ThemeData(
 
       scaffoldBackgroundColor: AppColors.bgDefault,
 
+      /// Keep the divider (e.g. the TabBar line under the tabs) the same
+      /// dark color it had before the dark theme: the light-brightness
+      /// default. Brightness.dark would otherwise flip it to white.
+      dividerColor: const Color(0x1F000000),
+
       iconTheme: const IconThemeData(color: AppColors.primary),
 
       appBarTheme: const AppBarTheme(
         centerTitle: true,
         elevation: 0,
         systemOverlayStyle: SystemUiOverlayStyle.light,
-        backgroundColor: AppColors.bgPaper,
+        backgroundColor: AppColors.primary,
       ),
 
       /// text theme
