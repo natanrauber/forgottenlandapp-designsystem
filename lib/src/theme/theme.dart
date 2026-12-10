@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'colors.dart';
 
 ThemeData appTheme() => ThemeData(
-      brightness: Brightness.light,
+      brightness: Brightness.dark,
 
       fontFamily: 'MartianMono',
 
@@ -15,14 +15,15 @@ ThemeData appTheme() => ThemeData(
         secondary: AppColors.yellow,
         surface: AppColors.bgDefault,
         error: AppColors.red,
-        onPrimary: Colors.white,
-        onSecondary: Colors.white,
-        onSurface: Colors.black,
+        onPrimary: AppColors.bgDefault,
+        onSecondary: AppColors.bgDefault,
+        onSurface: AppColors.textPrimary,
         onError: Colors.white,
-        brightness: Brightness.light,
+        brightness: Brightness.dark,
       ),
 
       scaffoldBackgroundColor: AppColors.bgDefault,
+
 
       iconTheme: const IconThemeData(color: AppColors.primary),
 
@@ -92,12 +93,21 @@ ThemeData appTheme() => ThemeData(
 
       /// dialog theme
       dialogTheme: DialogTheme(
-        backgroundColor: AppColors.primary,
+        backgroundColor: AppColors.bgPaper,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
 
       dividerTheme: const DividerThemeData(
         thickness: 1,
         color: AppColors.bgPaper,
+      ),
+
+      /// Pin the TabBar divider (the line under the tabs) to the dark color
+      /// it had before the dark theme. The TabBar divider reads
+      /// TabBarTheme.dividerColor and falls back to the Material 3
+      /// outlineVariant default — not ThemeData.dividerColor — so the
+      /// brightness flip to dark had turned it white.
+      tabBarTheme: const TabBarThemeData(
+        dividerColor: Color(0x1F000000),
       ),
     );
