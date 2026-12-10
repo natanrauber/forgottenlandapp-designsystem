@@ -18,37 +18,41 @@ class PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MouseRegion(
-        cursor: SystemMouseCursors.click,
+        cursor: isLoading ? SystemMouseCursors.basic : SystemMouseCursors.click,
         child: GestureDetector(
           onTap: () {
+            if (isLoading) return;
             dismissKeyboard(context);
             onTap?.call();
           },
-          child: Container(
-            height: 50,
-            decoration: BoxDecoration(
-              color: color ?? AppColors.primary,
-              borderRadius: BorderRadius.circular(8),
+          child: Opacity(
+            opacity: isLoading ? 0.6 : 1.0,
+            child: Container(
+              height: 50,
+              decoration: BoxDecoration(
+                color: color ?? AppColors.primary,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              alignment: Alignment.center,
+              child: isLoading
+                  ? const SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 3,
+                        color: AppColors.bgDefault,
+                      ),
+                    )
+                  : Text(
+                      text,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        height: 1,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.bgDefault,
+                      ),
+                    ),
             ),
-            alignment: Alignment.center,
-            child: isLoading
-                ? const SizedBox(
-                    height: 20,
-                    width: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 3,
-                      color: AppColors.bgDefault,
-                    ),
-                  )
-                : Text(
-                    text,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      height: 1,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.bgDefault,
-                    ),
-                  ),
           ),
         ),
       );
