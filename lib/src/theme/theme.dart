@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'colors.dart';
 
 ThemeData appTheme() => ThemeData(
-      brightness: Brightness.light,
+      brightness: Brightness.dark,
 
       fontFamily: 'MartianMono',
 
@@ -15,11 +15,11 @@ ThemeData appTheme() => ThemeData(
         secondary: AppColors.yellow,
         surface: AppColors.bgDefault,
         error: AppColors.red,
-        onPrimary: Colors.white,
-        onSecondary: Colors.white,
-        onSurface: Colors.black,
+        onPrimary: AppColors.bgDefault,
+        onSecondary: AppColors.bgDefault,
+        onSurface: AppColors.textPrimary,
         onError: Colors.white,
-        brightness: Brightness.light,
+        brightness: Brightness.dark,
       ),
 
       scaffoldBackgroundColor: AppColors.bgDefault,
@@ -30,7 +30,7 @@ ThemeData appTheme() => ThemeData(
         centerTitle: true,
         elevation: 0,
         systemOverlayStyle: SystemUiOverlayStyle.light,
-        backgroundColor: AppColors.primary,
+        backgroundColor: AppColors.bgPaper,
       ),
 
       /// text theme
@@ -92,7 +92,7 @@ ThemeData appTheme() => ThemeData(
 
       /// dialog theme
       dialogTheme: DialogTheme(
-        backgroundColor: AppColors.primary,
+        backgroundColor: AppColors.bgPaper,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
 
