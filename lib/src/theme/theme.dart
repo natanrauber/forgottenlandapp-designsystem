@@ -24,10 +24,6 @@ ThemeData appTheme() => ThemeData(
 
       scaffoldBackgroundColor: AppColors.bgDefault,
 
-      /// Keep the divider (e.g. the TabBar line under the tabs) the same
-      /// dark color it had before the dark theme: the light-brightness
-      /// default. Brightness.dark would otherwise flip it to white.
-      dividerColor: const Color(0x1F000000),
 
       iconTheme: const IconThemeData(color: AppColors.primary),
 
@@ -104,5 +100,14 @@ ThemeData appTheme() => ThemeData(
       dividerTheme: const DividerThemeData(
         thickness: 1,
         color: AppColors.bgPaper,
+      ),
+
+      /// Pin the TabBar divider (the line under the tabs) to the dark color
+      /// it had before the dark theme. The TabBar divider reads
+      /// TabBarTheme.dividerColor and falls back to the Material 3
+      /// outlineVariant default — not ThemeData.dividerColor — so the
+      /// brightness flip to dark had turned it white.
+      tabBarTheme: const TabBarThemeData(
+        dividerColor: Color(0x1F000000),
       ),
     );
