@@ -43,6 +43,12 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
   final FocusNode focusNode = FocusNode();
 
   @override
+  void dispose() {
+    focusNode.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => MouseRegion(
         cursor: widget.enabled && !widget.loading ? SystemMouseCursors.click : MouseCursor.defer,
         child: GestureDetector(
