@@ -7,6 +7,12 @@ class AppColors {
   static const Color yellow = Color(0xFFF4B400);
   static const Color lightBlue = Color(0xFF5FF7F7);
 
+  /// Semantic colors: use intent, not hue, so a status reads the same
+  /// everywhere it appears.
+  static const Color success = green;
+  static const Color danger = red;
+  static const Color warning = yellow;
+
   static const Color grey1 = Color(0XFFFAFAFA); // FAFAFA
   static const Color grey2 = Color(0XFFD1D1D1); // D1D1D1
   static const Color grey3 = Color(0XFF5F5F5F); // F5F5F5

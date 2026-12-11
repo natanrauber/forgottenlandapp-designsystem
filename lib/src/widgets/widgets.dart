@@ -7,3 +7,4 @@ export './others/better_text.dart';
 export './others/clickable_container.dart';
 export './others/error_builder.dart';
 export './others/shimmer_loading.dart';
+export './others/status_badge.dart';
