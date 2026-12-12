@@ -44,31 +44,21 @@ class CustomTextField extends StatelessWidget {
   final bool loading;
 
   @override
-  Widget build(BuildContext context) => Stack(
-        alignment: Alignment.centerRight,
-        children: <Widget>[
-          //
-          Focus(
-            child: TextFormField(
-              enabled: enabled && !loading,
-              controller: controller,
-              obscureText: obscureText,
-              decoration: _decoration,
-              keyboardType: keyboardType,
-              style: _textStyle,
-              inputFormatters: formatters,
-              validator: validator,
-              autovalidateMode: AutovalidateMode.onUserInteraction,
-              onChanged: onChanged,
-              onSaved: onSaved,
-              onEditingComplete: onEditingComplete,
-            ),
-          ),
-
-          if (suffixIcon != null && !loading) suffixIcon!,
-
-          if (loading) _loading(),
-        ],
+  Widget build(BuildContext context) => Focus(
+        child: TextFormField(
+          enabled: enabled && !loading,
+          controller: controller,
+          obscureText: obscureText,
+          decoration: _decoration,
+          keyboardType: keyboardType,
+          style: _textStyle,
+          inputFormatters: formatters,
+          validator: validator,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          onChanged: onChanged,
+          onSaved: onSaved,
+          onEditingComplete: onEditingComplete,
+        ),
       );
 
   Color get _color => enabled && !loading ? AppColors.textPrimary : AppColors.textSecondary;
@@ -90,12 +80,14 @@ class CustomTextField extends StatelessWidget {
         ),
         prefixText: prefixText,
         prefixStyle: _textStyle,
+        // Native suffixIcon reserves horizontal space in the decoration,
+        // so typed text stops before the icon instead of running under it.
+        suffixIcon: loading ? _loading() : suffixIcon,
       );
 
-  Widget _loading() => Container(
-        margin: const EdgeInsets.only(right: 12),
-        alignment: Alignment.centerRight,
-        child: const SizedBox(
+  Widget _loading() => const Padding(
+        padding: EdgeInsets.only(right: 12),
+        child: SizedBox(
           height: 14,
           width: 14,
           child: CircularProgressIndicator(
