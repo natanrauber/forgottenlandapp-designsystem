@@ -55,8 +55,11 @@ class _LiveDotState extends State<LiveDot> with SingleTickerProviderStateMixin {
         shape: BoxShape.circle,
       ),
     );
-    if (!widget.animated) return body;
-    return FadeTransition(opacity: _controller, child: body);
+    // Decoration only: the containing row announces online status.
+    if (!widget.animated) return ExcludeSemantics(child: body);
+    return ExcludeSemantics(
+      child: FadeTransition(opacity: _controller, child: body),
+    );
   }
 
   @override
