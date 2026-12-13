@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../analytics/ds_analytics.dart';
-import '../../theme/colors.dart';
 import '../../theme/tokens.dart';
 
 /// One option of an [AppSegmentedControl].
@@ -28,8 +27,8 @@ class AppSegment<T> {
 }
 
 /// iOS-style segmented control (Phase D, 2026-12-13): a solid
-/// [AppColors.segmentedTrack] track with a solid
-/// [AppColors.segmentedThumb] pill under the selected segment. Surfaces
+/// segmentedTrack token track with a solid
+/// segmentedThumb token pill under the selected segment. Surfaces
 /// stay opaque — no translucent/blurred effect (decided 2026-12-13).
 ///
 /// Use it for mutually exclusive filters with few, short options
@@ -149,9 +148,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
       Scrollable.ensureVisible(
         segmentContext,
         alignment: 0.5,
-        duration: MediaQuery.of(context).disableAnimations
-            ? Duration.zero
-            : const Duration(milliseconds: 200),
+        duration: AppMotion.durationFor(context, const Duration(milliseconds: 200)),
         curve: Curves.easeOut,
       );
     });
@@ -217,12 +214,12 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
     );
 
     final Widget track = Container(
-      height: 48,
+      constraints: const BoxConstraints(minHeight: 48),
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
-        color: AppColors.segmentedTrack,
+        color: context.colors.segmentedTrack,
         borderRadius: BorderRadius.circular(AppRadius.iosGrouped),
-        border: Border.all(color: AppColors.separator),
+        border: Border.all(color: context.colors.separator),
       ),
       child: widget.isScrollable
           ? SingleChildScrollView(
@@ -250,20 +247,19 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
   Widget _segment(BuildContext context, int index) {
     final AppSegment<T> segment = widget.segments[index];
     final bool selected = segment.value == widget.selected;
-    final Duration duration = MediaQuery.of(context).disableAnimations
-        ? Duration.zero
-        : const Duration(milliseconds: 200);
+    final Duration duration =
+        AppMotion.durationFor(context, const Duration(milliseconds: 200));
 
     final Widget content = AnimatedContainer(
       duration: duration,
       curve: Curves.easeOut,
-      height: 44,
-      constraints: widget.isScrollable
-          ? BoxConstraints(minWidth: widget.minSegmentWidth)
-          : null,
+      constraints: BoxConstraints(
+        minHeight: 44,
+        minWidth: widget.isScrollable ? widget.minSegmentWidth : 0,
+      ),
       padding: const EdgeInsets.symmetric(horizontal: 14),
       decoration: BoxDecoration(
-        color: selected ? AppColors.segmentedThumb : Colors.transparent,
+        color: selected ? context.colors.segmentedThumb : Colors.transparent,
         borderRadius: BorderRadius.circular(AppRadius.md),
       ),
       alignment: Alignment.center,
@@ -276,8 +272,8 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
               segment.icon,
               size: AppIconSize.md,
               color: selected
-                  ? AppColors.textPrimary
-                  : AppColors.textSecondary,
+                  ? context.colors.textPrimary
+                  : context.colors.textSecondary,
             ),
             const SizedBox(width: AppSpacing.legacy6),
           ],
@@ -291,8 +287,8 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
                 // Selected reads by weight + pill, not color alone.
                 fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
                 color: selected
-                    ? AppColors.textPrimary
-                    : AppColors.textSecondary,
+                    ? context.colors.textPrimary
+                    : context.colors.textSecondary,
               ),
             ),
           ),
@@ -315,9 +311,10 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
             focusNode: _focusNodes[index],
             onTap: _interactive ? () => _select(index) : null,
             borderRadius: BorderRadius.circular(AppRadius.md),
-            hoverColor: AppColors.bgHover,
-            focusColor: AppColors.bgHover,
-            splashColor: AppColors.bgHover,
+            hoverColor: context.colors.bgHover,
+            // Visible keyboard focus, distinct from hover (Phase E).
+            focusColor: context.colors.focusRing.withValues(alpha: 0.18),
+            splashColor: context.colors.bgHover,
             highlightColor: Colors.transparent,
             mouseCursor: _interactive
                 ? SystemMouseCursors.click

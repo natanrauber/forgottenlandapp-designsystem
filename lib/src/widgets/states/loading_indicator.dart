@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../theme/colors.dart';
+import '../../theme/tokens.dart';
 
 /// The app's loading spinner, centralized from 14 identical call sites.
 /// Default color matches the dominant pattern
@@ -19,7 +19,7 @@ class LoadingIndicator extends StatelessWidget {
         label: 'Loading',
         liveRegion: true,
         child: CircularProgressIndicator(
-          color: color ?? AppColors.textSecondary.withValues(alpha: 0.5),
+          color: color ?? context.colors.textSecondary.withValues(alpha: 0.5),
         ),
       );
 }

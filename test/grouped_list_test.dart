@@ -58,7 +58,7 @@ void main() {
     // One hairline per row except the last.
     final int separators = tester
         .widgetList<Container>(find.byType(Container))
-        .where((Container c) => c.color == AppColors.separator)
+        .where((Container c) => c.color == AppThemeTokens.light.separator)
         .length;
     expect(separators, 2);
   });

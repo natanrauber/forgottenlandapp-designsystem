@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../theme/colors.dart';
 import '../../theme/tokens.dart';
 
 /// Shared sizing math for filter fields (Phase D, 2026-12-13).
@@ -39,7 +38,7 @@ abstract final class FilterBarMetrics {
 
 /// Filter-bar scaffold (Phase D, 2026-12-13): the shell the events,
 /// highscores, online and bazaar filter bars each hand-rolled — an
-/// opaque [AppColors.bgDefault] container (no translucent/blurred
+/// opaque bgDefault token container (no translucent/blurred
 /// sticky bar, decided 2026-12-13), an optional full-width [header]
 /// (segmented control), a horizontally scrolling row of dropdown
 /// [fields] with an optional fixed [trailing] action (info / more
@@ -57,7 +56,8 @@ class FilterBar extends StatelessWidget {
     this.header,
     this.below = const <Widget>[],
     this.trailing,
-    this.backgroundColor = AppColors.bgDefault,
+    this.backgroundColor,
+    this.useThemedBackground = false,
     this.horizontalPadding = 16,
     this.topSpacing = 11,
     this.bottomSpacing = 12,
@@ -80,8 +80,13 @@ class FilterBar extends StatelessWidget {
   /// "more filters" button); it does not scroll with the fields.
   final Widget? trailing;
 
-  /// Bar surface. Null = no surface (bazaar sits directly on the page).
+  /// Bar surface. Null = no surface (bazaar sits directly on the page),
+  /// unless [useThemedBackground] is set.
   final Color? backgroundColor;
+
+  /// Use the themed bgDefault token as the bar surface (Phase E:
+  /// light/dark aware). Takes precedence over [backgroundColor].
+  final bool useThemedBackground;
 
   final double horizontalPadding;
   final double topSpacing;
@@ -95,10 +100,12 @@ class FilterBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        decoration: backgroundColor == null
+        decoration: !useThemedBackground && backgroundColor == null
             ? null
             : BoxDecoration(
-                color: backgroundColor,
+                color: useThemedBackground
+                    ? context.colors.bgDefault
+                    : backgroundColor,
                 borderRadius: BorderRadius.circular(AppRadius.md),
               ),
         child: Column(
@@ -114,7 +121,11 @@ class FilterBar extends StatelessWidget {
               SizedBox(height: headerSpacing),
             if (fields.isNotEmpty)
               SizedBox(
-                height: rowHeight,
+                // Grow with text scaling so field labels never clip.
+                height: rowHeight *
+                    MediaQuery.textScalerOf(context)
+                        .scale(1)
+                        .clamp(1.0, 1.6),
                 child: Row(
                   children: <Widget>[
                     Expanded(
