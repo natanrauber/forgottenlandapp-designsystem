@@ -76,7 +76,9 @@ void main() {
     expect(EventStyle.colorFor('advancement', AppThemeTokens.light),
         AppThemeTokens.light.success);
     expect(EventStyle.colorFor('regression', AppThemeTokens.light),
-        AppThemeTokens.light.warning);
+        AppThemeTokens.light.danger);
+    expect(EventStyle.textColorFor('regression', AppThemeTokens.light),
+        AppThemeTokens.light.dangerText);
   });
 
   testWidgets('context.colors follows theme brightness',

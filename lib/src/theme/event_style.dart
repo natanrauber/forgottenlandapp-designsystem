@@ -10,7 +10,8 @@ import 'tokens.dart';
 ///
 /// * advancement: green + rising trend
 /// * death: red + skull
-/// * regression: yellow + falling trend
+/// * regression: red + falling trend (same color as death — a level
+///   down only happens by dying, so it shares the danger semantic)
 class EventStyle {
   /// The color for an event [type]. Unknown types fall back to secondary text.
   static Color colorFor(
@@ -21,17 +22,17 @@ class EventStyle {
       case 'advancement':
         return tokens.success;
       case 'death':
-        return tokens.danger;
       case 'regression':
-        return tokens.warning;
+        return tokens.danger;
       default:
         return tokens.textSecondary;
     }
   }
 
   /// The color for small text naming an event [type]. Same as [colorFor]
-  /// except death, whose red fails AA contrast as text on bgPaper
-  /// (3.75:1) and uses the dangerText token (6.73:1) instead. Icons,
+  /// except death/regression, whose red fails AA contrast as text on
+  /// bgPaper (3.75:1) and uses the dangerText token (6.73:1) instead.
+  /// Icons,
   /// badges and accent bars keep [colorFor]. Pass `context.colors` so
   /// light mode gets its own audited values; the default keeps the
   /// dark palette for non-widget callers.
@@ -39,7 +40,9 @@ class EventStyle {
     String? type, [
     AppThemeTokens tokens = AppThemeTokens.dark,
   ]) =>
-      type == 'death' ? tokens.dangerText : colorFor(type, tokens);
+      type == 'death' || type == 'regression'
+          ? tokens.dangerText
+          : colorFor(type, tokens);
 
   /// The icon for an event [type]. Unknown types fall back to a plain dot.
   static IconData iconFor(String? type) {
