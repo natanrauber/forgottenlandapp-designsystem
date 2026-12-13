@@ -20,6 +20,9 @@ void main() {
     expect(_contrast(AppColors.danger, AppColors.bgPaper), lessThan(4.5));
     expect(EventStyle.textColorFor('death'), AppColors.dangerText);
     expect(EventStyle.colorFor('death'), AppColors.danger);
+    // Level down shares the death color (it only happens by dying).
+    expect(EventStyle.colorFor('regression'), AppColors.danger);
+    expect(EventStyle.textColorFor('regression'), AppColors.dangerText);
     expect(EventStyle.textColorFor('advancement'), AppColors.success);
   });
 
