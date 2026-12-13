@@ -22,6 +22,12 @@ class AppColors {
   /// Hairline separator on dark grouped surfaces (white at 10%).
   static const Color separator = Color(0x1AFFFFFF);
 
+  /// Segmented control surfaces (Phase D): solid iOS-style track and
+  /// selected thumb, opaque on both [bgDefault] and [bgPaper]. No
+  /// translucent/blurred variant exists by decision (2026-12-13).
+  static const Color segmentedTrack = bgPaper;
+  static const Color segmentedThumb = Color(0xFF3A3A3C);
+
   static const Color grey1 = Color(0XFFFAFAFA); // FAFAFA
   static const Color grey2 = Color(0XFFD1D1D1); // D1D1D1
   static const Color grey3 = Color(0XFF5F5F5F); // 5F5F5F

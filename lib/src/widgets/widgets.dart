@@ -1,4 +1,7 @@
 export './buttons/buttons.widget.dart';
+export './controls/app_sheet.dart';
+export './controls/filter_bar.dart';
+export './controls/segmented_control.dart';
 export './fields/custom_dropdown.widget.dart';
 export './fields/custom_text_field.widget.dart';
 export './images/svg_image.dart';
