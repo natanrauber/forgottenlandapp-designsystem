@@ -4,6 +4,7 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import '../../analytics/ds_analytics.dart';
 import '../../theme/colors.dart';
 import '../../theme/theme.dart';
 import '../../utils/dismiss_keyboard.dart';
@@ -21,6 +22,7 @@ class CustomDropdown<T> extends StatefulWidget {
     this.validator,
     this.popupItemBuilder,
     this.loading = false,
+    this.analyticsLabel,
   });
 
   final bool enabled;
@@ -35,6 +37,11 @@ class CustomDropdown<T> extends StatefulWidget {
   final Widget Function(BuildContext, T?, bool)? popupItemBuilder;
   final bool loading;
 
+  /// Distinguishes this instance in `component_select` events.
+  /// Defaults to [labelText]. The selected value is sent sanitized;
+  /// only use for non-personal option sets (worlds, categories, types).
+  final String? analyticsLabel;
+
   @override
   State<CustomDropdown<T>> createState() => _CustomDropdownState<T>();
 }
@@ -44,7 +51,9 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
 
   @override
   Widget build(BuildContext context) => MouseRegion(
-        cursor: widget.enabled && !widget.loading ? SystemMouseCursors.click : MouseCursor.defer,
+        cursor: widget.enabled && !widget.loading
+            ? SystemMouseCursors.click
+            : MouseCursor.defer,
         child: GestureDetector(
           onTap: () => dismissKeyboard(context),
           child: Stack(
@@ -78,7 +87,20 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
                   searchFieldProps: _searchFieldProps,
                   emptyBuilder: _emptyBuilder,
                 ),
-                onChanged: widget.onChanged,
+                onChanged: (T? value) {
+                  final String? label =
+                      widget.analyticsLabel ?? widget.labelText;
+                  if (label != null) {
+                    DsAnalytics.log('select',
+                        component: 'dropdown',
+                        label: label,
+                        extra: <String, Object>{
+                          'value': DsAnalytics.sanitize(
+                              widget.itemAsString?.call(value) ?? '$value'),
+                        });
+                  }
+                  widget.onChanged?.call(value);
+                },
                 onSaved: widget.onSaved,
                 validator: widget.validator,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
@@ -116,7 +138,9 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
         floatingLabelStyle: TextStyle(
           fontSize: 14,
           height: 1,
-          color: widget.enabled ? AppColors.primary : AppColors.textSecondary.withValues(alpha: 0.5),
+          color: widget.enabled
+              ? AppColors.primary
+              : AppColors.textSecondary.withValues(alpha: 0.5),
         ),
       );
 
@@ -156,21 +180,24 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
         ),
       );
 
-  Widget Function(BuildContext context, T? value, bool enabled) get _popupItemBuilder =>
-      widget.popupItemBuilder ??
-      (BuildContext context, T? value, bool enabled) => Padding(
-            padding: const EdgeInsets.symmetric(
-              vertical: 8,
-              horizontal: 25,
-            ),
-            child: Text(
-              value.toString(),
-              style: TextStyle(
-                fontSize: 14,
-                color: value == widget.selectedItem ? AppColors.primary : AppColors.textPrimary,
-              ),
-            ),
-          );
+  Widget Function(BuildContext context, T? value, bool enabled)
+      get _popupItemBuilder =>
+          widget.popupItemBuilder ??
+          (BuildContext context, T? value, bool enabled) => Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 8,
+                  horizontal: 25,
+                ),
+                child: Text(
+                  value.toString(),
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: value == widget.selectedItem
+                        ? AppColors.primary
+                        : AppColors.textPrimary,
+                  ),
+                ),
+              );
 
   TextFieldProps get _searchFieldProps => TextFieldProps(
         cursorColor: Colors.white,
@@ -188,8 +215,9 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
         ),
       );
 
-  Padding Function(BuildContext context, String? searchEntry) get _emptyBuilder =>
-      (BuildContext context, String? searchEntry) => Padding(
+  Padding Function(BuildContext context, String? searchEntry)
+      get _emptyBuilder => (BuildContext context, String? searchEntry) =>
+          Padding(
             padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 25),
             child: Text(
               'No data found',
@@ -203,9 +231,13 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
     if (filter == null || filter == '') return true;
 
     /// string
-    if (element is String && element.toLowerCase().contains(filter.toLowerCase())) {
+    if (element is String &&
+        element.toLowerCase().contains(filter.toLowerCase())) {
       return true;
-    } else if (element.toString().toLowerCase().contains(filter.toLowerCase())) {
+    } else if (element
+        .toString()
+        .toLowerCase()
+        .contains(filter.toLowerCase())) {
       return true;
     }
 
