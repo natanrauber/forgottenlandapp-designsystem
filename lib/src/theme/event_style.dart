@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import 'colors.dart';
 
@@ -30,13 +30,13 @@ class EventStyle {
   static IconData iconFor(String? type) {
     switch (type) {
       case 'advancement':
-        return FontAwesomeIcons.arrowTrendUp;
+        return MdiIcons.trendingUp;
       case 'death':
-        return FontAwesomeIcons.skull;
+        return MdiIcons.skull;
       case 'regression':
-        return FontAwesomeIcons.arrowTrendDown;
+        return MdiIcons.trendingDown;
       default:
-        return FontAwesomeIcons.circle;
+        return MdiIcons.circle;
     }
   }
 }
