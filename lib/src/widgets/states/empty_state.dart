@@ -17,20 +17,23 @@ class EmptyState extends StatelessWidget {
   final String message;
 
   @override
-  Widget build(BuildContext context) => Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          if (leading != null) ...<Widget>[
-            leading!,
-            const SizedBox(width: AppSpacing.legacy10),
-          ],
-          Text(
-            message,
-            style: const TextStyle(
-              fontSize: AppTypography.bodySmall,
-              color: AppColors.textSecondary,
+  Widget build(BuildContext context) => Semantics(
+        liveRegion: true,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            if (leading != null) ...<Widget>[
+              leading!,
+              const SizedBox(width: AppSpacing.legacy10),
+            ],
+            Text(
+              message,
+              style: const TextStyle(
+                fontSize: AppTypography.bodySmall,
+                color: AppColors.textSecondary,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       );
 }

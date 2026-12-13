@@ -32,17 +32,20 @@ class SectionHeader extends StatelessWidget {
     if (onTap != null) {
       text = InkWell(onTap: onTap, child: text);
     }
-    return Container(
-      height: 22,
-      padding: const EdgeInsets.only(left: AppSpacing.legacy3),
-      child: trailing == null
-          ? text
-          : Row(
-              children: <Widget>[
-                Expanded(child: text),
-                trailing!,
-              ],
-            ),
+    return Semantics(
+      header: true,
+      child: Container(
+        height: 22,
+        padding: const EdgeInsets.only(left: AppSpacing.legacy3),
+        child: trailing == null
+            ? text
+            : Row(
+                children: <Widget>[
+                  Expanded(child: text),
+                  trailing!,
+                ],
+              ),
+      ),
     );
   }
 }

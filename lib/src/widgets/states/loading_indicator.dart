@@ -15,7 +15,11 @@ class LoadingIndicator extends StatelessWidget {
   final Color? color;
 
   @override
-  Widget build(BuildContext context) => CircularProgressIndicator(
-        color: color ?? AppColors.textSecondary.withValues(alpha: 0.5),
+  Widget build(BuildContext context) => Semantics(
+        label: 'Loading',
+        liveRegion: true,
+        child: CircularProgressIndicator(
+          color: color ?? AppColors.textSecondary.withValues(alpha: 0.5),
+        ),
       );
 }
