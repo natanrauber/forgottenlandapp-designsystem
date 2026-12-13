@@ -88,7 +88,7 @@ class AppIconSize {
 /// darkened where the stock value fails AA small text: primary/link
 /// systemBlue #007AFF -> #0066D6 (5.42 / 4.86), success systemGreen
 /// -> #1C7C34 (5.27), danger systemRed -> #D70015 (5.38), warning/
-/// orange systemOrange -> #B25000 (5.20). The legacy darkened-amber
+/// orange systemOrange -> #C93400 (5.28; redder iOS orange, less brown). The legacy darkened-amber
 /// primary #8A5A00 read as light brown on light surfaces and was
 /// retired 2026-12-13; brand yellow #FFD54F stays only as the solid
 /// header fill via [brand]/[onBrand], never text on light surfaces.
@@ -188,9 +188,9 @@ class AppThemeTokens {
     success: Color(0xFF1C7C34),
     danger: Color(0xFFD70015),
     dangerText: Color(0xFFD70015),
-    warning: Color(0xFFB25000),
+    warning: Color(0xFFC93400),
     info: Color(0xFF00696D),
-    orangeText: Color(0xFFB25000),
+    orangeText: Color(0xFFC93400),
     dragHandle: Color(0xFFC7C7CC),
     inputBorder: Color(0xFFD1D1D6),
   );
