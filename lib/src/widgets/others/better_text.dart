@@ -43,7 +43,9 @@ Map<String, Map<String, dynamic>> _tags = <String, Map<String, dynamic>>{
   },
   '<red>': <String, dynamic>{
     'regex': '<red>(.*?)<red>',
-    'style': const TextStyle(color: AppColors.red, decorationColor: AppColors.red),
+    // Text token: AppColors.red is 3.75:1 on bgPaper (fails AA for
+    // small text); dangerText is the same hue at 6.73:1.
+    'style': const TextStyle(color: AppColors.dangerText, decorationColor: AppColors.dangerText),
   },
   '<white>': <String, dynamic>{
     'regex': '<white>(.*?)<white>',

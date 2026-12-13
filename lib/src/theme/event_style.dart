@@ -26,6 +26,13 @@ class EventStyle {
     }
   }
 
+  /// The color for small text naming an event [type]. Same as [colorFor]
+  /// except death, whose red fails AA contrast as text on bgPaper
+  /// (3.75:1) and uses [AppColors.dangerText] (6.73:1) instead. Icons,
+  /// badges and accent bars keep [colorFor].
+  static Color textColorFor(String? type) =>
+      type == 'death' ? AppColors.dangerText : colorFor(type);
+
   /// The icon for an event [type]. Unknown types fall back to a plain dot.
   static IconData iconFor(String? type) {
     switch (type) {
