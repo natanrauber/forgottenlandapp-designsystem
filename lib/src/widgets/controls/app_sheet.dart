@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../analytics/ds_analytics.dart';
-import '../../theme/colors.dart';
 import '../../theme/tokens.dart';
 
 /// iOS-style sheet presentation (Phase D, 2026-12-13).
 ///
 /// On narrow screens (< [AppBreakpoints.compact]) [child] opens as a
-/// modal bottom sheet — solid [AppColors.bgPaper], iOS grouped top
+/// modal bottom sheet — solid bgPaper token, iOS grouped top
 /// corners, drag handle, swipe/barrier/Esc to dismiss. On wider
 /// screens the same content opens as a centered dialog, where a sheet
 /// would stretch awkwardly. No translucent/blurred surface anywhere
@@ -39,7 +38,7 @@ Future<void> showAppSheet(
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AppColors.bgPaper,
+      backgroundColor: context.colors.bgPaper,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(AppRadius.iosCard),
@@ -56,7 +55,7 @@ Future<void> showAppSheet(
       context: context,
       builder: (BuildContext dialogContext) => _EscapeToClose(
         child: AlertDialog(
-          backgroundColor: AppColors.bgPaper,
+          backgroundColor: context.colors.bgPaper,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadius.iosCard),
           ),
@@ -73,7 +72,7 @@ Future<void> showAppSheet(
               ),
               child: Text(
                 closeLabel,
-                style: const TextStyle(color: AppColors.primary),
+                style: TextStyle(color: context.colors.primary),
               ),
             ),
           ],
@@ -121,7 +120,7 @@ class _AppSheetContent extends StatelessWidget {
                       width: 36,
                       height: 5,
                       decoration: BoxDecoration(
-                        color: AppColors.grey3,
+                        color: context.colors.dragHandle,
                         borderRadius: BorderRadius.circular(AppRadius.pill),
                       ),
                     ),
@@ -141,10 +140,10 @@ class _AppSheetContent extends StatelessWidget {
                           header: true,
                           child: Text(
                             title,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: AppTypography.title,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.textPrimary,
+                              color: context.colors.textPrimary,
                             ),
                           ),
                         ),
@@ -157,9 +156,9 @@ class _AppSheetContent extends StatelessWidget {
                           minHeight: 44,
                         ),
                         onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.close,
-                          color: AppColors.textSecondary,
+                          color: context.colors.textSecondary,
                         ),
                       ),
                     ],

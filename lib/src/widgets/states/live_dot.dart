@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../theme/colors.dart';
+import '../../theme/tokens.dart';
 
 /// Pulsing live/online dot, centralized from the client's
 /// BlinkingCircle. App-state wiring (pause while loading) stays in the
@@ -10,12 +10,13 @@ class LiveDot extends StatefulWidget {
   const LiveDot({
     super.key,
     this.size = 10,
-    this.color = AppColors.green,
+    this.color,
     this.animated = true,
   });
 
   final double size;
-  final Color color;
+  /// Null = themed success token.
+  final Color? color;
   final bool animated;
 
   @override
@@ -32,17 +33,30 @@ class _LiveDotState extends State<LiveDot> with SingleTickerProviderStateMixin {
       vsync: this,
       duration: const Duration(milliseconds: 1500),
     );
-    if (widget.animated) _controller.repeat(reverse: true);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncAnimation();
+  }
+
+  void _syncAnimation() {
+    // Reduced motion: solid dot, no pulse (Phase E).
+    final bool shouldAnimate =
+        widget.animated && !AppMotion.reducedMotion(context);
+    if (shouldAnimate && !_controller.isAnimating) {
+      _controller.repeat(reverse: true);
+    } else if (!shouldAnimate && _controller.isAnimating) {
+      _controller.stop();
+      _controller.value = 1;
+    }
   }
 
   @override
   void didUpdateWidget(LiveDot oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.animated && !_controller.isAnimating) {
-      _controller.repeat(reverse: true);
-    } else if (!widget.animated && _controller.isAnimating) {
-      _controller.stop();
-    }
+    _syncAnimation();
   }
 
   @override
@@ -51,12 +65,14 @@ class _LiveDotState extends State<LiveDot> with SingleTickerProviderStateMixin {
       height: widget.size,
       width: widget.size,
       decoration: BoxDecoration(
-        color: widget.color,
+        color: widget.color ?? context.colors.success,
         shape: BoxShape.circle,
       ),
     );
     // Decoration only: the containing row announces online status.
-    if (!widget.animated) return ExcludeSemantics(child: body);
+    if (!widget.animated || AppMotion.reducedMotion(context)) {
+      return ExcludeSemantics(child: body);
+    }
     return ExcludeSemantics(
       child: FadeTransition(opacity: _controller, child: body),
     );

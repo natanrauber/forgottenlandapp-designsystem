@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Static dark palette. Phase E: surfaces must read the
+/// brightness-aware [AppThemeTokens] via `context.colors` instead, so
+/// light mode works; these constants remain the dark token source.
 class AppColors {
   static const Color blue = Color(0XFF4285F4);
   static const Color green = Color(0xFF3CC13B);

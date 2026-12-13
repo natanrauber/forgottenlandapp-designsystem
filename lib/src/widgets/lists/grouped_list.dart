@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../analytics/ds_analytics.dart';
-import '../../theme/colors.dart';
 import '../../theme/tokens.dart';
 
 /// iOS-style grouped inset list row shell (Phase C, 2026-12-13).
 ///
-/// One row of a grouped list: [AppColors.bgPaper] surface, iOS grouped
+/// One row of a grouped list: bgPaper token surface, iOS grouped
 /// corner radius ([AppRadius.iosCard]) on the first/last row only, a
 /// hairline separator inset from the leading edge on every row but the
 /// last, and a hover/focus fill on tappable rows. Surfaces stay opaque —
@@ -42,8 +41,8 @@ class GroupedListRow extends StatelessWidget {
     this.padding = const EdgeInsets.all(AppSpacing.md),
     this.accentColor,
     this.borderColor,
-    this.backgroundColor = AppColors.bgPaper,
-    this.hoverColor = AppColors.bgHover,
+    this.backgroundColor,
+    this.hoverColor,
     this.radius = AppRadius.iosCard,
   });
 
@@ -74,8 +73,9 @@ class GroupedListRow extends StatelessWidget {
   /// Optional outline around the row (e.g. supporter highlight).
   final Color? borderColor;
 
-  final Color backgroundColor;
-  final Color hoverColor;
+  /// Null = themed bgPaper/bgHover tokens (light/dark aware).
+  final Color? backgroundColor;
+  final Color? hoverColor;
 
   /// Corner radius applied to the outer corners of first/last rows.
   final double radius;
@@ -135,9 +135,10 @@ class GroupedListRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppThemeTokens colors = context.colors;
     final Widget content = Container(
       decoration: BoxDecoration(
-        color: backgroundColor,
+        color: backgroundColor ?? colors.bgPaper,
         borderRadius: _borderRadius,
         border: _border,
       ),
@@ -147,14 +148,17 @@ class GroupedListRow extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap == null ? null : _handleTap,
-            hoverColor: hoverColor,
-            focusColor: hoverColor,
-            splashColor: hoverColor,
+            hoverColor: hoverColor ?? colors.bgHover,
+            // Visible keyboard focus, distinct from hover (Phase E).
+            focusColor: colors.focusRing.withValues(alpha: 0.18),
+            splashColor: hoverColor ?? colors.bgHover,
             highlightColor: Colors.transparent,
             mouseCursor: onTap == null
                 ? MouseCursor.defer
                 : SystemMouseCursors.click,
-            child: Column(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
@@ -162,9 +166,10 @@ class GroupedListRow extends StatelessWidget {
                 if (_separatorVisible)
                   Padding(
                     padding: EdgeInsets.only(left: separatorIndent),
-                    child: Container(height: 1, color: AppColors.separator),
+                    child: Container(height: 1, color: colors.separator),
                   ),
               ],
+              ),
             ),
           ),
         ),

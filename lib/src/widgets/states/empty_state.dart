@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../theme/colors.dart';
 import '../../theme/tokens.dart';
 
 /// "Waiting for data..." empty state shared by the overview previews.
@@ -23,14 +22,16 @@ class EmptyState extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             if (leading != null) ...<Widget>[
-              leading!,
+              ExcludeSemantics(child: leading!),
               const SizedBox(width: AppSpacing.legacy10),
             ],
-            Text(
-              message,
-              style: const TextStyle(
-                fontSize: AppTypography.bodySmall,
-                color: AppColors.textSecondary,
+            Flexible(
+              child: Text(
+                message,
+                style: TextStyle(
+                  fontSize: AppTypography.bodySmall,
+                  color: context.colors.textSecondary,
+                ),
               ),
             ),
           ],

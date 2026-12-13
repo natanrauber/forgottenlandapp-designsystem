@@ -11,6 +11,7 @@ class StatusBadge extends StatelessWidget {
     this.size = 40,
     this.iconSize = 18,
     this.radius = 10,
+    this.semanticLabel,
   });
 
   final IconData icon;
@@ -19,8 +20,13 @@ class StatusBadge extends StatelessWidget {
   final double iconSize;
   final double radius;
 
+  /// Alt label when the badge stands alone; null = decorative
+  /// (the containing row already announces the status).
+  final String? semanticLabel;
+
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) {
+    final Widget badge = Container(
         width: size,
         height: size,
         decoration: BoxDecoration(
@@ -35,4 +41,7 @@ class StatusBadge extends StatelessWidget {
           ),
         ),
       );
+    if (semanticLabel == null) return ExcludeSemantics(child: badge);
+    return Semantics(label: semanticLabel, image: true, child: badge);
+  }
 }

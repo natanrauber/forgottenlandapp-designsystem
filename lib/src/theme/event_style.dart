@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
-import 'colors.dart';
+import 'tokens.dart';
 
 /// Visual identity for a character event type (`advancement`, `death`,
 /// `regression`). Centralized here so every surface that shows events —
@@ -13,25 +13,33 @@ import 'colors.dart';
 /// * regression: yellow + falling trend
 class EventStyle {
   /// The color for an event [type]. Unknown types fall back to secondary text.
-  static Color colorFor(String? type) {
+  static Color colorFor(
+    String? type, [
+    AppThemeTokens tokens = AppThemeTokens.dark,
+  ]) {
     switch (type) {
       case 'advancement':
-        return AppColors.success;
+        return tokens.success;
       case 'death':
-        return AppColors.danger;
+        return tokens.danger;
       case 'regression':
-        return AppColors.warning;
+        return tokens.warning;
       default:
-        return AppColors.textSecondary;
+        return tokens.textSecondary;
     }
   }
 
   /// The color for small text naming an event [type]. Same as [colorFor]
   /// except death, whose red fails AA contrast as text on bgPaper
-  /// (3.75:1) and uses [AppColors.dangerText] (6.73:1) instead. Icons,
-  /// badges and accent bars keep [colorFor].
-  static Color textColorFor(String? type) =>
-      type == 'death' ? AppColors.dangerText : colorFor(type);
+  /// (3.75:1) and uses the dangerText token (6.73:1) instead. Icons,
+  /// badges and accent bars keep [colorFor]. Pass `context.colors` so
+  /// light mode gets its own audited values; the default keeps the
+  /// dark palette for non-widget callers.
+  static Color textColorFor(
+    String? type, [
+    AppThemeTokens tokens = AppThemeTokens.dark,
+  ]) =>
+      type == 'death' ? tokens.dangerText : colorFor(type, tokens);
 
   /// The icon for an event [type]. Unknown types fall back to a plain dot.
   static IconData iconFor(String? type) {

@@ -140,7 +140,7 @@ void main() {
     expect(selected, 'all');
   });
 
-  testWidgets('sheet on narrow, dialog on wide, both solid bgPaper',
+  testWidgets('sheet on narrow, dialog on wide, both solid themed bgPaper',
       (WidgetTester tester) async {
     Future<void> pumpAt(Size size) async {
       tester.view.physicalSize = size;
@@ -178,7 +178,7 @@ void main() {
     expect(find.text('Sheet body'), findsOneWidget);
     final BottomSheet sheet =
         tester.widget<BottomSheet>(find.byType(BottomSheet));
-    expect(sheet.backgroundColor, AppColors.bgPaper);
+    expect(sheet.backgroundColor, AppThemeTokens.light.bgPaper);
     expect(events, <String>['component_tap:app_sheet:events_info']);
 
     // Esc closes the sheet.
@@ -193,7 +193,7 @@ void main() {
     expect(find.byType(BottomSheet), findsNothing);
     final AlertDialog dialog =
         tester.widget<AlertDialog>(find.byType(AlertDialog));
-    expect(dialog.backgroundColor, AppColors.bgPaper);
+    expect(dialog.backgroundColor, AppThemeTokens.light.bgPaper);
     await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsNothing);

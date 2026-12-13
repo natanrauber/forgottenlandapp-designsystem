@@ -5,8 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../analytics/ds_analytics.dart';
-import '../../theme/colors.dart';
-import '../../theme/theme.dart';
+import '../../theme/tokens.dart';
 import '../../utils/dismiss_keyboard.dart';
 
 class CustomDropdown<T> extends StatefulWidget {
@@ -76,13 +75,13 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
                   itemBuilder: _popupItemBuilder,
                   containerBuilder: (_, Widget child) => Container(
                     decoration: BoxDecoration(
-                      color: AppColors.bgDefault,
+                      color: context.colors.bgDefault,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: child,
                   ),
-                  dialogProps: const DialogProps(
-                    backgroundColor: AppColors.bgDefault,
+                  dialogProps: DialogProps(
+                    backgroundColor: context.colors.bgDefault,
                   ),
                   searchFieldProps: _searchFieldProps,
                   emptyBuilder: _emptyBuilder,
@@ -116,10 +115,10 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
                       fontSize: 14,
                       height: 16 / 14,
                       color: !widget.enabled
-                          ? AppColors.textSecondary.withValues(alpha: 0.5)
+                          ? context.colors.textSecondary.withValues(alpha: 0.5)
                           : widget.loading
-                              ? AppColors.textSecondary
-                              : AppColors.textPrimary,
+                              ? context.colors.textSecondary
+                              : context.colors.textPrimary,
                     ),
                   ),
                 ),
@@ -132,15 +131,15 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
   InputDecoration get _dropdownSearchDecoration => InputDecoration(
         filled: true,
         labelText: widget.labelText,
-        labelStyle: const TextStyle(
-          color: AppColors.primary,
+        labelStyle: TextStyle(
+          color: context.colors.primary,
         ),
         floatingLabelStyle: TextStyle(
           fontSize: 14,
           height: 1,
           color: widget.enabled
-              ? AppColors.primary
-              : AppColors.textSecondary.withValues(alpha: 0.5),
+              ? context.colors.primary
+              : context.colors.textSecondary.withValues(alpha: 0.5),
         ),
       );
 
@@ -154,17 +153,17 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
                 color: !widget.enabled
                     ? Colors.transparent
                     : widget.loading
-                        ? AppColors.textSecondary
-                        : AppColors.primary,
+                        ? context.colors.textSecondary
+                        : context.colors.primary,
               ),
       );
 
-  Widget _loading() => const SizedBox(
+  Widget _loading() => SizedBox(
         height: 14,
         width: 14,
         child: CircularProgressIndicator(
           strokeWidth: 2,
-          color: AppColors.textSecondary,
+          color: context.colors.textSecondary,
         ),
       );
 
@@ -185,7 +184,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
           widget.popupItemBuilder ??
           (BuildContext context, T? value, bool enabled) => Padding(
                 padding: const EdgeInsets.symmetric(
-                  vertical: 8,
+                  vertical: 12,
                   horizontal: 25,
                 ),
                 child: Text(
@@ -193,24 +192,24 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
                   style: TextStyle(
                     fontSize: 14,
                     color: value == widget.selectedItem
-                        ? AppColors.primary
-                        : AppColors.textPrimary,
+                        ? context.colors.primary
+                        : context.colors.textPrimary,
                   ),
                 ),
               );
 
   TextFieldProps get _searchFieldProps => TextFieldProps(
-        cursorColor: Colors.white,
+        cursorColor: context.colors.primary,
         padding: const EdgeInsets.all(12),
-        style: appTheme().textTheme.bodyMedium?.copyWith(
-              color: AppColors.textPrimary,
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: context.colors.textPrimary,
             ),
         decoration: InputDecoration(
           filled: true,
-          fillColor: AppColors.bgPaper,
+          fillColor: context.colors.bgPaper,
           hintText: 'Search',
-          hintStyle: appTheme().textTheme.bodyMedium?.copyWith(
-                color: AppColors.textSecondary.withValues(alpha: 0.5),
+          hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: context.colors.textSecondary.withValues(alpha: 0.5),
               ),
         ),
       );
@@ -221,8 +220,8 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
             padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 25),
             child: Text(
               'No data found',
-              style: appTheme().textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textSecondary.withValues(alpha: 0.5),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: context.colors.textSecondary.withValues(alpha: 0.5),
                   ),
             ),
           );

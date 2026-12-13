@@ -22,20 +22,32 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const TextStyle style = TextStyle(
+    final TextStyle style = TextStyle(
       fontSize: AppTypography.body,
       height: 22 / 13,
+      color: context.colors.textPrimary,
     );
     Widget text = selectable
         ? SelectableText(title, style: style)
         : Text(title, style: style);
     if (onTap != null) {
-      text = InkWell(onTap: onTap, child: text);
+      text = Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+          focusColor: context.colors.focusRing.withValues(alpha: 0.18),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Align(alignment: Alignment.centerLeft, child: text),
+          ),
+        ),
+      );
     }
     return Semantics(
       header: true,
       child: Container(
-        height: 22,
+        constraints: const BoxConstraints(minHeight: 22),
         padding: const EdgeInsets.only(left: AppSpacing.legacy3),
         child: trailing == null
             ? text
