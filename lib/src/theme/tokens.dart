@@ -119,6 +119,8 @@ class AppThemeTokens {
     this.warning = AppColors.warning,
     this.info = AppColors.lightBlue,
     this.orangeText = const Color(0xFFFF9800),
+    this.heatLow = AppColors.yellow,
+    this.heatHigh = const Color(0xFFFF6B5E),
     this.dragHandle = AppColors.grey3,
     this.inputBorder = AppColors.bgPaper,
   });
@@ -155,6 +157,15 @@ class AppThemeTokens {
   final Color warning;
   final Color info;
   final Color orangeText;
+
+  /// Yellow-to-red heat scale for value bars (online time): low
+  /// values read yellow, high values red, in both themes. The
+  /// endpoints double as the value text color, so each passes AA
+  /// small-text contrast on its theme's surfaces — light [heatLow]
+  /// is a darkened golden yellow (#856A00, 5.17:1 on white) rather
+  /// than stock yellow, which is unreadable as text on light.
+  final Color heatLow;
+  final Color heatHigh;
   final Color dragHandle;
   final Color inputBorder;
 
@@ -191,6 +202,8 @@ class AppThemeTokens {
     warning: Color(0xFFC93400),
     info: Color(0xFF00696D),
     orangeText: Color(0xFFC93400),
+    heatLow: Color(0xFF856A00),
+    heatHigh: Color(0xFFD70015),
     dragHandle: Color(0xFFC7C7CC),
     inputBorder: Color(0xFFD1D1D6),
   );

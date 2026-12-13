@@ -35,6 +35,8 @@ void main() {
       expect(_contrast(light.warning, bg), greaterThanOrEqualTo(4.5));
       expect(_contrast(light.info, bg), greaterThanOrEqualTo(4.5));
       expect(_contrast(light.orangeText, bg), greaterThanOrEqualTo(4.5));
+      expect(_contrast(light.heatLow, bg), greaterThanOrEqualTo(4.5));
+      expect(_contrast(light.heatHigh, bg), greaterThanOrEqualTo(4.5));
     }
     // Brand yellow is a solid fill only: onBrand on brand passes AA,
     // brand as text on white would not (1.41:1).
@@ -51,6 +53,10 @@ void main() {
     expect(_contrast(dark.primary, dark.bgPaper), greaterThanOrEqualTo(4.5));
     expect(_contrast(dark.link, dark.bgPaper), greaterThanOrEqualTo(4.5));
     expect(_contrast(dark.dangerText, dark.bgPaper),
+        greaterThanOrEqualTo(4.5));
+    expect(_contrast(dark.heatLow, dark.bgPaper),
+        greaterThanOrEqualTo(4.5));
+    expect(_contrast(dark.heatHigh, dark.bgPaper),
         greaterThanOrEqualTo(4.5));
     expect(_contrast(dark.onPrimary, dark.primary),
         greaterThanOrEqualTo(4.5));
