@@ -91,7 +91,7 @@ void main() {
     expect(events, <String>['component_tap:grouped_list_row:event_card_death']);
     // Single merged semantics node with button role and the label.
     expect(
-      tester.getSemantics(find.byType(GroupedListRow)),
+      tester.getSemantics(find.bySemanticsLabel('Hero, level 30, death')),
       matchesSemantics(
         label: 'Hero, level 30, death',
         isButton: true,
