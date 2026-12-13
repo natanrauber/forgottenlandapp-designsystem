@@ -84,11 +84,14 @@ class AppIconSize {
 /// unchanged. [light] is the iOS system grouped palette, contrast
 /// audited for WCAG AA small text on both [bgPaper] and [bgDefault]:
 /// textSecondary #636366 (5.99:1 / 5.37:1; the prepared #8A8A8E was
-/// 3.44:1 and failed), primary #8A5A00 (5.93 / 5.31 — brand yellow
-/// #FFD54F is 1.41:1 on white, so it stays the solid header/button
-/// brand fill via [brand]/[onBrand], never text on light surfaces),
-/// link #0B57D0 (6.39 / 5.72), success #137333 (5.95), dangerText
-/// #B3261E (6.54), warning #8A5A00, info #00696D (6.48).
+/// 3.44:1 and failed). Interactive tint follows iOS system colors,
+/// darkened where the stock value fails AA small text: primary/link
+/// systemBlue #007AFF -> #0066D6 (5.42 / 4.86), success systemGreen
+/// -> #1C7C34 (5.27), danger systemRed -> #D70015 (5.38), warning/
+/// orange systemOrange -> #B25000 (5.20). The legacy darkened-amber
+/// primary #8A5A00 read as light brown on light surfaces and was
+/// retired 2026-12-13; brand yellow #FFD54F stays only as the solid
+/// header fill via [brand]/[onBrand], never text on light surfaces.
 ///
 /// Surfaces read tokens through `context.colors` (see
 /// [AppThemeTokensContext]) so a system light/dark flip rebuilds them;
@@ -127,8 +130,9 @@ class AppThemeTokens {
   final Color textPrimary;
   final Color textSecondary;
 
-  /// Accent for text, icons, borders and selected states. Brand yellow
-  /// on dark; darkened amber on light so it passes AA as small text.
+  /// Accent for text, icons, borders and selected states (the iOS
+  /// tint role). Brand yellow on dark; AA-darkened iOS systemBlue
+  /// on light.
   final Color primary;
 
   /// Solid brand fill (yellow header bar) in both modes, and the
@@ -175,18 +179,18 @@ class AppThemeTokens {
     bgHover: Color(0xFFE5E5EA),
     textPrimary: Color(0xFF1C1C1E),
     textSecondary: Color(0xFF636366),
-    primary: Color(0xFF8A5A00),
+    primary: Color(0xFF0066D6),
     onPrimary: Color(0xFFFFFFFF),
     separator: Color(0x243C3C43),
     segmentedTrack: Color(0xFFE3E3E8),
     segmentedThumb: Color(0xFFFFFFFF),
-    link: Color(0xFF0B57D0),
-    success: Color(0xFF137333),
-    danger: Color(0xFFB3261E),
-    dangerText: Color(0xFFB3261E),
-    warning: Color(0xFF8A5A00),
+    link: Color(0xFF0066D6),
+    success: Color(0xFF1C7C34),
+    danger: Color(0xFFD70015),
+    dangerText: Color(0xFFD70015),
+    warning: Color(0xFFB25000),
     info: Color(0xFF00696D),
-    orangeText: Color(0xFFBF360C),
+    orangeText: Color(0xFFB25000),
     dragHandle: Color(0xFFC7C7CC),
     inputBorder: Color(0xFFD1D1D6),
   );
