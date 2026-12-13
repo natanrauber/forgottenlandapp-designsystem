@@ -181,6 +181,11 @@ ThemeData appTheme({Brightness brightness = Brightness.dark}) {
         color: tokens.textPrimary,
       ),
     ),
+    cardTheme: CardThemeData(
+      color: tokens.bgPaper,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+    ),
     dividerTheme: DividerThemeData(
       thickness: 1,
       color: tokens.separator,
