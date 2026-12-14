@@ -102,4 +102,71 @@ void main() {
       ),
     );
   });
+
+  testWidgets('non-tappable row keeps inner controls as separate nodes',
+      (WidgetTester tester) async {
+    final handle = tester.ensureSemantics();
+    int presses = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: GroupedListRow(
+            isFirst: true,
+            isLast: true,
+            child: Row(
+              children: <Widget>[
+                const Expanded(child: Text('Title')),
+                IconButton(
+                  tooltip: 'Expand',
+                  icon: const Icon(Icons.expand_more),
+                  onPressed: () => presses++,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    // The inner button is its own semantics node, not merged into the
+    // row, and the title stays a separate node too.
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Expand')),
+      matchesSemantics(
+        label: 'Expand',
+        isButton: true,
+        hasTapAction: true,
+      ),
+    );
+    expect(find.bySemanticsLabel('Title'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.expand_more));
+    expect(presses, 1);
+    handle.dispose();
+  });
+
+  testWidgets('tappable row without semanticLabel still merges to one node',
+      (WidgetTester tester) async {
+    final handle = tester.ensureSemantics();
+    int taps = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: GroupedListRow(
+            isFirst: true,
+            isLast: true,
+            onTap: () => taps++,
+            child: const Text('Hero'),
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Hero')),
+      matchesSemantics(label: 'Hero', hasTapAction: true),
+    );
+    await tester.tap(find.text('Hero'));
+    expect(taps, 1);
+    handle.dispose();
+  });
 }

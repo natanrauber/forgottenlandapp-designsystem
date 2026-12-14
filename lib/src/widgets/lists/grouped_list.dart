@@ -20,9 +20,12 @@ import '../../theme/tokens.dart';
 /// Semantics: with [semanticLabel] the row is a single node (button role
 /// when tappable) reading that label, and the visual subtree is excluded
 /// — use it for display rows whose content is fully described by the
-/// label. Without it, child semantics are merged into one node. Rows
-/// containing their own controls (expandable cards) should leave
-/// [onTap]/[semanticLabel] unset and let the inner controls speak.
+/// label. Without it, a tappable row merges its child semantics into
+/// the single button node, while a non-tappable row leaves child
+/// semantics untouched so inner controls (expandable cards, trailing
+/// buttons) stay individually reachable instead of being swallowed
+/// into one merged node. Rows containing their own controls should
+/// leave [onTap]/[semanticLabel] unset and let the inner controls speak.
 ///
 /// Analytics: taps emit `component_tap` with component
 /// `grouped_list_row` when [analyticsLabel] is set (snake_case, no
@@ -185,7 +188,11 @@ class GroupedListRow extends StatelessWidget {
         child: ExcludeSemantics(child: content),
       );
     }
-    return MergeSemantics(child: content);
+    // Only a tappable row is itself one control, so only it merges.
+    // Merging a non-tappable row would collapse every inner control
+    // into a single node and make them unreachable to assistive tech.
+    if (onTap != null) return MergeSemantics(child: content);
+    return content;
   }
 }
 
