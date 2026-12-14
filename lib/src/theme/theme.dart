@@ -135,8 +135,11 @@ ThemeData appTheme({Brightness brightness = Brightness.dark}) {
     dialogTheme: DialogTheme(
       backgroundColor: tokens.bgPaper,
       surfaceTintColor: Colors.transparent,
+      elevation: 8,
+      shadowColor: tokens.cardShadowColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.iosCard),
+        side: BorderSide(color: tokens.surfaceBorder),
       ),
       titleTextStyle: TextStyle(
         fontSize: AppTypography.title,
@@ -151,15 +154,24 @@ ThemeData appTheme({Brightness brightness = Brightness.dark}) {
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: tokens.bgPaper,
       surfaceTintColor: Colors.transparent,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
+      elevation: 8,
+      shadowColor: tokens.cardShadowColor,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.vertical(
           top: Radius.circular(AppRadius.iosCard),
         ),
+        side: BorderSide(color: tokens.surfaceBorder),
       ),
     ),
     popupMenuTheme: PopupMenuThemeData(
       color: tokens.bgPaper,
       surfaceTintColor: Colors.transparent,
+      elevation: 8,
+      shadowColor: tokens.cardShadowColor,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.iosCard),
+        side: BorderSide(color: tokens.surfaceBorder),
+      ),
       textStyle: TextStyle(
         fontSize: AppTypography.body,
         color: tokens.textPrimary,
@@ -174,17 +186,26 @@ ThemeData appTheme({Brightness brightness = Brightness.dark}) {
       decoration: BoxDecoration(
         color: tokens.bgPaper,
         borderRadius: BorderRadius.circular(AppRadius.md),
-        border: Border.all(color: tokens.separator),
+        border: Border.all(color: tokens.surfaceBorder),
+        boxShadow: tokens.cardShadow,
       ),
       textStyle: TextStyle(
         fontSize: AppTypography.bodySmall,
         color: tokens.textPrimary,
       ),
     ),
+    // Cards must read as surfaces against the page background:
+    // visible outline + soft shadow, not elevation-0 flat fill
+    // (2026-12-14, light cards blended into bgDefault).
     cardTheme: CardThemeData(
       color: tokens.bgPaper,
       surfaceTintColor: Colors.transparent,
-      elevation: 0,
+      elevation: 2,
+      shadowColor: tokens.cardShadowColor,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.iosCard),
+        side: BorderSide(color: tokens.surfaceBorder),
+      ),
     ),
     dividerTheme: DividerThemeData(
       thickness: 1,

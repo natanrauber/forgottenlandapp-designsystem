@@ -42,28 +42,27 @@ void main() {
     // brand as text on white would not (1.41:1).
     expect(_contrast(light.onBrand, light.brand), greaterThanOrEqualTo(4.5));
     expect(_contrast(light.brand, light.bgPaper), lessThan(4.5));
-    expect(_contrast(light.onPrimary, light.primary),
-        greaterThanOrEqualTo(4.5));
+    expect(
+        _contrast(light.onPrimary, light.primary), greaterThanOrEqualTo(4.5));
   });
 
   test('dark text tokens pass AA on bgPaper', () {
     const AppThemeTokens dark = AppThemeTokens.dark;
-    expect(_contrast(dark.textSecondary, dark.bgPaper),
-        greaterThanOrEqualTo(4.5));
+    expect(
+        _contrast(dark.textSecondary, dark.bgPaper), greaterThanOrEqualTo(4.5));
     expect(_contrast(dark.primary, dark.bgPaper), greaterThanOrEqualTo(4.5));
     expect(_contrast(dark.link, dark.bgPaper), greaterThanOrEqualTo(4.5));
-    expect(_contrast(dark.dangerText, dark.bgPaper),
-        greaterThanOrEqualTo(4.5));
-    expect(_contrast(dark.heatLow, dark.bgPaper),
-        greaterThanOrEqualTo(4.5));
-    expect(_contrast(dark.heatHigh, dark.bgPaper),
-        greaterThanOrEqualTo(4.5));
-    expect(_contrast(dark.onPrimary, dark.primary),
-        greaterThanOrEqualTo(4.5));
+    expect(_contrast(dark.dangerText, dark.bgPaper), greaterThanOrEqualTo(4.5));
+    expect(_contrast(dark.heatLow, dark.bgPaper), greaterThanOrEqualTo(4.5));
+    expect(_contrast(dark.heatHigh, dark.bgPaper), greaterThanOrEqualTo(4.5));
+    expect(_contrast(dark.onPrimary, dark.primary), greaterThanOrEqualTo(4.5));
   });
 
   test('chrome is solid brand in both modes, no surface tint', () {
-    for (final ThemeData theme in <ThemeData>[appLightTheme(), appDarkTheme()]) {
+    for (final ThemeData theme in <ThemeData>[
+      appLightTheme(),
+      appDarkTheme()
+    ]) {
       expect(theme.appBarTheme.backgroundColor, AppColors.primary);
       expect(theme.appBarTheme.surfaceTintColor, Colors.transparent);
       expect(theme.appBarTheme.scrolledUnderElevation, 0);
@@ -73,6 +72,34 @@ void main() {
     expect(appLightTheme().brightness, Brightness.light);
     expect(appLightTheme().scaffoldBackgroundColor,
         AppThemeTokens.light.bgDefault);
+  });
+
+  test('surface hierarchy: cards outlined and lifted in both modes', () {
+    for (final AppThemeTokens tokens in <AppThemeTokens>[
+      AppThemeTokens.light,
+      AppThemeTokens.dark,
+    ]) {
+      // Outline readable against card fill and page background.
+      expect(_contrast(tokens.surfaceBorder, tokens.bgPaper),
+          greaterThanOrEqualTo(1.5));
+      expect(_contrast(tokens.surfaceBorder, tokens.bgDefault),
+          greaterThanOrEqualTo(1.5));
+      // Card vs inset fills differ, so nested surfaces separate.
+      expect(tokens.cardDecoration().color, tokens.bgPaper);
+      expect(tokens.insetDecoration().color, tokens.bgDefault);
+      expect(tokens.cardDecoration().boxShadow, isNotEmpty);
+      expect(tokens.cardDecoration().border, isNotNull);
+    }
+    // Separator is the iOS-strength hairline, not the faint 14%.
+    expect(AppThemeTokens.light.separator.a, greaterThan(0.3));
+    expect(AppThemeTokens.dark.separator.a, greaterThan(0.15));
+    for (final ThemeData theme in <ThemeData>[
+      appLightTheme(),
+      appDarkTheme()
+    ]) {
+      expect(theme.cardTheme.elevation, greaterThan(0));
+      expect(theme.cardTheme.shape, isA<RoundedRectangleBorder>());
+    }
   });
 
   test('event style resolves per-brightness tokens', () {
@@ -115,12 +142,10 @@ void main() {
           builder: (BuildContext context) {
             normal = AppMotion.durationFor(context, AppMotion.standard);
             return MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(disableAnimations: true),
+              data: MediaQuery.of(context).copyWith(disableAnimations: true),
               child: Builder(
                 builder: (BuildContext inner) {
-                  reduced =
-                      AppMotion.durationFor(inner, AppMotion.standard);
+                  reduced = AppMotion.durationFor(inner, AppMotion.standard);
                   return const SizedBox();
                 },
               ),
