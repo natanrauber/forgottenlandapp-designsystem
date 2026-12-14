@@ -96,12 +96,12 @@ void main() {
   testWidgets('hover visibly changes the shell fill',
       (WidgetTester tester) async {
     await tester.pumpWidget(_app(_preview(onTap: () {})));
-    Color shellColor() =>
-        (tester.widget<AnimatedContainer>(find.byType(AnimatedContainer))
-                .decoration! as BoxDecoration)
-            .color!;
+    Color shellColor() => (tester
+            .widget<AnimatedContainer>(find.byType(AnimatedContainer))
+            .decoration! as BoxDecoration)
+        .color!;
     final Color base = shellColor();
-    expect(base, AppThemeTokens.light.bgDefault);
+    expect(base, AppThemeTokens.light.previewFill);
 
     final TestGesture gesture =
         await tester.createGesture(kind: PointerDeviceKind.mouse);
@@ -111,13 +111,44 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(shellColor(), isNot(base));
+    expect(shellColor(), AppThemeTokens.light.previewHoverFill);
+    // Hover must be clearly distinguishable from the base fill, not
+    // a barely-there tint (events preview, 2026-12-14).
     expect(
-      shellColor(),
-      Color.alphaBlend(
-        AppThemeTokens.light.textPrimary.withValues(alpha: 0.07),
-        base,
-      ),
+      (shellColor().computeLuminance() - base.computeLuminance()).abs(),
+      greaterThan(0.02),
     );
+  });
+
+  testWidgets('every preview shares the same fill token',
+      (WidgetTester tester) async {
+    // Exp-gained-like and latest-events-like previews side by side:
+    // identical shell fill, so events cannot render darker grey.
+    await tester.pumpWidget(_app(Column(
+      children: <Widget>[
+        _preview(onTap: () {}),
+        FeaturePreview(
+          title: 'Latest events',
+          onTap: () {},
+          bodyHeight: 150,
+          rows: const <FeaturePreviewRow>[
+            FeaturePreviewRow(
+              leading: Icon(Icons.trending_up, size: 13),
+              title: 'Hero',
+              secondary: 'Antica',
+              valueText: '+1 · +82k exp',
+            ),
+          ],
+        ),
+      ],
+    )));
+    final List<Color?> fills = tester
+        .widgetList<AnimatedContainer>(find.byType(AnimatedContainer))
+        .map((AnimatedContainer c) => (c.decoration! as BoxDecoration).color)
+        .toList();
+    expect(fills, hasLength(2));
+    expect(fills[0], AppThemeTokens.light.previewFill);
+    expect(fills[1], fills[0]);
   });
 
   testWidgets('disabled body: no tap, footer stays reachable',

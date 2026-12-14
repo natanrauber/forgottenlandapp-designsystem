@@ -69,8 +69,8 @@ class FeaturePreviewRow {
 /// Shared sidebar feature preview: section header plus one tappable
 /// inset card of compact rows (exp gained, online time, latest
 /// events, rook master, top level, online now). Every preview renders
-/// through this component so the shell — inset [AppThemeTokens.bgDefault]
-/// fill, visible outline, card shadow, iOS card radius, hover/focus
+/// through this component so the shell — shared [AppThemeTokens.previewFill]
+/// fill, visible outline, iOS card radius, hover/focus
 /// fill, click cursor, semantics and analytics — is identical; only
 /// the row data differs.
 ///
@@ -79,11 +79,12 @@ class FeaturePreviewRow {
 /// shows no hover and leaves inner controls reachable. Loading and
 /// empty states pass [stateChild] instead of [rows]/[footer].
 ///
-/// Hover is a visible fill change in both themes: the base fill is
-/// tinted toward the primary text color (darkens on light, lightens
-/// on dark — the translucent dark `bgHover` token alone was nearly
-/// invisible over the inset fill), animated with [AppMotion] so
-/// reduced motion collapses it to an instant swap.
+/// Hover is a visible fill change in both themes via
+/// [AppThemeTokens.previewHoverFill] (14% toward the primary text
+/// color; the earlier 7% tint was indistinguishable on the latest
+/// events preview), animated with [AppMotion] so reduced motion
+/// collapses it to an instant swap. Base and hover fills come only
+/// from those shared tokens, so every preview matches exactly.
 class FeaturePreview extends StatelessWidget {
   const FeaturePreview({
     super.key,
@@ -170,7 +171,7 @@ class FeaturePreview extends StatelessWidget {
 
   Widget _body(BuildContext context) {
     final AppThemeTokens colors = context.colors;
-    final Color fill = colors.bgDefault;
+    final Color fill = colors.previewFill;
     return ShimmerLoading(
       isLoading: isLoading,
       child: ClickableContainer(
@@ -182,11 +183,11 @@ class FeaturePreview extends StatelessWidget {
         padding: bodyPadding,
         alignment: alignment,
         color: fill,
-        hoverColor: Color.alphaBlend(
-          colors.textPrimary.withValues(alpha: 0.07),
-          fill,
-        ),
-        decoration: colors.cardDecoration(color: fill),
+        hoverColor: colors.previewHoverFill,
+        // Inset (no shadow): previews sit inside the sidebar panel;
+        // the card shadow darkened the fill's lower edge and made
+        // the events preview read darker grey than its neighbours.
+        decoration: colors.insetDecoration(color: fill),
         child: stateChild ?? _rowsAndFooter(context),
       ),
     );

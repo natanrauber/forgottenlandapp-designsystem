@@ -181,6 +181,20 @@ class AppThemeTokens {
   /// background (and off the photo backdrop) in both themes.
   final Color cardShadowColor;
 
+  /// Shared sidebar [FeaturePreview] fill. Every preview (exp gained,
+  /// online time, latest events, rook master, top level, online now)
+  /// must read this token — never a per-widget grey — so no preview
+  /// can render darker than the others (latest events, 2026-12-14).
+  Color get previewFill => bgDefault;
+
+  /// Hover fill for [FeaturePreview]: [previewFill] tinted 14% toward
+  /// [textPrimary] (darkens on light, lightens on dark). The previous
+  /// 7% tint was indistinguishable on the events preview in a real
+  /// screenshot; 14% reads clearly in both themes while staying a
+  /// surface tint, not a selected state.
+  Color get previewHoverFill =>
+      Color.alphaBlend(textPrimary.withValues(alpha: 0.14), previewFill);
+
   List<BoxShadow> get cardShadow => <BoxShadow>[
         BoxShadow(
           color: cardShadowColor,
