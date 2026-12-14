@@ -1,113 +1,273 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 import 'colors.dart';
+import 'tokens.dart';
 
-ThemeData appTheme() => ThemeData(
-      brightness: Brightness.dark,
+/// App theme for [brightness] (Phase E, 2026-12-13).
+///
+/// The theme follows the system: the client wires [appLightTheme] +
+/// [appDarkTheme] with `ThemeMode.system`. Dark carries the exact
+/// pre-Phase-E palette; light is the contrast-audited iOS grouped
+/// palette in [AppThemeTokens.light]. Chrome stays solid in both
+/// modes — the yellow brand app bar is opaque, `surfaceTintColor` is
+/// transparent everywhere so Material 3 adds no translucent tint, and
+/// there is no blur/material effect anywhere (Natan, 2026-12-13).
+///
+/// Defaults to dark so existing callers (`appTheme()`) are unchanged.
+ThemeData appTheme({Brightness brightness = Brightness.dark}) {
+  final AppThemeTokens tokens = AppThemeTokens.forBrightness(brightness);
+  final bool isDark = brightness == Brightness.dark;
 
-      fontFamily: 'MartianMono',
+  OutlineInputBorder inputBorder(Color color, [double width = 1]) =>
+      OutlineInputBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(AppRadius.md)),
+        borderSide: BorderSide(color: color, width: width),
+      );
 
-      primaryColor: AppColors.primary,
-      primaryColorLight: AppColors.primary,
-
-      colorScheme: const ColorScheme(
-        primary: AppColors.primary,
-        secondary: AppColors.yellow,
-        surface: AppColors.bgDefault,
-        error: AppColors.red,
-        onPrimary: AppColors.bgDefault,
-        onSecondary: AppColors.bgDefault,
-        onSurface: AppColors.textPrimary,
-        onError: Colors.white,
-        brightness: Brightness.dark,
+  return ThemeData(
+    brightness: brightness,
+    fontFamily: 'MartianMono',
+    primaryColor: tokens.primary,
+    primaryColorLight: tokens.primary,
+    colorScheme: ColorScheme(
+      primary: tokens.primary,
+      secondary: tokens.warning,
+      surface: tokens.bgDefault,
+      error: tokens.dangerText,
+      onPrimary: tokens.onPrimary,
+      onSecondary: tokens.onPrimary,
+      onSurface: tokens.textPrimary,
+      onError: isDark ? AppColors.bgDefault : Colors.white,
+      brightness: brightness,
+    ),
+    scaffoldBackgroundColor: tokens.bgDefault,
+    canvasColor: tokens.bgPaper,
+    dividerColor: tokens.separator,
+    // Keyboard focus must be visible on every control (Phase E a11y):
+    // a primary-tinted fill under the focused InkWell/button.
+    focusColor: tokens.focusRing.withValues(alpha: 0.18),
+    hoverColor: tokens.bgHover,
+    splashColor: tokens.bgHover,
+    highlightColor: Colors.transparent,
+    iconTheme: IconThemeData(color: tokens.primary),
+    appBarTheme: AppBarTheme(
+      centerTitle: true,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      // Solid yellow brand bar in both modes; no translucent tint.
+      backgroundColor: tokens.brand,
+      foregroundColor: tokens.onBrand,
+      surfaceTintColor: Colors.transparent,
+      iconTheme: IconThemeData(color: tokens.onBrand),
+      actionsIconTheme: IconThemeData(color: tokens.onBrand),
+      systemOverlayStyle:
+          isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+    ),
+    textTheme: TextTheme(
+      titleLarge: TextStyle(
+        fontSize: AppTypography.titleLarge,
+        fontWeight: FontWeight.w600,
+        color: tokens.textPrimary,
       ),
-
-      scaffoldBackgroundColor: AppColors.bgDefault,
-
-
-      iconTheme: const IconThemeData(color: AppColors.primary),
-
-      appBarTheme: const AppBarTheme(
-        centerTitle: true,
-        elevation: 0,
-        systemOverlayStyle: SystemUiOverlayStyle.light,
-        backgroundColor: AppColors.primary,
+      titleMedium: TextStyle(
+        fontSize: AppTypography.title,
+        height: 22 / 16,
+        fontWeight: FontWeight.w400,
+        color: tokens.textPrimary,
       ),
-
-      /// text theme
-      textTheme: const TextTheme(
-        //
-        titleMedium: TextStyle(
-          fontSize: 16,
-          height: 22 / 16,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textPrimary,
-        ),
-
-        bodyMedium: TextStyle(
-          fontSize: 14,
-          height: 22 / 14,
-          fontWeight: FontWeight.w400,
-          color: AppColors.textPrimary,
+      titleSmall: TextStyle(
+        fontSize: AppTypography.bodyLarge,
+        fontWeight: FontWeight.w600,
+        color: tokens.textPrimary,
+      ),
+      bodyLarge: TextStyle(
+        fontSize: AppTypography.bodyLarge,
+        height: 22 / 14,
+        color: tokens.textPrimary,
+      ),
+      bodyMedium: TextStyle(
+        fontSize: AppTypography.bodyLarge,
+        height: 22 / 14,
+        fontWeight: FontWeight.w400,
+        color: tokens.textPrimary,
+      ),
+      bodySmall: TextStyle(
+        fontSize: AppTypography.bodySmall,
+        color: tokens.textSecondary,
+      ),
+      labelLarge: TextStyle(
+        fontSize: AppTypography.bodyLarge,
+        fontWeight: FontWeight.w600,
+        color: tokens.textPrimary,
+      ),
+      labelMedium: TextStyle(
+        fontSize: AppTypography.bodySmall,
+        color: tokens.textSecondary,
+      ),
+      labelSmall: TextStyle(
+        fontSize: AppTypography.caption,
+        color: tokens.textSecondary,
+      ),
+    ),
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: tokens.primary,
+      selectionColor: tokens.primary.withValues(alpha: 0.35),
+      selectionHandleColor: tokens.primary,
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: tokens.bgPaper,
+      alignLabelWithHint: true,
+      labelStyle: TextStyle(color: tokens.primary),
+      floatingLabelStyle: TextStyle(color: tokens.primary),
+      hintStyle: TextStyle(color: tokens.textSecondary),
+      helperStyle: TextStyle(color: tokens.textSecondary),
+      errorStyle: TextStyle(color: tokens.dangerText),
+      border: inputBorder(tokens.inputBorder),
+      disabledBorder: inputBorder(tokens.inputBorder),
+      enabledBorder: inputBorder(tokens.inputBorder),
+      // Visible focus ring on fields (was bgPaper = invisible).
+      focusedBorder: inputBorder(tokens.focusRing, 2),
+      errorBorder: inputBorder(tokens.dangerText),
+      focusedErrorBorder: inputBorder(tokens.dangerText, 2),
+    ),
+    dialogTheme: DialogTheme(
+      backgroundColor: tokens.bgPaper,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.iosCard),
+      ),
+      titleTextStyle: TextStyle(
+        fontSize: AppTypography.title,
+        fontWeight: FontWeight.w600,
+        color: tokens.textPrimary,
+      ),
+      contentTextStyle: TextStyle(
+        fontSize: AppTypography.bodyLarge,
+        color: tokens.textPrimary,
+      ),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: tokens.bgPaper,
+      surfaceTintColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.iosCard),
         ),
       ),
-
-      /// selected text
-      textSelectionTheme: const TextSelectionThemeData(
-        cursorColor: AppColors.primary,
-        selectionColor: AppColors.primary,
-        selectionHandleColor: AppColors.primary,
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      color: tokens.bgPaper,
+      surfaceTintColor: Colors.transparent,
+      textStyle: TextStyle(
+        fontSize: AppTypography.body,
+        color: tokens.textPrimary,
       ),
-
-      /// text input
-      inputDecorationTheme: const InputDecorationTheme(
-        fillColor: AppColors.bgPaper,
-        alignLabelWithHint: true,
-        labelStyle: TextStyle(color: AppColors.primary),
-        floatingLabelStyle: TextStyle(color: AppColors.primary),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
-          borderSide: BorderSide(color: AppColors.bgPaper),
-        ),
-        disabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
-          borderSide: BorderSide(color: AppColors.bgPaper),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
-          borderSide: BorderSide(color: AppColors.bgPaper),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
-          borderSide: BorderSide(color: AppColors.bgPaper),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
-          borderSide: BorderSide(color: AppColors.red),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
-          borderSide: BorderSide(color: AppColors.red),
-        ),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: tokens.bgPaper,
+      contentTextStyle: TextStyle(color: tokens.textPrimary),
+      actionTextColor: tokens.primary,
+    ),
+    tooltipTheme: TooltipThemeData(
+      decoration: BoxDecoration(
+        color: tokens.bgPaper,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: tokens.separator),
       ),
-
-      /// dialog theme
-      dialogTheme: DialogTheme(
-        backgroundColor: AppColors.bgPaper,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      textStyle: TextStyle(
+        fontSize: AppTypography.bodySmall,
+        color: tokens.textPrimary,
       ),
-
-      dividerTheme: const DividerThemeData(
-        thickness: 1,
-        color: AppColors.bgPaper,
+    ),
+    cardTheme: CardThemeData(
+      color: tokens.bgPaper,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+    ),
+    dividerTheme: DividerThemeData(
+      thickness: 1,
+      color: tokens.separator,
+    ),
+    tabBarTheme: TabBarThemeData(
+      dividerColor: tokens.separator,
+      labelColor: tokens.primary,
+      unselectedLabelColor: tokens.textSecondary,
+      indicatorColor: tokens.primary,
+    ),
+    // 44pt minimum targets on the main Material controls.
+    iconButtonTheme: IconButtonThemeData(
+      style: IconButton.styleFrom(
+        minimumSize: const Size(44, 44),
+        foregroundColor: tokens.textSecondary,
       ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        minimumSize: const Size(44, 44),
+        foregroundColor: tokens.primary,
+      ),
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        minimumSize: const Size(44, 44),
+        backgroundColor: tokens.primary,
+        foregroundColor: tokens.onPrimary,
+        surfaceTintColor: Colors.transparent,
+      ),
+    ),
+    listTileTheme: ListTileThemeData(
+      iconColor: tokens.textSecondary,
+      textColor: tokens.textPrimary,
+      minTileHeight: 44,
+    ),
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: <TargetPlatform, PageTransitionsBuilder>{
+        TargetPlatform.android: AppPageTransitionBuilder(),
+        TargetPlatform.iOS: AppPageTransitionBuilder(),
+        TargetPlatform.macOS: AppPageTransitionBuilder(),
+        TargetPlatform.windows: AppPageTransitionBuilder(),
+        TargetPlatform.linux: AppPageTransitionBuilder(),
+        TargetPlatform.fuchsia: AppPageTransitionBuilder(),
+      },
+    ),
+  );
+}
 
-      /// Pin the TabBar divider (the line under the tabs) to the dark color
-      /// it had before the dark theme. The TabBar divider reads
-      /// TabBarTheme.dividerColor and falls back to the Material 3
-      /// outlineVariant default — not ThemeData.dividerColor — so the
-      /// brightness flip to dark had turned it white.
-      tabBarTheme: const TabBarThemeData(
-        dividerColor: Color(0x1F000000),
+ThemeData appDarkTheme() => appTheme(brightness: Brightness.dark);
+
+ThemeData appLightTheme() => appTheme(brightness: Brightness.light);
+
+/// Restrained route transition (Phase E): a 250ms ease-out fade with
+/// a 2% upward slide, no bounce. Under reduced motion
+/// (`MediaQuery.disableAnimations`) the page appears instantly.
+class AppPageTransitionBuilder extends PageTransitionsBuilder {
+  const AppPageTransitionBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (AppMotion.reducedMotion(context)) return child;
+    final CurvedAnimation curved = CurvedAnimation(
+      parent: animation,
+      curve: AppMotion.curve,
+      reverseCurve: Curves.easeIn,
+    );
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: Tween<Offset>(
+          begin: const Offset(0, 0.02),
+          end: Offset.zero,
+        ).animate(curved),
+        child: child,
       ),
     );
+  }
+}

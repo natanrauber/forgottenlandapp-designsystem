@@ -1,7 +1,7 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../../theme/colors.dart';
+import '../../theme/tokens.dart';
 
 /// [custom types]
 typedef Keyboard = TextInputType?;
@@ -27,6 +27,8 @@ class CustomTextField extends StatelessWidget {
     this.obscureText = false,
     this.suffixIcon,
     this.loading = false,
+    this.autofillHints,
+    this.textInputAction,
   });
 
   final bool enabled;
@@ -43,6 +45,11 @@ class CustomTextField extends StatelessWidget {
   final Widget? suffixIcon;
   final bool loading;
 
+  /// Autofill hints (username/current-password/new-password) so
+  /// password managers and the OS can fill the field (Phase E a11y).
+  final List<String>? autofillHints;
+  final TextInputAction? textInputAction;
+
   @override
   Widget build(BuildContext context) => Stack(
         alignment: Alignment.centerRight,
@@ -53,54 +60,59 @@ class CustomTextField extends StatelessWidget {
               enabled: enabled && !loading,
               controller: controller,
               obscureText: obscureText,
-              decoration: _decoration,
+              decoration: _decoration(context),
               keyboardType: keyboardType,
-              style: _textStyle,
+              style: _textStyle(context),
               inputFormatters: formatters,
               validator: validator,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               onChanged: onChanged,
               onSaved: onSaved,
               onEditingComplete: onEditingComplete,
+              autofillHints: autofillHints,
+              textInputAction: textInputAction,
             ),
           ),
 
           if (suffixIcon != null && !loading) suffixIcon!,
 
-          if (loading) _loading(),
+          if (loading) _loading(context),
         ],
       );
 
-  Color get _color => enabled && !loading ? AppColors.textPrimary : AppColors.textSecondary;
+  Color _color(BuildContext context) => enabled && !loading
+      ? context.colors.textPrimary
+      : context.colors.textSecondary;
 
-  TextStyle get _textStyle => TextStyle(
+  TextStyle _textStyle(BuildContext context) => TextStyle(
         fontSize: 14,
-        height: 1,
-        color: _color,
+        height: 1.2,
+        color: _color(context),
       );
 
-  InputDecoration get _decoration => InputDecoration(
+  InputDecoration _decoration(BuildContext context) => InputDecoration(
         filled: true,
         labelText: label,
-        labelStyle: const TextStyle(color: AppColors.textSecondary),
-        floatingLabelStyle: const TextStyle(
+        labelStyle: TextStyle(color: context.colors.textSecondary),
+        floatingLabelStyle: TextStyle(
           fontSize: 14,
           height: 1,
-          color: AppColors.primary,
+          color: context.colors.primary,
         ),
         prefixText: prefixText,
-        prefixStyle: _textStyle,
+        prefixStyle: _textStyle(context),
+        errorStyle: TextStyle(color: context.colors.dangerText),
       );
 
-  Widget _loading() => Container(
+  Widget _loading(BuildContext context) => Container(
         margin: const EdgeInsets.only(right: 12),
         alignment: Alignment.centerRight,
-        child: const SizedBox(
+        child: SizedBox(
           height: 14,
           width: 14,
           child: CircularProgressIndicator(
             strokeWidth: 2,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );

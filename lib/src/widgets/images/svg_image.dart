@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../theme/tokens.dart';
+
 class SvgImage extends StatefulWidget {
   const SvgImage({
     this.height,
     this.width,
     this.asset,
     this.icon,
-    this.iconColor = Colors.white,
+    this.iconColor,
     this.backgroundColor = Colors.transparent,
     this.iconSize,
     this.radius = 0,
@@ -19,7 +21,8 @@ class SvgImage extends StatefulWidget {
   final String? asset;
   final Color backgroundColor;
   final IconData? icon;
-  final Color iconColor;
+  /// Null = themed textPrimary token.
+  final Color? iconColor;
   final double? iconSize;
   final double radius;
 
@@ -64,7 +67,7 @@ class _SvgImageState extends State<SvgImage> {
                       size: constraint.biggest.width <= constraint.biggest.height
                           ? constraint.biggest.width * 0.60
                           : constraint.biggest.height * 0.60,
-                      color: widget.iconColor,
+                      color: widget.iconColor ?? context.colors.textPrimary,
                     ),
                   ),
           );

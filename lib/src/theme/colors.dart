@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Static dark palette. Phase E: surfaces must read the
+/// brightness-aware [AppThemeTokens] via `context.colors` instead, so
+/// light mode works; these constants remain the dark token source.
 class AppColors {
   static const Color blue = Color(0XFF4285F4);
   static const Color green = Color(0xFF3CC13B);
@@ -13,9 +16,24 @@ class AppColors {
   static const Color danger = red;
   static const Color warning = yellow;
 
+  /// Danger for small text on [bgPaper]. [danger] measures 3.75:1 there
+  /// (WCAG AA needs 4.5:1 for body text — the death-reason line was the
+  /// failing case); this lighter red measures 6.73:1. Keep [danger] for
+  /// icons, badges and accent bars, where 3:1 applies.
+  static const Color dangerText = Color(0xFFF28B82);
+
+  /// Hairline separator on dark grouped surfaces (white at 10%).
+  static const Color separator = Color(0x1AFFFFFF);
+
+  /// Segmented control surfaces (Phase D): solid iOS-style track and
+  /// selected thumb, opaque on both [bgDefault] and [bgPaper]. No
+  /// translucent/blurred variant exists by decision (2026-12-13).
+  static const Color segmentedTrack = bgPaper;
+  static const Color segmentedThumb = Color(0xFF3A3A3C);
+
   static const Color grey1 = Color(0XFFFAFAFA); // FAFAFA
   static const Color grey2 = Color(0XFFD1D1D1); // D1D1D1
-  static const Color grey3 = Color(0XFF5F5F5F); // F5F5F5
+  static const Color grey3 = Color(0XFF5F5F5F); // 5F5F5F
 
   static const Color black = Color(0xFF000000);
   static const Color black05 = Color(0x0C000000);
