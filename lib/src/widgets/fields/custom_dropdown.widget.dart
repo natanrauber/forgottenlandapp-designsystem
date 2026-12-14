@@ -89,7 +89,11 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
                 onChanged: (T? value) {
                   final String? label =
                       widget.analyticsLabel ?? widget.labelText;
-                  if (label != null) {
+                  // Re-selecting the current value is not a change, so
+                  // it must not emit component_select. The onChanged
+                  // callback below still fires either way, preserving
+                  // the existing consumer contract.
+                  if (label != null && value != widget.selectedItem) {
                     DsAnalytics.log('select',
                         component: 'dropdown',
                         label: label,

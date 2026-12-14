@@ -59,4 +59,38 @@ void main() {
     DsAnalytics.log('tap', component: 'x', label: 'y');
     expect(DsAnalytics.sanitize('  Level Up / Down '), 'level_up_down');
   });
+
+  testWidgets('CustomDropdown re-selecting current value emits no select',
+      (WidgetTester tester) async {
+    final List<String?> changes = <String?>[];
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: CustomDropdown<String>(
+          labelText: 'World',
+          itemList: const <String>['Antica', 'Secura'],
+          selectedItem: 'Antica',
+          onChanged: changes.add,
+        ),
+      ),
+    ));
+
+    // Open the popup and re-select the already-selected value.
+    await tester.tap(find.byType(CustomDropdown<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Antica').last);
+    await tester.pumpAndSettle();
+    expect(changes, <String?>['Antica']);
+    expect(events, isEmpty);
+
+    // Selecting a different value still emits component_select once.
+    await tester.tap(find.byType(CustomDropdown<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Secura').last);
+    await tester.pumpAndSettle();
+    expect(changes, <String?>['Antica', 'Secura']);
+    expect(events, hasLength(1));
+    expect(events.single.$1, 'component_select');
+    expect(events.single.$2['component'], 'dropdown');
+    expect(events.single.$2['value'], 'secura');
+  });
 }
