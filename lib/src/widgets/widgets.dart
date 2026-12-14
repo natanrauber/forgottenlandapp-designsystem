@@ -11,6 +11,7 @@ export './lists/grouped_list.dart';
 export './others/better_text.dart';
 export './others/clickable_container.dart';
 export './others/error_builder.dart';
+export './others/feature_icon_tile.dart';
 export './others/shimmer_loading.dart';
 export './others/status_badge.dart';
 export './states/empty_state.dart';
