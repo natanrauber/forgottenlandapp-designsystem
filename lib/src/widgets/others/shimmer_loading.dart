@@ -18,6 +18,33 @@ class Shimmer extends StatefulWidget {
 class ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
   late AnimationController _shimmerController;
 
+  // The ancestor Shimmer is mounted permanently (e.g. around the whole
+  // home page), so the controller must only repeat while at least one
+  // descendant ShimmerLoading is actually loading. Descendants register
+  // themselves here; at zero the animation stops instead of ticking
+  // (and scheduling frames) forever behind static content.
+  int _activeLoaders = 0;
+  bool _reducedMotion = false;
+
+  void _registerLoader() {
+    _activeLoaders++;
+    _syncAnimation();
+  }
+
+  void _unregisterLoader() {
+    if (_activeLoaders > 0) _activeLoaders--;
+    _syncAnimation();
+  }
+
+  void _syncAnimation() {
+    if (_reducedMotion || _activeLoaders == 0) {
+      _shimmerController.stop();
+    } else if (!_shimmerController.isAnimating) {
+      _shimmerController.repeat(
+          min: -0.5, max: 1.5, period: const Duration(milliseconds: 1000));
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -29,12 +56,8 @@ class ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Reduced motion: static placeholder, no sweeping gradient.
-    if (AppMotion.reducedMotion(context)) {
-      _shimmerController.stop();
-    } else if (!_shimmerController.isAnimating) {
-      _shimmerController.repeat(
-          min: -0.5, max: 1.5, period: const Duration(milliseconds: 1000));
-    }
+    _reducedMotion = AppMotion.reducedMotion(context);
+    _syncAnimation();
   }
 
   @override
@@ -104,6 +127,7 @@ class ShimmerLoading extends StatefulWidget {
 
 class _ShimmerLoadingState extends State<ShimmerLoading> {
   Listenable? _shimmerChanges;
+  ShimmerState? _registeredShimmer;
 
   @override
   void didChangeDependencies() {
@@ -115,10 +139,29 @@ class _ShimmerLoadingState extends State<ShimmerLoading> {
     if (_shimmerChanges != null) {
       _shimmerChanges!.addListener(_onShimmerChange);
     }
+    _syncRegistration();
+  }
+
+  @override
+  void didUpdateWidget(ShimmerLoading oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isLoading != widget.isLoading) _syncRegistration();
+  }
+
+  // Keep the ancestor's active-loader count in step with isLoading so
+  // its controller repeats only while something is loading.
+  void _syncRegistration() {
+    final ShimmerState? shimmer = widget.isLoading ? Shimmer.of(context) : null;
+    if (_registeredShimmer == shimmer) return;
+    _registeredShimmer?._unregisterLoader();
+    _registeredShimmer = shimmer;
+    _registeredShimmer?._registerLoader();
   }
 
   @override
   void dispose() {
+    _registeredShimmer?._unregisterLoader();
+    _registeredShimmer = null;
     _shimmerChanges?.removeListener(_onShimmerChange);
     super.dispose();
   }
