@@ -87,18 +87,20 @@ class GroupedListRow extends StatelessWidget {
         bottom: isLast ? Radius.circular(radius) : Radius.zero,
       );
 
-  BoxBorder? get _border {
-    if (accentColor == null && borderColor == null) return null;
-    final BorderSide outline = borderColor == null
-        ? BorderSide.none
-        : BorderSide(color: borderColor!);
+  /// Outer outline of the group: sides on every row, top on the
+  /// first, bottom on the last, in the visible surfaceBorder token
+  /// (separator alone left groups blending into the page). An
+  /// explicit [borderColor] outlines the whole row instead.
+  BoxBorder _border(AppThemeTokens colors) {
+    final BorderSide outline =
+        BorderSide(color: borderColor ?? colors.surfaceBorder);
     return Border(
       left: accentColor == null
           ? outline
           : BorderSide(color: accentColor!, width: 3),
-      top: outline,
+      top: isFirst || borderColor != null ? outline : BorderSide.none,
       right: outline,
-      bottom: outline,
+      bottom: isLast || borderColor != null ? outline : BorderSide.none,
     );
   }
 
@@ -140,7 +142,7 @@ class GroupedListRow extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor ?? colors.bgPaper,
         borderRadius: _borderRadius,
-        border: _border,
+        border: _border(colors),
       ),
       child: ClipRRect(
         borderRadius: _borderRadius,
@@ -153,22 +155,21 @@ class GroupedListRow extends StatelessWidget {
             focusColor: colors.focusRing.withValues(alpha: 0.18),
             splashColor: hoverColor ?? colors.bgHover,
             highlightColor: Colors.transparent,
-            mouseCursor: onTap == null
-                ? MouseCursor.defer
-                : SystemMouseCursors.click,
+            mouseCursor:
+                onTap == null ? MouseCursor.defer : SystemMouseCursors.click,
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 44),
               child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Padding(padding: padding, child: child),
-                if (_separatorVisible)
-                  Padding(
-                    padding: EdgeInsets.only(left: separatorIndent),
-                    child: Container(height: 1, color: colors.separator),
-                  ),
-              ],
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Padding(padding: padding, child: child),
+                  if (_separatorVisible)
+                    Padding(
+                      padding: EdgeInsets.only(left: separatorIndent),
+                      child: Container(height: 1, color: colors.separator),
+                    ),
+                ],
               ),
             ),
           ),
@@ -212,8 +213,23 @@ class GroupedList extends StatelessWidget {
             header!,
             const SizedBox(height: AppSpacing.sm),
           ],
-          for (int i = 0; i < rows.length; i++)
-            rows[i]._positioned(first: i == 0, last: i == rows.length - 1),
+          // Shadow under the whole group so it lifts off the page
+          // background; rows carry the outline themselves.
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadius.iosCard),
+              boxShadow: context.colors.cardShadow,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                for (int i = 0; i < rows.length; i++)
+                  rows[i]
+                      ._positioned(first: i == 0, last: i == rows.length - 1),
+              ],
+            ),
+          ),
         ],
       );
 }

@@ -22,8 +22,17 @@ class AppColors {
   /// icons, badges and accent bars, where 3:1 applies.
   static const Color dangerText = Color(0xFFF28B82);
 
-  /// Hairline separator on dark grouped surfaces (white at 10%).
-  static const Color separator = Color(0x1AFFFFFF);
+  /// Hairline separator on dark grouped surfaces (white at 18% —
+  /// 10% was nearly invisible, rows read as floating text).
+  static const Color separator = Color(0x2EFFFFFF);
+
+  /// Visible outline for cards/panels on dark (iOS systemGray4-ish):
+  /// distinct from both [bgPaper] and [bgDefault] so a surface reads
+  /// as a surface, not floating text (2026-12-14).
+  static const Color surfaceBorder = Color(0xFF48484A);
+
+  /// Card shadow color on dark.
+  static const Color cardShadow = Color(0x59000000);
 
   /// Segmented control surfaces (Phase D): solid iOS-style track and
   /// selected thumb, opaque on both [bgDefault] and [bgPaper]. No

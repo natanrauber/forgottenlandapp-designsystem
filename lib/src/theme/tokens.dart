@@ -123,6 +123,8 @@ class AppThemeTokens {
     this.heatHigh = const Color(0xFFFF6B5E),
     this.dragHandle = AppColors.grey3,
     this.inputBorder = AppColors.bgPaper,
+    this.surfaceBorder = AppColors.surfaceBorder,
+    this.cardShadowColor = AppColors.cardShadow,
   });
 
   final Brightness brightness;
@@ -169,6 +171,53 @@ class AppThemeTokens {
   final Color dragHandle;
   final Color inputBorder;
 
+  /// Visible card/panel outline (2026-12-14): [separator] alone was
+  /// too faint in light mode and cards blended into the page
+  /// background. Light is iOS systemGray3 #AEAEB2, dark #48484A —
+  /// readable against both [bgPaper] and [bgDefault].
+  final Color surfaceBorder;
+
+  /// Soft shadow under cards/panels so surfaces lift off the page
+  /// background (and off the photo backdrop) in both themes.
+  final Color cardShadowColor;
+
+  List<BoxShadow> get cardShadow => <BoxShadow>[
+        BoxShadow(
+          color: cardShadowColor,
+          blurRadius: 12,
+          offset: const Offset(0, 2),
+        ),
+      ];
+
+  /// Standard card/panel surface: [bgPaper] fill, visible
+  /// [surfaceBorder] outline, soft shadow, iOS card radius.
+  /// Nested surfaces inside a panel should use [insetDecoration]
+  /// so the two levels do not share one fill.
+  BoxDecoration cardDecoration({
+    Color? color,
+    double radius = AppRadius.iosCard,
+    bool shadow = true,
+  }) =>
+      BoxDecoration(
+        color: color ?? bgPaper,
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: surfaceBorder),
+        boxShadow: shadow ? cardShadow : null,
+      );
+
+  /// Inset surface inside a [cardDecoration] panel (menu buttons,
+  /// sidebar widgets): [bgDefault] fill so it contrasts with the
+  /// panel's [bgPaper], same visible outline, no shadow.
+  BoxDecoration insetDecoration({
+    Color? color,
+    double radius = AppRadius.iosCard,
+  }) =>
+      BoxDecoration(
+        color: color ?? bgDefault,
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: surfaceBorder),
+      );
+
   /// Visible keyboard focus indicator color.
   Color get focusRing => primary;
 
@@ -192,7 +241,8 @@ class AppThemeTokens {
     textSecondary: Color(0xFF636366),
     primary: Color(0xFF0066D6),
     onPrimary: Color(0xFFFFFFFF),
-    separator: Color(0x243C3C43),
+    // iOS separator is 36% #3C3C43; 14% was nearly invisible.
+    separator: Color(0x5C3C3C43),
     segmentedTrack: Color(0xFFE3E3E8),
     segmentedThumb: Color(0xFFFFFFFF),
     link: Color(0xFF0066D6),
@@ -206,6 +256,8 @@ class AppThemeTokens {
     heatHigh: Color(0xFFD70015),
     dragHandle: Color(0xFFC7C7CC),
     inputBorder: Color(0xFFD1D1D6),
+    surfaceBorder: Color(0xFFAEAEB2),
+    cardShadowColor: Color(0x1F000000),
   );
 
   static AppThemeTokens forBrightness(Brightness brightness) =>
