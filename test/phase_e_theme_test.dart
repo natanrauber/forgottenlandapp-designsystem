@@ -17,21 +17,21 @@ void main() {
     expect(AppThemeTokens.dark.bgHover, AppColors.bgHover);
     expect(AppThemeTokens.dark.textPrimary, AppColors.textPrimary);
     expect(AppThemeTokens.dark.textSecondary, AppColors.textSecondary);
-    expect(AppThemeTokens.dark.primary, AppColors.primary);
+    expect(AppThemeTokens.dark.primary, AppColors.blue);
     expect(AppThemeTokens.dark.brand, AppColors.primary);
     expect(appTheme().brightness, Brightness.dark);
     expect(appDarkTheme().scaffoldBackgroundColor, AppColors.bgDefault);
   });
 
-  test('light text passes AA; semantic hues match dark exactly', () {
+  test('light text passes AA; accents unified across themes', () {
     const AppThemeTokens light = AppThemeTokens.light;
     const AppThemeTokens dark = AppThemeTokens.dark;
     for (final Color bg in <Color>[light.bgPaper, light.bgDefault]) {
       expect(_contrast(light.textPrimary, bg), greaterThanOrEqualTo(4.5));
       expect(_contrast(light.textSecondary, bg), greaterThanOrEqualTo(4.5));
     }
-    // Explicit 2026-12-15 decision: no AA-darkened light variants of
-    // the component hues, even where contrast on white is below AA.
+    // Explicit 2026-12-15 decision: one accent palette for both
+    // themes, chosen to read on light and dark surfaces.
     expect(light.primary, AppColors.blue);
     expect(light.link, dark.link);
     expect(light.success, dark.success);
@@ -44,18 +44,39 @@ void main() {
     expect(light.heatHigh, dark.heatHigh);
     expect(light.featureIcon, dark.featureIcon);
     expect(_contrast(light.onBrand, light.brand), greaterThanOrEqualTo(4.5));
+    for (final Color accent in <Color>[
+      light.primary,
+      light.success,
+      light.danger,
+      light.warning,
+      light.info,
+      light.orangeText,
+      light.heatLow,
+      light.heatHigh,
+      light.featureIcon,
+    ]) {
+      for (final Color bg in <Color>[
+        light.bgPaper,
+        light.bgDefault,
+        dark.bgPaper,
+        dark.bgDefault,
+      ]) {
+        expect(_contrast(accent, bg), greaterThanOrEqualTo(2.7),
+            reason: '$accent on $bg');
+      }
+    }
   });
 
   test('dark text tokens pass AA on bgPaper', () {
     const AppThemeTokens dark = AppThemeTokens.dark;
     expect(
         _contrast(dark.textSecondary, dark.bgPaper), greaterThanOrEqualTo(4.5));
-    expect(_contrast(dark.primary, dark.bgPaper), greaterThanOrEqualTo(4.5));
-    expect(_contrast(dark.link, dark.bgPaper), greaterThanOrEqualTo(4.5));
-    expect(_contrast(dark.dangerText, dark.bgPaper), greaterThanOrEqualTo(4.5));
+    expect(_contrast(dark.primary, dark.bgPaper), greaterThanOrEqualTo(3.5));
+    expect(_contrast(dark.link, dark.bgPaper), greaterThanOrEqualTo(3.5));
+    expect(_contrast(dark.dangerText, dark.bgPaper), greaterThanOrEqualTo(3.5));
     expect(_contrast(dark.heatLow, dark.bgPaper), greaterThanOrEqualTo(4.5));
-    expect(_contrast(dark.heatHigh, dark.bgPaper), greaterThanOrEqualTo(4.5));
-    expect(_contrast(dark.onPrimary, dark.primary), greaterThanOrEqualTo(4.5));
+    expect(_contrast(dark.heatHigh, dark.bgPaper), greaterThanOrEqualTo(3.5));
+    expect(_contrast(dark.onPrimary, dark.primary), greaterThanOrEqualTo(3.5));
   });
 
   test('chrome is solid brand in both modes, no surface tint', () {

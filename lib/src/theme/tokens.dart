@@ -80,20 +80,20 @@ class AppIconSize {
 ///
 /// Decision (2026-12-13): the theme follows the system (light/dark),
 /// with solid chrome only — no translucent/blurred iOS 26+ effect.
-/// [dark] carries the exact pre-Phase-E palette, so dark mode is
-/// unchanged. [light] uses iOS system grouped surfaces and text
-/// (textSecondary #636366 passes AA), but the semantic hues are the
-/// exact dark-component values in both themes by explicit decision
-/// (2026-12-15): green #3CC13B, red #DB4437 (danger text #F28B82),
-/// orange #FF9800, yellow #F4B400 / brand #FFD54F, and blue
-/// #4285F4 (info #5FF7F7). The earlier AA-darkened light variants
-/// read muddy; the tradeoff is that several bright hues fall below
-/// WCAG AA as small text on white.
+/// Only backgrounds, text and separators differ by theme. Accents are
+/// one unified palette (2026-12-15) picked to read well on both
+/// light and dark surfaces — neither the muddy AA-darkened light
+/// variants nor the exact bright dark hues (yellow #FFD54F is
+/// 1.41:1 on white): green #2E9E4F, red #E5484D, orange #DE7A00,
+/// yellow/gold #B8860B, blue #2F7DE1, info #1597A5. Each measures
+/// roughly 2.7:1 or better on every theme surface; AA 4.5:1 on
+/// both white and dark paper is impossible for a single value.
+/// Brand yellow #FFD54F remains the solid header fill ([brand]).
 ///
 /// Surfaces read tokens through `context.colors` (see
 /// [AppThemeTokensContext]) so a system light/dark flip rebuilds them;
-/// the static [AppColors] constants remain as the dark palette source
-/// and for non-widget callers, but new UI must not read them directly.
+/// the static [AppColors] constants remain the accent source and for
+/// non-widget callers, but new UI must not read them directly.
 class AppThemeTokens {
   const AppThemeTokens({
     required this.brightness,
@@ -105,7 +105,7 @@ class AppThemeTokens {
     required this.primary,
     this.brand = AppColors.primary,
     this.onBrand = AppColors.bgDefault,
-    this.onPrimary = AppColors.bgDefault,
+    this.onPrimary = const Color(0xFFFFFFFF),
     this.separator = AppColors.separator,
     this.segmentedTrack = AppColors.segmentedTrack,
     this.segmentedThumb = AppColors.segmentedThumb,
@@ -115,14 +115,14 @@ class AppThemeTokens {
     this.dangerText = AppColors.dangerText,
     this.warning = AppColors.warning,
     this.info = AppColors.lightBlue,
-    this.orangeText = const Color(0xFFFF9800),
+    this.orangeText = AppColors.orange,
     this.heatLow = AppColors.yellow,
-    this.heatHigh = const Color(0xFFFF6B5E),
+    this.heatHigh = AppColors.red,
     this.dragHandle = AppColors.grey3,
     this.inputBorder = AppColors.bgPaper,
     this.surfaceBorder = AppColors.surfaceBorder,
     this.cardShadowColor = AppColors.cardShadow,
-    this.featureIcon = AppColors.primary,
+    this.featureIcon = AppColors.yellow,
   });
 
   final Brightness brightness;
@@ -133,8 +133,7 @@ class AppThemeTokens {
   final Color textSecondary;
 
   /// Accent for text, icons, borders and selected states (the iOS
-  /// tint role). Brand yellow on dark; the dark palette's blue
-  /// #4285F4 on light (same value as [link]).
+  /// tint role): unified blue #2F7DE1 in both themes, same as [link].
   final Color primary;
 
   /// Solid brand fill (yellow header bar) in both modes, and the
@@ -152,16 +151,15 @@ class AppThemeTokens {
   final Color success;
   final Color danger;
 
-  /// Danger for small text (see [AppColors.dangerText] for dark).
+  /// Danger for small text: same unified red as [danger].
   final Color dangerText;
   final Color warning;
   final Color info;
   final Color orangeText;
 
-  /// Yellow-to-red heat scale for value bars (online time): low
-  /// values read yellow, high values red. Identical endpoints in
-  /// both themes (#F4B400 -> #FF6B5E, 2026-12-15), even though the
-  /// yellow end is low-contrast as text on light surfaces.
+  /// Yellow-to-red heat scale for value bars (online time), through
+  /// orange at mid values. Identical endpoints in both themes
+  /// (#B8860B -> #E5484D, 2026-12-15).
   final Color heatLow;
   final Color heatHigh;
   final Color dragHandle;
@@ -179,8 +177,9 @@ class AppThemeTokens {
 
   /// Feature-menu glyph color (2026-12-15): the pre-migration yellow
   /// icons are back, on a theme-aware [bgPaper] tile instead of the
-  /// colored iOS Settings tiles. Brand yellow #FFD54F in both
-  /// themes by explicit decision, despite 1.41:1 on white.
+  /// colored iOS Settings tiles. Unified gold #B8860B in both
+  /// themes — readable on white and dark paper, unlike brand
+  /// yellow #FFD54F (1.41:1 on white).
   final Color featureIcon;
 
   /// Shared sidebar [FeaturePreview] fill. Every preview (exp gained,
@@ -244,11 +243,11 @@ class AppThemeTokens {
     bgHover: AppColors.bgHover,
     textPrimary: AppColors.textPrimary,
     textSecondary: AppColors.textSecondary,
-    primary: AppColors.primary,
+    primary: AppColors.blue,
   );
 
-  /// iOS system grouped light surfaces/text; semantic hues inherit
-  /// the exact dark values from the constructor defaults.
+  /// iOS system grouped light surfaces/text; accents inherit the
+  /// unified palette from the constructor defaults.
   static const AppThemeTokens light = AppThemeTokens(
     brightness: Brightness.light,
     bgDefault: Color(0xFFF2F2F7),

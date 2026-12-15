@@ -29,13 +29,10 @@ class EventStyle {
     }
   }
 
-  /// The color for small text naming an event [type]. Same as [colorFor]
-  /// except death/regression, whose red fails AA contrast as text on
-  /// bgPaper (3.75:1) and uses the dangerText token (6.73:1) instead.
-  /// Icons,
-  /// badges and accent bars keep [colorFor]. Pass `context.colors` so
-  /// light mode gets its own audited values; the default keeps the
-  /// dark palette for non-widget callers.
+  /// The color for small text naming an event [type]. Death/regression
+  /// use the dangerText token (same unified red as [colorFor] since
+  /// 2026-12-15). Pass `context.colors`; accents are identical in
+  /// both themes, only surfaces differ.
   static Color textColorFor(
     String? type, [
     AppThemeTokens tokens = AppThemeTokens.dark,
