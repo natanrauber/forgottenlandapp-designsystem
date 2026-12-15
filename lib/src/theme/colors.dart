@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 
-/// Static dark palette. Phase E: surfaces must read the
-/// brightness-aware [AppThemeTokens] via `context.colors` instead, so
-/// light mode works; these constants remain the dark token source.
+/// Static palette. Surfaces/text/separators are brightness-aware via
+/// [AppThemeTokens] (`context.colors`); the accent hues below are a
+/// single unified palette chosen to read on both light and dark
+/// surfaces (2026-12-15), so only backgrounds differ by theme.
 class AppColors {
-  static const Color blue = Color(0XFF4285F4);
-  static const Color green = Color(0xFF3CC13B);
-  static const Color red = Color(0xFFDB4437);
-  static const Color yellow = Color(0xFFF4B400);
-  static const Color lightBlue = Color(0xFF5FF7F7);
+  static const Color blue = Color(0xFF2F7DE1);
+  static const Color green = Color(0xFF2E9E4F);
+  static const Color red = Color(0xFFE5484D);
+  static const Color yellow = Color(0xFFB8860B);
+  static const Color lightBlue = Color(0xFF1597A5);
+  static const Color orange = Color(0xFFDE7A00);
 
   /// Semantic colors: use intent, not hue, so a status reads the same
   /// everywhere it appears.
@@ -16,11 +18,9 @@ class AppColors {
   static const Color danger = red;
   static const Color warning = yellow;
 
-  /// Danger for small text on [bgPaper]. [danger] measures 3.75:1 there
-  /// (WCAG AA needs 4.5:1 for body text — the death-reason line was the
-  /// failing case); this lighter red measures 6.73:1. Keep [danger] for
-  /// icons, badges and accent bars, where 3:1 applies.
-  static const Color dangerText = Color(0xFFF28B82);
+  /// Danger text uses the same unified red as [danger] in both
+  /// themes (3.91:1 on white, 4.11:1 on dark paper).
+  static const Color dangerText = red;
 
   /// Hairline separator on dark grouped surfaces (white at 18% —
   /// 10% was nearly invisible, rows read as floating text).
