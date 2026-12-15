@@ -125,6 +125,7 @@ class AppThemeTokens {
     this.inputBorder = AppColors.bgPaper,
     this.surfaceBorder = AppColors.surfaceBorder,
     this.cardShadowColor = AppColors.cardShadow,
+    this.featureIcon = AppColors.primary,
   });
 
   final Brightness brightness;
@@ -180,6 +181,15 @@ class AppThemeTokens {
   /// Soft shadow under cards/panels so surfaces lift off the page
   /// background (and off the photo backdrop) in both themes.
   final Color cardShadowColor;
+
+  /// Feature-menu glyph color (2026-12-15): the pre-migration yellow
+  /// icons are back, on a theme-aware [bgPaper] tile instead of the
+  /// colored iOS Settings tiles. Dark keeps brand yellow #FFD54F;
+  /// light uses amber #9A6200 — stock yellow measures 1.41:1 on
+  /// white, this measures 5.10:1 on [bgPaper] and 4.57:1 on
+  /// [bgDefault] (AA), while staying recognizably yellow/gold
+  /// rather than the retired brown-reading #8A5A00.
+  final Color featureIcon;
 
   /// Shared sidebar [FeaturePreview] fill. Every preview (exp gained,
   /// online time, latest events, rook master, top level, online now)
@@ -272,6 +282,7 @@ class AppThemeTokens {
     inputBorder: Color(0xFFD1D1D6),
     surfaceBorder: Color(0xFFAEAEB2),
     cardShadowColor: Color(0x1F000000),
+    featureIcon: Color(0xFF9A6200),
   );
 
   static AppThemeTokens forBrightness(Brightness brightness) =>
