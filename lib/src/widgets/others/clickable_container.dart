@@ -106,32 +106,53 @@ class _ClickableContainerState extends State<ClickableContainer> {
         child: child,
       );
     }
+    // The InkWell sits INSIDE the filled AnimatedContainer, on its
+    // own transparent Material (the GroupedListRow structure): ink
+    // features paint on the Material surface below the InkWell's
+    // child, so with the InkWell outside, the opaque fill covered
+    // the keyboard-focus tint and the splash completely — Tab focus
+    // was invisible on every opaque surface (sidebar previews,
+    // menu/grid buttons). Padding/alignment move to the inner
+    // Container so the ink covers the padding too and the child
+    // keeps its exact layout; callers pass both statically, so
+    // losing AnimatedContainer's padding/alignment animation (the
+    // fill/size animation stays) changes nothing in practice.
     final Widget content = MouseRegion(
       cursor: widget.enabled && widget.onTap != null
           ? SystemMouseCursors.click
           : MouseCursor.defer,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: widget.enabled && widget.onTap != null ? _handleTap : null,
-          onHover: (bool value) => setState(() => _hover = value),
-          borderRadius: radius,
-          // Visible keyboard focus (Phase E), distinct from hover.
-          focusColor: context.colors.focusRing.withValues(alpha: 0.18),
-          hoverColor: Colors.transparent,
-          splashColor: context.colors.focusRing.withValues(alpha: 0.12),
-          child: AnimatedContainer(
-            duration: AppMotion.durationFor(context, AppMotion.fast),
-            curve: AppMotion.curve,
-            height: widget.height,
-            width: widget.width,
-            constraints: widget.constraints,
-            padding: widget.padding,
-            margin: widget.margin,
-            alignment: widget.alignment,
-            decoration: fill,
-            foregroundDecoration: outline,
-            child: child,
+      child: AnimatedContainer(
+        duration: AppMotion.durationFor(context, AppMotion.fast),
+        curve: AppMotion.curve,
+        height: widget.height,
+        width: widget.width,
+        constraints: widget.constraints,
+        margin: widget.margin,
+        decoration: fill,
+        foregroundDecoration: outline,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: widget.enabled && widget.onTap != null ? _handleTap : null,
+            onHover: (bool value) => setState(() => _hover = value),
+            // Clip the ink to the surface shape, not its bounds.
+            borderRadius:
+                decoration.shape == BoxShape.circle ? null : radius,
+            customBorder: decoration.shape == BoxShape.circle
+                ? const CircleBorder()
+                : null,
+            // Visible keyboard focus (Phase E), distinct from hover.
+            focusColor: context.colors.focusRing.withValues(alpha: 0.18),
+            hoverColor: Colors.transparent,
+            splashColor: context.colors.focusRing.withValues(alpha: 0.12),
+            // The splash already carries the press feedback; the
+            // default highlight would double-tint above the fill.
+            highlightColor: Colors.transparent,
+            child: Container(
+              padding: widget.padding,
+              alignment: widget.alignment,
+              child: child,
+            ),
           ),
         ),
       ),
