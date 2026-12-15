@@ -1,40 +1,11 @@
-import 'dart:math' as math;
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 
-double _contrast(Color a, Color b) {
-  double luminance(Color c) {
-    double channel(double v) =>
-        v <= 0.03928 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4) as double;
-    return 0.2126 * channel(c.r) +
-        0.7152 * channel(c.g) +
-        0.0722 * channel(c.b);
-  }
-
-  final double la = luminance(a);
-  final double lb = luminance(b);
-  return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
-}
-
 void main() {
-  test('yellow feature glyph passes AA on both theme surfaces', () {
-    for (final AppThemeTokens tokens in <AppThemeTokens>[
-      AppThemeTokens.light,
-      AppThemeTokens.dark,
-    ]) {
-      for (final Color surface in <Color>[tokens.bgPaper, tokens.bgDefault]) {
-        expect(
-          _contrast(tokens.featureIcon, surface),
-          greaterThanOrEqualTo(4.5),
-          reason:
-              '${tokens.brightness} glyph ${tokens.featureIcon} on $surface',
-        );
-      }
-    }
-    // Dark keeps the pre-migration brand yellow exactly.
+  test('yellow feature glyph is identical in both themes', () {
+    expect(AppThemeTokens.light.featureIcon, AppColors.primary);
     expect(AppThemeTokens.dark.featureIcon, AppColors.primary);
   });
 

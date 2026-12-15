@@ -23,27 +23,27 @@ void main() {
     expect(appDarkTheme().scaffoldBackgroundColor, AppColors.bgDefault);
   });
 
-  test('light palette passes AA for small text on paper and default', () {
+  test('light text passes AA; semantic hues match dark exactly', () {
     const AppThemeTokens light = AppThemeTokens.light;
+    const AppThemeTokens dark = AppThemeTokens.dark;
     for (final Color bg in <Color>[light.bgPaper, light.bgDefault]) {
       expect(_contrast(light.textPrimary, bg), greaterThanOrEqualTo(4.5));
       expect(_contrast(light.textSecondary, bg), greaterThanOrEqualTo(4.5));
-      expect(_contrast(light.primary, bg), greaterThanOrEqualTo(4.5));
-      expect(_contrast(light.link, bg), greaterThanOrEqualTo(4.5));
-      expect(_contrast(light.success, bg), greaterThanOrEqualTo(4.5));
-      expect(_contrast(light.dangerText, bg), greaterThanOrEqualTo(4.5));
-      expect(_contrast(light.warning, bg), greaterThanOrEqualTo(4.5));
-      expect(_contrast(light.info, bg), greaterThanOrEqualTo(4.5));
-      expect(_contrast(light.orangeText, bg), greaterThanOrEqualTo(4.5));
-      expect(_contrast(light.heatLow, bg), greaterThanOrEqualTo(4.5));
-      expect(_contrast(light.heatHigh, bg), greaterThanOrEqualTo(4.5));
     }
-    // Brand yellow is a solid fill only: onBrand on brand passes AA,
-    // brand as text on white would not (1.41:1).
+    // Explicit 2026-12-15 decision: no AA-darkened light variants of
+    // the component hues, even where contrast on white is below AA.
+    expect(light.primary, AppColors.blue);
+    expect(light.link, dark.link);
+    expect(light.success, dark.success);
+    expect(light.danger, dark.danger);
+    expect(light.dangerText, dark.dangerText);
+    expect(light.warning, dark.warning);
+    expect(light.info, dark.info);
+    expect(light.orangeText, dark.orangeText);
+    expect(light.heatLow, dark.heatLow);
+    expect(light.heatHigh, dark.heatHigh);
+    expect(light.featureIcon, dark.featureIcon);
     expect(_contrast(light.onBrand, light.brand), greaterThanOrEqualTo(4.5));
-    expect(_contrast(light.brand, light.bgPaper), lessThan(4.5));
-    expect(
-        _contrast(light.onPrimary, light.primary), greaterThanOrEqualTo(4.5));
   });
 
   test('dark text tokens pass AA on bgPaper', () {
