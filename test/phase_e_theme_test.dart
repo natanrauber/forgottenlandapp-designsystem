@@ -17,22 +17,30 @@ void main() {
     expect(AppThemeTokens.dark.bgHover, AppColors.bgHover);
     expect(AppThemeTokens.dark.textPrimary, AppColors.textPrimary);
     expect(AppThemeTokens.dark.textSecondary, AppColors.textSecondary);
-    expect(AppThemeTokens.dark.primary, AppColors.blue);
+    expect(AppThemeTokens.dark.primary, AppColors.primary);
     expect(AppThemeTokens.dark.brand, AppColors.primary);
     expect(appTheme().brightness, Brightness.dark);
     expect(appDarkTheme().scaffoldBackgroundColor, AppColors.bgDefault);
   });
 
-  test('light text passes AA; accents unified across themes', () {
+  test('light text passes AA; accents are exact master values', () {
     const AppThemeTokens light = AppThemeTokens.light;
     const AppThemeTokens dark = AppThemeTokens.dark;
     for (final Color bg in <Color>[light.bgPaper, light.bgDefault]) {
       expect(_contrast(light.textPrimary, bg), greaterThanOrEqualTo(4.5));
       expect(_contrast(light.textSecondary, bg), greaterThanOrEqualTo(4.5));
     }
-    // Explicit 2026-12-15 decision: one accent palette for both
-    // themes, chosen to read on light and dark surfaces.
-    expect(light.primary, AppColors.blue);
+    // Explicit 2026-12-15 decision: copy the pre-DS master accent
+    // values exactly; light and dark differ only in backgrounds/text.
+    expect(AppColors.primary, const Color(0xFFFFD54F));
+    expect(AppColors.blue, const Color(0xFF4285F4));
+    expect(AppColors.green, const Color(0xFF3CC13B));
+    expect(AppColors.red, const Color(0xFFDB4437));
+    expect(AppColors.yellow, const Color(0xFFF4B400));
+    expect(AppColors.lightBlue, const Color(0xFF5FF7F7));
+    expect(AppColors.orange, const Color(0xFFFF9800));
+    expect(light.primary, AppColors.primary);
+    expect(light.primary, dark.primary);
     expect(light.link, dark.link);
     expect(light.success, dark.success);
     expect(light.danger, dark.danger);
@@ -44,27 +52,6 @@ void main() {
     expect(light.heatHigh, dark.heatHigh);
     expect(light.featureIcon, dark.featureIcon);
     expect(_contrast(light.onBrand, light.brand), greaterThanOrEqualTo(4.5));
-    for (final Color accent in <Color>[
-      light.primary,
-      light.success,
-      light.danger,
-      light.warning,
-      light.info,
-      light.orangeText,
-      light.heatLow,
-      light.heatHigh,
-      light.featureIcon,
-    ]) {
-      for (final Color bg in <Color>[
-        light.bgPaper,
-        light.bgDefault,
-        dark.bgPaper,
-        dark.bgDefault,
-      ]) {
-        expect(_contrast(accent, bg), greaterThanOrEqualTo(2.7),
-            reason: '$accent on $bg');
-      }
-    }
   });
 
   test('dark text tokens pass AA on bgPaper', () {

@@ -81,14 +81,12 @@ class AppIconSize {
 /// Decision (2026-12-13): the theme follows the system (light/dark),
 /// with solid chrome only — no translucent/blurred iOS 26+ effect.
 /// Only backgrounds, text and separators differ by theme. Accents are
-/// one unified palette (2026-12-15) picked to read well on both
-/// light and dark surfaces — neither the muddy AA-darkened light
-/// variants nor the exact bright dark hues (yellow #FFD54F is
-/// 1.41:1 on white): green #2E9E4F, red #E5484D, orange #DE7A00,
-/// yellow/gold #B8860B, blue #2F7DE1, info #1597A5. Each measures
-/// roughly 2.7:1 or better on every theme surface; AA 4.5:1 on
-/// both white and dark paper is impossible for a single value.
-/// Brand yellow #FFD54F remains the solid header fill ([brand]).
+/// copied exactly from the pre-DS-migration master palette (client
+/// master, DS 3176936): primary #FFD54F, blue #4285F4, green
+/// #3CC13B, red #DB4437, yellow #F4B400, lightBlue #5FF7F7 and
+/// orange #FF9800 (Flutter `Colors.orange` in master BetterText).
+/// Light uses the same accent values as dark (2026-12-15); do not
+/// substitute darkened or invented hues.
 ///
 /// Surfaces read tokens through `context.colors` (see
 /// [AppThemeTokensContext]) so a system light/dark flip rebuilds them;
@@ -105,7 +103,7 @@ class AppThemeTokens {
     required this.primary,
     this.brand = AppColors.primary,
     this.onBrand = AppColors.bgDefault,
-    this.onPrimary = const Color(0xFFFFFFFF),
+    this.onPrimary = AppColors.bgDefault,
     this.separator = AppColors.separator,
     this.segmentedTrack = AppColors.segmentedTrack,
     this.segmentedThumb = AppColors.segmentedThumb,
@@ -122,7 +120,7 @@ class AppThemeTokens {
     this.inputBorder = AppColors.bgPaper,
     this.surfaceBorder = AppColors.surfaceBorder,
     this.cardShadowColor = AppColors.cardShadow,
-    this.featureIcon = AppColors.yellow,
+    this.featureIcon = AppColors.primary,
   });
 
   final Brightness brightness;
@@ -132,8 +130,8 @@ class AppThemeTokens {
   final Color textPrimary;
   final Color textSecondary;
 
-  /// Accent for text, icons, borders and selected states (the iOS
-  /// tint role): unified blue #2F7DE1 in both themes, same as [link].
+  /// Master primary accent for text, icons, borders and selected
+  /// states: #FFD54F in both themes, exactly as pre-migration.
   final Color primary;
 
   /// Solid brand fill (yellow header bar) in both modes, and the
@@ -151,7 +149,7 @@ class AppThemeTokens {
   final Color success;
   final Color danger;
 
-  /// Danger for small text: same unified red as [danger].
+  /// Danger for small text: master red, same as [danger].
   final Color dangerText;
   final Color warning;
   final Color info;
@@ -159,7 +157,7 @@ class AppThemeTokens {
 
   /// Yellow-to-red heat scale for value bars (online time), through
   /// orange at mid values. Identical endpoints in both themes
-  /// (#B8860B -> #E5484D, 2026-12-15).
+  /// (#F4B400 -> #DB4437, copied from master).
   final Color heatLow;
   final Color heatHigh;
   final Color dragHandle;
@@ -177,9 +175,8 @@ class AppThemeTokens {
 
   /// Feature-menu glyph color (2026-12-15): the pre-migration yellow
   /// icons are back, on a theme-aware [bgPaper] tile instead of the
-  /// colored iOS Settings tiles. Unified gold #B8860B in both
-  /// themes — readable on white and dark paper, unlike brand
-  /// yellow #FFD54F (1.41:1 on white).
+  /// colored iOS Settings tiles. Master primary #FFD54F in both
+  /// themes, exactly as the pre-migration menu icons.
   final Color featureIcon;
 
   /// Shared sidebar [FeaturePreview] fill. Every preview (exp gained,
@@ -243,11 +240,11 @@ class AppThemeTokens {
     bgHover: AppColors.bgHover,
     textPrimary: AppColors.textPrimary,
     textSecondary: AppColors.textSecondary,
-    primary: AppColors.blue,
+    primary: AppColors.primary,
   );
 
   /// iOS system grouped light surfaces/text; accents inherit the
-  /// unified palette from the constructor defaults.
+  /// exact master palette from the constructor defaults.
   static const AppThemeTokens light = AppThemeTokens(
     brightness: Brightness.light,
     bgDefault: Color(0xFFF2F2F7),
@@ -255,8 +252,7 @@ class AppThemeTokens {
     bgHover: Color(0xFFE5E5EA),
     textPrimary: Color(0xFF1C1C1E),
     textSecondary: Color(0xFF636366),
-    primary: AppColors.blue,
-    onPrimary: Color(0xFFFFFFFF),
+    primary: AppColors.primary,
     // iOS separator is 36% #3C3C43; 14% was nearly invisible.
     separator: Color(0x5C3C3C43),
     segmentedTrack: Color(0xFFE3E3E8),

@@ -4,8 +4,7 @@ import '../../analytics/ds_analytics.dart';
 import '../../theme/tokens.dart';
 import '../../utils/dismiss_keyboard.dart';
 
-/// Primary action button (Phase E): solid primary fill (brand yellow
-/// on dark, audited amber on light), a real button for keyboard and
+/// Primary action button (Phase E): solid master primary fill (#FFD54F in both themes), a real button for keyboard and
 /// screen readers — Tab reaches it, Enter/Space activates, the focus
 /// fill is visible — and a 44pt+ target that grows with text scaling
 /// instead of clipping its label.
