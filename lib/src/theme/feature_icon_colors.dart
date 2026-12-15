@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// iOS Settings-style feature icon tile fills (2026-12-14).
+/// Former iOS Settings-style feature icon tile fills (2026-12-14),
+/// retired 2026-12-15 in favor of yellow glyphs on a theme-aware
+/// tile (see FeatureIconTile / AppThemeTokens.featureIcon). Kept
+/// only so existing references keep compiling; do not use in new UI.
 ///
 /// Each feature gets one distinct semantic color, identical in light
 /// and dark mode (Settings tiles do not flip with appearance), with a
@@ -9,6 +12,8 @@ import 'package:flutter/material.dart';
 /// white-on-tile measures at least 4.5:1 — verified in
 /// `feature_icon_tile_test.dart`. Do not lighten a value without
 /// re-checking that test.
+@Deprecated('Colored feature tiles retired 2026-12-15; use '
+    'AppThemeTokens.featureIcon for the yellow glyph.')
 class FeatureIconColors {
   static const Color home = Color(0xFF0066D6); // systemBlue, AA
   static const Color highscores = Color(0xFF5E5CE6); // systemIndigo
