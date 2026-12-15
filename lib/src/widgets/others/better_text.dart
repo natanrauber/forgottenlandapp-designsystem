@@ -4,8 +4,8 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../theme/tokens.dart';
 
-/// Tag styles resolved from the ambient brightness tokens (Phase E),
-/// so `<primary>`/`<blue>`/`<red>` etc. pass AA in light mode too.
+/// Tag styles resolved from the ambient brightness tokens. Accent
+/// tags use the exact pre-DS master hues in both themes.
 /// `<white>` means primary text (white on dark, near-black on light).
 Map<String, Map<String, dynamic>> _tagsFor(AppThemeTokens colors) =>
     <String, Map<String, dynamic>>{
@@ -52,8 +52,7 @@ Map<String, Map<String, dynamic>> _tagsFor(AppThemeTokens colors) =>
       },
       '<red>': <String, dynamic>{
         'regex': '<red>(.*?)<red>',
-        // Text token: the danger red fails AA for small text on
-        // bgPaper in both modes; dangerText is the audited value.
+        // Master red in both themes.
         'style': TextStyle(
             color: colors.dangerText, decorationColor: colors.dangerText),
       },

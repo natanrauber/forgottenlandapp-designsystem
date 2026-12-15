@@ -13,8 +13,8 @@ import '../../theme/tokens.dart';
 /// Cupertino filled set chosen 2026-12-14; only the colors revert:
 /// tile fill is [AppThemeTokens.bgPaper] (white on light, dark paper
 /// on dark) with a [AppThemeTokens.surfaceBorder] outline, glyph is
-/// [AppThemeTokens.featureIcon] (brand yellow on dark, AA amber on
-/// light). Disabled features drop to secondary text color, as
+/// [AppThemeTokens.featureIcon] (master primary #FFD54F in both
+/// themes). Disabled features drop to secondary text color, as
 /// before the migration.
 ///
 /// The tile is decorative: the surrounding button/row carries the

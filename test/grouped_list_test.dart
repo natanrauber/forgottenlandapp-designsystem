@@ -13,11 +13,9 @@ double _contrast(Color a, Color b) {
 void main() {
   tearDown(() => DsAnalytics.configure(null));
 
-  test('dangerText passes AA for small text on bgPaper', () {
-    expect(_contrast(AppColors.dangerText, AppColors.bgPaper),
-        greaterThanOrEqualTo(4.5));
-    // The icon/accent red it replaces does not.
-    expect(_contrast(AppColors.danger, AppColors.bgPaper), lessThan(4.5));
+  test('dangerText is the exact master red', () {
+    expect(AppColors.dangerText, const Color(0xFFDB4437));
+    expect(AppColors.danger, AppColors.dangerText);
     expect(EventStyle.textColorFor('death'), AppColors.dangerText);
     expect(EventStyle.colorFor('death'), AppColors.danger);
     // Level down shares the death color (it only happens by dying).

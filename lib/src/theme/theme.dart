@@ -10,10 +10,12 @@ import 'tokens.dart';
 /// [appDarkTheme] with `ThemeMode.system`. Dark carries the exact
 /// pre-Phase-E palette; light is the contrast-audited iOS grouped
 /// palette in [AppThemeTokens.light]. Chrome stays solid in both
-/// modes — the yellow brand app bar is opaque, `surfaceTintColor` is
+/// modes — accents are the exact pre-DS master palette in both
+/// themes; the yellow brand app bar is opaque, `surfaceTintColor` is
 /// transparent everywhere so Material 3 adds no translucent tint, and
 /// there is no blur/material effect anywhere (Natan, 2026-12-13).
 ///
+/// Only backgrounds/text/separators differ by brightness.
 /// Defaults to dark so existing callers (`appTheme()`) are unchanged.
 ThemeData appTheme({Brightness brightness = Brightness.dark}) {
   final AppThemeTokens tokens = AppThemeTokens.forBrightness(brightness);
@@ -36,9 +38,9 @@ ThemeData appTheme({Brightness brightness = Brightness.dark}) {
       surface: tokens.bgDefault,
       error: tokens.dangerText,
       onPrimary: tokens.onPrimary,
-      onSecondary: tokens.onPrimary,
+      onSecondary: Colors.white,
       onSurface: tokens.textPrimary,
-      onError: isDark ? AppColors.bgDefault : Colors.white,
+      onError: Colors.white,
       brightness: brightness,
     ),
     scaffoldBackgroundColor: tokens.bgDefault,

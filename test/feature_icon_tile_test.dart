@@ -5,8 +5,8 @@ import 'package:forgottenlandapp_designsystem/designsystem.dart';
 
 void main() {
   test('yellow feature glyph is identical in both themes', () {
-    expect(AppThemeTokens.light.featureIcon, AppColors.yellow);
-    expect(AppThemeTokens.dark.featureIcon, AppColors.yellow);
+    expect(AppThemeTokens.light.featureIcon, AppColors.primary);
+    expect(AppThemeTokens.dark.featureIcon, AppColors.primary);
   });
 
   testWidgets('tile is theme surface with yellow glyph; disabled secondary',

@@ -30,7 +30,7 @@ class EventStyle {
   }
 
   /// The color for small text naming an event [type]. Death/regression
-  /// use the dangerText token (same unified red as [colorFor] since
+  /// use the dangerText token (same master red as [colorFor] since
   /// 2026-12-15). Pass `context.colors`; accents are identical in
   /// both themes, only surfaces differ.
   static Color textColorFor(

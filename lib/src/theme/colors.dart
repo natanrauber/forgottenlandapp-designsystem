@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 
-/// Static palette. Surfaces/text/separators are brightness-aware via
-/// [AppThemeTokens] (`context.colors`); the accent hues below are a
-/// single unified palette chosen to read on both light and dark
-/// surfaces (2026-12-15), so only backgrounds differ by theme.
+/// Static palette copied exactly from the pre-DS-migration master
+/// colors (client master, DS 3176936, 2025-10-07). Surfaces, text
+/// and separators are brightness-aware via [AppThemeTokens]
+/// (`context.colors`); accent hues are identical in light and dark,
+/// so only backgrounds/text differ by theme (2026-12-15).
 class AppColors {
-  static const Color blue = Color(0xFF2F7DE1);
-  static const Color green = Color(0xFF2E9E4F);
-  static const Color red = Color(0xFFE5484D);
-  static const Color yellow = Color(0xFFB8860B);
-  static const Color lightBlue = Color(0xFF1597A5);
-  static const Color orange = Color(0xFFDE7A00);
+  static const Color blue = Color(0xFF4285F4);
+  static const Color green = Color(0xFF3CC13B);
+  static const Color red = Color(0xFFDB4437);
+  static const Color yellow = Color(0xFFF4B400);
+  static const Color lightBlue = Color(0xFF5FF7F7);
+
+  /// Flutter `Colors.orange`, as used by master BetterText `<orange>`.
+  static const Color orange = Color(0xFFFF9800);
 
   /// Semantic colors: use intent, not hue, so a status reads the same
   /// everywhere it appears.
@@ -18,8 +21,8 @@ class AppColors {
   static const Color danger = red;
   static const Color warning = yellow;
 
-  /// Danger text uses the same unified red as [danger] in both
-  /// themes (3.91:1 on white, 4.11:1 on dark paper).
+  /// Danger text uses the master red, same as [danger], in both
+  /// themes.
   static const Color dangerText = red;
 
   /// Hairline separator on dark grouped surfaces (white at 18% —
