@@ -81,17 +81,14 @@ class AppIconSize {
 /// Decision (2026-12-13): the theme follows the system (light/dark),
 /// with solid chrome only — no translucent/blurred iOS 26+ effect.
 /// [dark] carries the exact pre-Phase-E palette, so dark mode is
-/// unchanged. [light] is the iOS system grouped palette, contrast
-/// audited for WCAG AA small text on both [bgPaper] and [bgDefault]:
-/// textSecondary #636366 (5.99:1 / 5.37:1; the prepared #8A8A8E was
-/// 3.44:1 and failed). Interactive tint follows iOS system colors,
-/// darkened where the stock value fails AA small text: primary/link
-/// systemBlue #007AFF -> #0066D6 (5.42 / 4.86), success systemGreen
-/// -> #1C7C34 (5.27), danger systemRed -> #D70015 (5.38), warning/
-/// orange systemOrange -> #C93400 (5.28; redder iOS orange, less brown). The legacy darkened-amber
-/// primary #8A5A00 read as light brown on light surfaces and was
-/// retired 2026-12-13; brand yellow #FFD54F stays only as the solid
-/// header fill via [brand]/[onBrand], never text on light surfaces.
+/// unchanged. [light] uses iOS system grouped surfaces and text
+/// (textSecondary #636366 passes AA), but the semantic hues are the
+/// exact dark-component values in both themes by explicit decision
+/// (2026-12-15): green #3CC13B, red #DB4437 (danger text #F28B82),
+/// orange #FF9800, yellow #F4B400 / brand #FFD54F, and blue
+/// #4285F4 (info #5FF7F7). The earlier AA-darkened light variants
+/// read muddy; the tradeoff is that several bright hues fall below
+/// WCAG AA as small text on white.
 ///
 /// Surfaces read tokens through `context.colors` (see
 /// [AppThemeTokensContext]) so a system light/dark flip rebuilds them;
@@ -136,8 +133,8 @@ class AppThemeTokens {
   final Color textSecondary;
 
   /// Accent for text, icons, borders and selected states (the iOS
-  /// tint role). Brand yellow on dark; AA-darkened iOS systemBlue
-  /// on light.
+  /// tint role). Brand yellow on dark; the dark palette's blue
+  /// #4285F4 on light (same value as [link]).
   final Color primary;
 
   /// Solid brand fill (yellow header bar) in both modes, and the
@@ -162,11 +159,9 @@ class AppThemeTokens {
   final Color orangeText;
 
   /// Yellow-to-red heat scale for value bars (online time): low
-  /// values read yellow, high values red, in both themes. The
-  /// endpoints double as the value text color, so each passes AA
-  /// small-text contrast on its theme's surfaces — light [heatLow]
-  /// is a darkened golden yellow (#856A00, 5.17:1 on white) rather
-  /// than stock yellow, which is unreadable as text on light.
+  /// values read yellow, high values red. Identical endpoints in
+  /// both themes (#F4B400 -> #FF6B5E, 2026-12-15), even though the
+  /// yellow end is low-contrast as text on light surfaces.
   final Color heatLow;
   final Color heatHigh;
   final Color dragHandle;
@@ -184,11 +179,8 @@ class AppThemeTokens {
 
   /// Feature-menu glyph color (2026-12-15): the pre-migration yellow
   /// icons are back, on a theme-aware [bgPaper] tile instead of the
-  /// colored iOS Settings tiles. Dark keeps brand yellow #FFD54F;
-  /// light uses amber #9A6200 — stock yellow measures 1.41:1 on
-  /// white, this measures 5.10:1 on [bgPaper] and 4.57:1 on
-  /// [bgDefault] (AA), while staying recognizably yellow/gold
-  /// rather than the retired brown-reading #8A5A00.
+  /// colored iOS Settings tiles. Brand yellow #FFD54F in both
+  /// themes by explicit decision, despite 1.41:1 on white.
   final Color featureIcon;
 
   /// Shared sidebar [FeaturePreview] fill. Every preview (exp gained,
@@ -255,7 +247,8 @@ class AppThemeTokens {
     primary: AppColors.primary,
   );
 
-  /// iOS system grouped light palette, contrast-audited (see class doc).
+  /// iOS system grouped light surfaces/text; semantic hues inherit
+  /// the exact dark values from the constructor defaults.
   static const AppThemeTokens light = AppThemeTokens(
     brightness: Brightness.light,
     bgDefault: Color(0xFFF2F2F7),
@@ -263,26 +256,16 @@ class AppThemeTokens {
     bgHover: Color(0xFFE5E5EA),
     textPrimary: Color(0xFF1C1C1E),
     textSecondary: Color(0xFF636366),
-    primary: Color(0xFF0066D6),
+    primary: AppColors.blue,
     onPrimary: Color(0xFFFFFFFF),
     // iOS separator is 36% #3C3C43; 14% was nearly invisible.
     separator: Color(0x5C3C3C43),
     segmentedTrack: Color(0xFFE3E3E8),
     segmentedThumb: Color(0xFFFFFFFF),
-    link: Color(0xFF0066D6),
-    success: Color(0xFF1C7C34),
-    danger: Color(0xFFD70015),
-    dangerText: Color(0xFFD70015),
-    warning: Color(0xFFC93400),
-    info: Color(0xFF00696D),
-    orangeText: Color(0xFFC93400),
-    heatLow: Color(0xFF856A00),
-    heatHigh: Color(0xFFD70015),
     dragHandle: Color(0xFFC7C7CC),
     inputBorder: Color(0xFFD1D1D6),
     surfaceBorder: Color(0xFFAEAEB2),
     cardShadowColor: Color(0x1F000000),
-    featureIcon: Color(0xFF9A6200),
   );
 
   static AppThemeTokens forBrightness(Brightness brightness) =>
