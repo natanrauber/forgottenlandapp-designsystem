@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import 'colors.dart';
 
@@ -18,7 +19,7 @@ class EventStyle {
       case 'regression':
         return const EventStyle(AppColors.red, Icons.trending_down);
       case 'death':
-        return const EventStyle(AppColors.red, Icons.heart_broken);
+        return EventStyle(AppColors.red, MdiIcons.skull);
       default:
         return const EventStyle(AppColors.textSecondary, Icons.circle_outlined);
     }
