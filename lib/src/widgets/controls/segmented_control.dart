@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -84,8 +86,7 @@ class AppSegmentedControl<T> extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<AppSegmentedControl<T>> createState() =>
-      _AppSegmentedControlState<T>();
+  State<AppSegmentedControl<T>> createState() => _AppSegmentedControlState<T>();
 }
 
 class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
@@ -94,8 +95,8 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
 
   bool get _interactive => widget.enabled && widget.onChanged != null;
 
-  int get _selectedIndex =>
-      widget.segments.indexWhere((AppSegment<T> s) => s.value == widget.selected);
+  int get _selectedIndex => widget.segments
+      .indexWhere((AppSegment<T> s) => s.value == widget.selected);
 
   @override
   void initState() {
@@ -142,13 +143,13 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
       if (!mounted) return;
       final int index = _selectedIndex;
       if (index < 0 || index >= _segmentKeys.length) return;
-      final BuildContext? segmentContext =
-          _segmentKeys[index].currentContext;
+      final BuildContext? segmentContext = _segmentKeys[index].currentContext;
       if (segmentContext == null) return;
       Scrollable.ensureVisible(
         segmentContext,
         alignment: 0.5,
-        duration: AppMotion.durationFor(context, const Duration(milliseconds: 200)),
+        duration:
+            AppMotion.durationFor(context, const Duration(milliseconds: 200)),
         curve: Curves.easeOut,
       );
     });
@@ -174,8 +175,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
 
   KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
     if (!_interactive || event is KeyUpEvent) return KeyEventResult.ignored;
-    final int focused =
-        _focusNodes.indexWhere((FocusNode n) => n.hasFocus);
+    final int focused = _focusNodes.indexWhere((FocusNode n) => n.hasFocus);
     final int current = focused >= 0 ? focused : _selectedIndex;
     switch (event.logicalKey) {
       case LogicalKeyboardKey.arrowRight:
@@ -200,20 +200,46 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final Widget row = Row(
+  static const double _gap = 4;
+
+  // Segments always fill the available width; scrollable sets only
+  // scroll when labels cannot fit at that equal width.
+  Widget _row(BuildContext context, double available) {
+    final int count = widget.segments.length;
+    final double equal =
+        available.isFinite ? (available - 4 - _gap * (count - 1)) / count : 0;
+    double width(int i) {
+      final TextPainter painter = TextPainter(
+        text: TextSpan(
+          text: widget.segments[i].label,
+          style: const TextStyle(
+              fontSize: AppTypography.body, fontWeight: FontWeight.w600),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final double icon = widget.segments[i].icon == null ? 0 : 28;
+      return math.max(
+          equal, math.max(widget.minSegmentWidth, painter.width + 28 + icon));
+    }
+
+    return Row(
       mainAxisSize: widget.isScrollable ? MainAxisSize.min : MainAxisSize.max,
       children: <Widget>[
-        for (int i = 0; i < widget.segments.length; i++)
+        for (int i = 0; i < count; i++) ...<Widget>[
+          if (i > 0) const SizedBox(width: _gap),
           if (widget.isScrollable)
-            _segment(context, i)
+            SizedBox(width: width(i), child: _segment(context, i))
           else
             Expanded(child: _segment(context, i)),
+        ],
       ],
     );
+  }
 
+  @override
+  Widget build(BuildContext context) {
     final Widget track = Container(
+      width: double.infinity,
       constraints: const BoxConstraints(minHeight: 48),
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
@@ -221,13 +247,15 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
         borderRadius: BorderRadius.circular(AppRadius.iosGrouped),
         border: Border.all(color: context.colors.separator),
       ),
-      child: widget.isScrollable
-          ? SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              physics: const BouncingScrollPhysics(),
-              child: row,
-            )
-          : row,
+      child: LayoutBuilder(
+        builder: (_, BoxConstraints constraints) => widget.isScrollable
+            ? SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                child: _row(context, constraints.maxWidth),
+              )
+            : _row(context, constraints.maxWidth),
+      ),
     );
 
     final Widget control = Focus(
@@ -316,9 +344,8 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
             focusColor: context.colors.focusRing.withValues(alpha: 0.18),
             splashColor: context.colors.bgHover,
             highlightColor: Colors.transparent,
-            mouseCursor: _interactive
-                ? SystemMouseCursors.click
-                : MouseCursor.defer,
+            mouseCursor:
+                _interactive ? SystemMouseCursors.click : MouseCursor.defer,
             child: content,
           ),
         ),
