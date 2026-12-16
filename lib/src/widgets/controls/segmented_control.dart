@@ -7,7 +7,8 @@ import '../../tokens/tokens.dart';
 
 /// One option of an [AppSegmentedControl].
 class AppSegment<T> {
-  const AppSegment({required this.value, required this.label, this.semanticLabel});
+  const AppSegment(
+      {required this.value, required this.label, this.semanticLabel});
 
   final T value;
   final String label;
@@ -49,8 +50,8 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
   List<GlobalKey> _keys = <GlobalKey>[];
 
   bool get _interactive => widget.enabled && widget.onChanged != null;
-  int get _selectedIndex =>
-      widget.segments.indexWhere((AppSegment<T> s) => s.value == widget.selected);
+  int get _selectedIndex => widget.segments
+      .indexWhere((AppSegment<T> s) => s.value == widget.selected);
 
   @override
   void initState() {
@@ -82,7 +83,8 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
   }
 
   void _select(int index) {
-    if (!_interactive || widget.segments[index].value == widget.selected) return;
+    if (!_interactive || widget.segments[index].value == widget.selected)
+      return;
     if (widget.analyticsLabel != null) {
       DsAnalytics.componentSelect('segmented_control', widget.analyticsLabel!);
     }
@@ -114,7 +116,10 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
       mainAxisSize: widget.isScrollable ? MainAxisSize.min : MainAxisSize.max,
       children: <Widget>[
         for (int i = 0; i < widget.segments.length; i++)
-          if (widget.isScrollable) _segment(i) else Expanded(child: _segment(i)),
+          if (widget.isScrollable)
+            _segment(i)
+          else
+            Expanded(child: _segment(i)),
       ],
     );
     final Widget track = Container(
@@ -137,7 +142,8 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
       child: Opacity(opacity: _interactive ? 1 : 0.5, child: track),
     );
     if (widget.semanticLabel == null) return control;
-    return Semantics(container: true, label: widget.semanticLabel, child: control);
+    return Semantics(
+        container: true, label: widget.semanticLabel, child: control);
   }
 
   Widget _segment(int index) {
@@ -179,8 +185,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
                 style: TextStyle(
                   fontSize: AppTypography.body,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-                  color:
-                      selected ? AppColors.primary : AppColors.textSecondary,
+                  color: selected ? AppColors.primary : AppColors.textSecondary,
                 ),
               ),
             ),
