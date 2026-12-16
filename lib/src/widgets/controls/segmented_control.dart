@@ -1,0 +1,192 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../analytics/ds_analytics.dart';
+import '../../theme/colors.dart';
+import '../../tokens/tokens.dart';
+
+/// One option of an [AppSegmentedControl].
+class AppSegment<T> {
+  const AppSegment({required this.value, required this.label, this.semanticLabel});
+
+  final T value;
+  final String label;
+  final String? semanticLabel;
+}
+
+/// Button-like selector for mutually exclusive filters, recreated in
+/// the master idiom (bgPaper track, yellow selected label) for the
+/// no-redesign release line. Same API as the redesign component so
+/// call sites match across branches. [isScrollable] keeps intrinsic
+/// segment widths for longer sets (highscores/creatures categories)
+/// and scrolls the selected segment into view; otherwise segments
+/// share the width equally (events type).
+class AppSegmentedControl<T> extends StatefulWidget {
+  const AppSegmentedControl({
+    super.key,
+    required this.segments,
+    required this.selected,
+    required this.onChanged,
+    this.enabled = true,
+    this.isScrollable = false,
+    this.analyticsLabel,
+    this.semanticLabel,
+  });
+
+  final List<AppSegment<T>> segments;
+  final T selected;
+  final ValueChanged<T>? onChanged;
+  final bool enabled;
+  final bool isScrollable;
+  final String? analyticsLabel;
+  final String? semanticLabel;
+
+  @override
+  State<AppSegmentedControl<T>> createState() => _AppSegmentedControlState<T>();
+}
+
+class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
+  List<GlobalKey> _keys = <GlobalKey>[];
+
+  bool get _interactive => widget.enabled && widget.onChanged != null;
+  int get _selectedIndex =>
+      widget.segments.indexWhere((AppSegment<T> s) => s.value == widget.selected);
+
+  @override
+  void initState() {
+    super.initState();
+    _syncKeys();
+    _scrollSelectedIntoView();
+  }
+
+  @override
+  void didUpdateWidget(AppSegmentedControl<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.segments.length != widget.segments.length) _syncKeys();
+    if (oldWidget.selected != widget.selected) _scrollSelectedIntoView();
+  }
+
+  void _syncKeys() => _keys =
+      List<GlobalKey>.generate(widget.segments.length, (_) => GlobalKey());
+
+  void _scrollSelectedIntoView() {
+    if (!widget.isScrollable) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _selectedIndex < 0) return;
+      final BuildContext? segment = _keys[_selectedIndex].currentContext;
+      if (segment != null) {
+        Scrollable.ensureVisible(segment,
+            alignment: 0.5, duration: const Duration(milliseconds: 200));
+      }
+    });
+  }
+
+  void _select(int index) {
+    if (!_interactive || widget.segments[index].value == widget.selected) return;
+    if (widget.analyticsLabel != null) {
+      DsAnalytics.componentSelect('segmented_control', widget.analyticsLabel!);
+    }
+    widget.onChanged!(widget.segments[index].value);
+  }
+
+  KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
+    if (!_interactive || event is KeyUpEvent) return KeyEventResult.ignored;
+    final int current = _selectedIndex < 0 ? 0 : _selectedIndex;
+    final int? next = switch (event.logicalKey) {
+      LogicalKeyboardKey.arrowRight ||
+      LogicalKeyboardKey.arrowDown =>
+        (current + 1) % widget.segments.length,
+      LogicalKeyboardKey.arrowLeft ||
+      LogicalKeyboardKey.arrowUp =>
+        (current - 1 + widget.segments.length) % widget.segments.length,
+      LogicalKeyboardKey.home => 0,
+      LogicalKeyboardKey.end => widget.segments.length - 1,
+      _ => null,
+    };
+    if (next == null) return KeyEventResult.ignored;
+    _select(next);
+    return KeyEventResult.handled;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget row = Row(
+      mainAxisSize: widget.isScrollable ? MainAxisSize.min : MainAxisSize.max,
+      children: <Widget>[
+        for (int i = 0; i < widget.segments.length; i++)
+          if (widget.isScrollable) _segment(i) else Expanded(child: _segment(i)),
+      ],
+    );
+    final Widget track = Container(
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        color: AppColors.bgPaper,
+        borderRadius: BorderRadius.circular(AppRadius.card),
+      ),
+      child: widget.isScrollable
+          ? SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              physics: const BouncingScrollPhysics(),
+              child: row,
+            )
+          : row,
+    );
+    final Widget control = Focus(
+      canRequestFocus: false,
+      onKeyEvent: _handleKey,
+      child: Opacity(opacity: _interactive ? 1 : 0.5, child: track),
+    );
+    if (widget.semanticLabel == null) return control;
+    return Semantics(container: true, label: widget.semanticLabel, child: control);
+  }
+
+  Widget _segment(int index) {
+    final AppSegment<T> segment = widget.segments[index];
+    final bool selected = segment.value == widget.selected;
+    return Semantics(
+      key: _keys[index],
+      container: true,
+      checked: selected,
+      inMutuallyExclusiveGroup: true,
+      enabled: _interactive,
+      label: segment.semanticLabel ?? segment.label,
+      onTap: _interactive ? () => _select(index) : null,
+      child: ExcludeSemantics(
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: _interactive ? () => _select(index) : null,
+            borderRadius: BorderRadius.circular(AppRadius.row),
+            hoverColor: AppColors.bgHover,
+            splashColor: AppColors.bgHover,
+            highlightColor: Colors.transparent,
+            mouseCursor:
+                _interactive ? SystemMouseCursors.click : MouseCursor.defer,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 100),
+              constraints: BoxConstraints(
+                  minHeight: 40, minWidth: widget.isScrollable ? 72 : 0),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              decoration: BoxDecoration(
+                color: selected ? AppColors.bgHover : Colors.transparent,
+                borderRadius: BorderRadius.circular(AppRadius.row),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                segment.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: AppTypography.body,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+                  color:
+                      selected ? AppColors.primary : AppColors.textSecondary,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

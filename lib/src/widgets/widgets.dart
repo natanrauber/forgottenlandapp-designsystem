@@ -1,4 +1,5 @@
 export './buttons/buttons.widget.dart';
+export './controls/segmented_control.dart';
 export './fields/custom_dropdown.widget.dart';
 export './fields/custom_text_field.widget.dart';
 export './images/svg_image.dart';
