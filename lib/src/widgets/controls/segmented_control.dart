@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -110,31 +112,58 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
     return KeyEventResult.handled;
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final Widget row = Row(
+  static const double _gap = 4;
+
+  // Segments always fill the available width; scrollable sets only
+  // scroll when labels cannot fit at that equal width.
+  Widget _row(double available) {
+    final int count = widget.segments.length;
+    final double equal =
+        available.isFinite ? (available - 4 - _gap * (count - 1)) / count : 0;
+    double width(int i) {
+      final TextPainter painter = TextPainter(
+        text: TextSpan(
+          text: widget.segments[i].label,
+          style: const TextStyle(
+              fontSize: AppTypography.body, fontWeight: FontWeight.w700),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      return math.max(equal, math.max(72, painter.width + 28));
+    }
+
+    return Row(
       mainAxisSize: widget.isScrollable ? MainAxisSize.min : MainAxisSize.max,
       children: <Widget>[
-        for (int i = 0; i < widget.segments.length; i++)
+        for (int i = 0; i < count; i++) ...<Widget>[
+          if (i > 0) const SizedBox(width: _gap),
           if (widget.isScrollable)
-            _segment(i)
+            SizedBox(width: width(i), child: _segment(i))
           else
             Expanded(child: _segment(i)),
+        ],
       ],
     );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final Widget track = Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
         color: AppColors.bgPaper,
         borderRadius: BorderRadius.circular(AppRadius.card),
       ),
-      child: widget.isScrollable
-          ? SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              physics: const BouncingScrollPhysics(),
-              child: row,
-            )
-          : row,
+      child: LayoutBuilder(
+        builder: (_, BoxConstraints constraints) => widget.isScrollable
+            ? SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                child: _row(constraints.maxWidth),
+              )
+            : _row(constraints.maxWidth),
+      ),
     );
     final Widget control = Focus(
       canRequestFocus: false,
