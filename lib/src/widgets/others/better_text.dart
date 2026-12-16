@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -91,7 +92,7 @@ Map<String, Map<String, dynamic>> _tagsFor(AppThemeTokens colors) =>
 ///   * blue: `<blue>text<blue>`
 ///   * green: `<green>text<green>`
 ///   * size 16: `<small>text<small>` TODO: make size tags dynamic
-class BetterText extends StatelessWidget {
+class BetterText extends StatefulWidget {
   const BetterText(
     this.text, {
     super.key,
@@ -101,6 +102,7 @@ class BetterText extends StatelessWidget {
     this.maxLines,
     this.selectable = true,
     this.hyperlink,
+    this.onLinkError,
   });
 
   final String text;
@@ -111,22 +113,59 @@ class BetterText extends StatelessWidget {
   final bool selectable; // overflow does not work with selectable
   final String? hyperlink;
 
+  /// Called when tapping a hyperlink fails to launch [hyperlink]
+  /// (the launcher reports failure or throws), instead of the failure
+  /// being dropped silently.
+  final void Function(String url)? onLinkError;
+
   @override
-  Widget build(BuildContext context) => selectable
+  State<BetterText> createState() => _BetterTextState();
+}
+
+class _BetterTextState extends State<BetterText> {
+  // Created once for the lifetime of the widget and disposed in
+  // [dispose], instead of allocating a new recognizer on every build.
+  // The tap handler reads the current [BetterText.hyperlink], so it
+  // stays correct if the hyperlink changes across rebuilds.
+  late final TapGestureRecognizer _linkRecognizer = TapGestureRecognizer()..onTap = _onLinkTap;
+
+  @override
+  void dispose() {
+    _linkRecognizer.dispose();
+    super.dispose();
+  }
+
+  Future<void> _onLinkTap() async {
+    final String? url = widget.hyperlink;
+    if (url == null) return;
+    try {
+      final bool launched = await launchUrlString(url);
+      if (!launched) {
+        debugPrint('BetterText: failed to launch hyperlink "$url"');
+        widget.onLinkError?.call(url);
+      }
+    } catch (error) {
+      debugPrint('BetterText: error launching hyperlink "$url": $error');
+      widget.onLinkError?.call(url);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.selectable
       ? SelectableText.rich(
           _buildTextSpan(context),
-          textAlign: textAlign,
-          textDirection: textDirection,
-          maxLines: maxLines,
-          style: style,
+          textAlign: widget.textAlign,
+          textDirection: widget.textDirection,
+          maxLines: widget.maxLines,
+          style: widget.style,
           scrollPhysics: const NeverScrollableScrollPhysics(),
         )
       : Text.rich(
           _buildTextSpan(context),
-          textAlign: textAlign,
-          textDirection: textDirection,
-          maxLines: maxLines,
-          style: style,
+          textAlign: widget.textAlign,
+          textDirection: widget.textDirection,
+          maxLines: widget.maxLines,
+          style: widget.style,
         );
 
   TextSpan _buildTextSpan(BuildContext context) {
@@ -142,12 +181,12 @@ class BetterText extends StatelessWidget {
 
     _applyStyles(pattern, children, tags);
 
-    return TextSpan(style: style, children: children);
+    return TextSpan(style: widget.style, children: children);
   }
 
   String _applyStyles(Pattern pattern, List<InlineSpan> children,
           Map<String, Map<String, dynamic>> tags) =>
-      text.splitMapJoin(
+      widget.text.splitMapJoin(
         pattern,
         onMatch: (Match match) {
           String? formattedText = match[0];
@@ -158,8 +197,8 @@ class BetterText extends StatelessWidget {
             if (RegExp(tags[tag]!['regex']! as String).hasMatch(match[0]!)) {
               formattedText = formattedText?.replaceAll(tag, '');
               newStyle = newStyle.merge(tags[tag]!['style'] as TextStyle);
-              if (tag == '<a>' && hyperlink != null) {
-                recognizer = TapGestureRecognizer()..onTap = () => launchUrlString(hyperlink!);
+              if (tag == '<a>' && widget.hyperlink != null) {
+                recognizer = _linkRecognizer;
               }
             }
           }
@@ -177,7 +216,7 @@ class BetterText extends StatelessWidget {
           return '';
         },
         onNonMatch: (String text) {
-          if (text.isNotEmpty) children.add(TextSpan(text: text, style: style));
+          if (text.isNotEmpty) children.add(TextSpan(text: text, style: widget.style));
           return '';
         },
       );
