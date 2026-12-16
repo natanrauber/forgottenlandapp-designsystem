@@ -51,33 +51,23 @@ class CustomTextField extends StatelessWidget {
   final TextInputAction? textInputAction;
 
   @override
-  Widget build(BuildContext context) => Stack(
-        alignment: Alignment.centerRight,
-        children: <Widget>[
-          //
-          Focus(
-            child: TextFormField(
-              enabled: enabled && !loading,
-              controller: controller,
-              obscureText: obscureText,
-              decoration: _decoration(context),
-              keyboardType: keyboardType,
-              style: _textStyle(context),
-              inputFormatters: formatters,
-              validator: validator,
-              autovalidateMode: AutovalidateMode.onUserInteraction,
-              onChanged: onChanged,
-              onSaved: onSaved,
-              onEditingComplete: onEditingComplete,
-              autofillHints: autofillHints,
-              textInputAction: textInputAction,
-            ),
-          ),
-
-          if (suffixIcon != null && !loading) suffixIcon!,
-
-          if (loading) _loading(context),
-        ],
+  Widget build(BuildContext context) => Focus(
+        child: TextFormField(
+          enabled: enabled && !loading,
+          controller: controller,
+          obscureText: obscureText,
+          decoration: _decoration(context),
+          keyboardType: keyboardType,
+          style: _textStyle(context),
+          inputFormatters: formatters,
+          validator: validator,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          onChanged: onChanged,
+          onSaved: onSaved,
+          onEditingComplete: onEditingComplete,
+          autofillHints: autofillHints,
+          textInputAction: textInputAction,
+        ),
       );
 
   Color _color(BuildContext context) => enabled && !loading
@@ -102,11 +92,13 @@ class CustomTextField extends StatelessWidget {
         prefixText: prefixText,
         prefixStyle: _textStyle(context),
         errorStyle: TextStyle(color: context.colors.dangerText),
+        // Native suffixIcon reserves horizontal space in the decoration,
+        // so typed text stops before the icon instead of running under it.
+        suffixIcon: loading ? _loading(context) : suffixIcon,
       );
 
-  Widget _loading(BuildContext context) => Container(
-        margin: const EdgeInsets.only(right: 12),
-        alignment: Alignment.centerRight,
+  Widget _loading(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(right: 12),
         child: SizedBox(
           height: 14,
           width: 14,
