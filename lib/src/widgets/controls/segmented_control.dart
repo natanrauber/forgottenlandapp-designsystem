@@ -121,15 +121,18 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
     final double equal =
         available.isFinite ? (available - 4 - _gap * (count - 1)) / count : 0;
     double width(int i) {
+      // Measure with the inherited style (MartianMono) and text scaler,
+      // bold for the selected state, or labels get trimmed.
       final TextPainter painter = TextPainter(
         text: TextSpan(
           text: widget.segments[i].label,
-          style: const TextStyle(
+          style: DefaultTextStyle.of(context).style.copyWith(
               fontSize: AppTypography.body, fontWeight: FontWeight.w700),
         ),
-        textDirection: TextDirection.ltr,
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
       )..layout();
-      return math.max(equal, math.max(72, painter.width + 28));
+      return math.max(equal, math.max(72, painter.width + 32));
     }
 
     return Row(
