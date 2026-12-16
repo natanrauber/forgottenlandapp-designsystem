@@ -42,10 +42,34 @@ void main() {
     );
 
     expect(find.text('Group'), findsOneWidget);
+    // Row shells only: every row decoration carries the group
+    // outline border. Matching every decorated Container also
+    // catches the GroupedList shadow container (PR #30), which is
+    // an ancestor of the rows and shifted every index.
     final List<Container> shells = tester
         .widgetList<Container>(find.byType(Container))
-        .where((Container c) => c.decoration is BoxDecoration)
+        .where((Container c) =>
+            c.decoration is BoxDecoration &&
+            (c.decoration! as BoxDecoration).border != null)
         .toList();
+    expect(shells, hasLength(3));
+    // The shadow wrapper itself: one container, card radius on all
+    // corners, shadow only (no fill/border of its own).
+    final List<Container> shadows = tester
+        .widgetList<Container>(find.byType(Container))
+        .where((Container c) =>
+            c.decoration is BoxDecoration &&
+            (c.decoration! as BoxDecoration).boxShadow != null)
+        .toList();
+    expect(shadows, hasLength(1));
+    final BoxDecoration shadowDecoration =
+        shadows.single.decoration! as BoxDecoration;
+    expect(
+      shadowDecoration.borderRadius,
+      BorderRadius.circular(AppRadius.iosCard),
+    );
+    expect(shadowDecoration.color, isNull);
+    expect(shadowDecoration.border, isNull);
     final List<BorderRadius> radii = shells
         .map((Container c) => (c.decoration! as BoxDecoration).borderRadius!
             as BorderRadius)

@@ -71,13 +71,24 @@ void main() {
       (shell.foregroundDecoration! as BoxDecoration).border,
       isNotNull,
     );
-    // Rows paint no fill of their own (hover shows through).
+    // Rows paint no fill of their own (hover shows through). Scope
+    // to the clipped row content: the shell's own fill (the
+    // Container AnimatedContainer builds internally) is an
+    // ancestor of the clip, not a row, and matching it here made
+    // the count 2 after PRs #30/#31.
     final Iterable<Container> filled = tester
-        .widgetList<Container>(find.byType(Container))
+        .widgetList<Container>(find.descendant(
+          of: find.byType(ClipRRect),
+          matching: find.byType(Container),
+        ))
         .where((Container c) =>
             c.decoration is BoxDecoration &&
             (c.decoration! as BoxDecoration).color != null);
     expect(filled, hasLength(1)); // the value bar only
+    expect(
+      (filled.single.decoration! as BoxDecoration).color,
+      Colors.green,
+    );
 
     await tester.tap(find.text('Hero'));
     expect(taps, 1);
