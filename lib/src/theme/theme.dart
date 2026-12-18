@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'colors.dart';
+
+import '../../designsystem.dart';
 
 ThemeData appTheme() => ThemeData(
       brightness: Brightness.light,
@@ -37,15 +38,15 @@ ThemeData appTheme() => ThemeData(
       textTheme: const TextTheme(
         //
         titleMedium: TextStyle(
-          fontSize: 16,
-          height: 22 / 16,
+          fontSize: 14,
+          height: 22 / 14,
           fontWeight: FontWeight.w400,
           color: AppColors.textPrimary,
         ),
 
         bodyMedium: TextStyle(
-          fontSize: 14,
-          height: 22 / 14,
+          fontSize: 11,
+          height: 22 / 11,
           fontWeight: FontWeight.w400,
           color: AppColors.textPrimary,
         ),
@@ -65,27 +66,27 @@ ThemeData appTheme() => ThemeData(
         labelStyle: TextStyle(color: AppColors.primary),
         floatingLabelStyle: TextStyle(color: AppColors.primary),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
+          borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
           borderSide: BorderSide(color: AppColors.bgPaper),
         ),
         disabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
+          borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
           borderSide: BorderSide(color: AppColors.bgPaper),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
+          borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
           borderSide: BorderSide(color: AppColors.bgPaper),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
+          borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
           borderSide: BorderSide(color: AppColors.bgPaper),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
+          borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
           borderSide: BorderSide(color: AppColors.red),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
+          borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
           borderSide: BorderSide(color: AppColors.red),
         ),
       ),
@@ -93,7 +94,7 @@ ThemeData appTheme() => ThemeData(
       /// dialog theme
       dialogTheme: DialogTheme(
         backgroundColor: AppColors.primary,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.panel)),
       ),
 
       dividerTheme: const DividerThemeData(

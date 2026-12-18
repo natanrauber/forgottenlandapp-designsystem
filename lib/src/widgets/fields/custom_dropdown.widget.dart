@@ -4,9 +4,7 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../../theme/colors.dart';
-import '../../theme/theme.dart';
-import '../../utils/dismiss_keyboard.dart';
+import '../../../designsystem.dart';
 
 class CustomDropdown<T> extends StatefulWidget {
   const CustomDropdown({
@@ -68,7 +66,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
                   containerBuilder: (_, Widget child) => Container(
                     decoration: BoxDecoration(
                       color: AppColors.bgDefault,
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(AppRadius.panel),
                     ),
                     child: child,
                   ),
@@ -91,8 +89,6 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
                     (widget.selectedItem ?? '').toString(),
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 14,
-                      height: 16 / 14,
                       color: !widget.enabled
                           ? AppColors.textSecondary.withValues(alpha: 0.5)
                           : widget.loading
@@ -114,7 +110,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
           color: AppColors.primary,
         ),
         floatingLabelStyle: TextStyle(
-          fontSize: 14,
+          fontSize: 12,
           height: 1,
           color: widget.enabled ? AppColors.primary : AppColors.textSecondary.withValues(alpha: 0.5),
         ),
@@ -148,11 +144,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
         height: 16,
         child: Text(
           (value ?? '').toString(),
-          style: const TextStyle(
-            fontSize: 14,
-            height: 16 / 14,
-            color: Colors.transparent,
-          ),
+          style: const TextStyle(color: Colors.transparent),
         ),
       );
 
@@ -166,7 +158,6 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
             child: Text(
               value.toString(),
               style: TextStyle(
-                fontSize: 14,
                 color: value == widget.selectedItem ? AppColors.primary : AppColors.textPrimary,
               ),
             ),

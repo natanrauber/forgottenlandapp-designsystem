@@ -74,7 +74,7 @@ class CustomTextField extends StatelessWidget {
   Color get _color => enabled && !loading ? AppColors.textPrimary : AppColors.textSecondary;
 
   TextStyle get _textStyle => TextStyle(
-        fontSize: 14,
+        fontSize: 11,
         height: 1,
         color: _color,
       );
@@ -82,9 +82,9 @@ class CustomTextField extends StatelessWidget {
   InputDecoration get _decoration => InputDecoration(
         filled: true,
         labelText: label,
-        labelStyle: const TextStyle(color: AppColors.textSecondary),
+        labelStyle: const TextStyle(color: AppColors.textSecondary, fontSize: 11, height: 1),
         floatingLabelStyle: const TextStyle(
-          fontSize: 14,
+          fontSize: 11,
           height: 1,
           color: AppColors.primary,
         ),

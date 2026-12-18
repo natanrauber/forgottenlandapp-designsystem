@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../theme/colors.dart';
-import '../../utils/dismiss_keyboard.dart';
+import '../../../designsystem.dart';
 
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
@@ -28,7 +27,7 @@ class PrimaryButton extends StatelessWidget {
             height: 50,
             decoration: BoxDecoration(
               color: color ?? AppColors.primary,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(AppRadius.panel),
             ),
             alignment: Alignment.center,
             child: isLoading

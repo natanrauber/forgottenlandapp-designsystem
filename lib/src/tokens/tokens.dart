@@ -12,10 +12,10 @@ class AppSpacing {
 
 class AppRadius {
   /// Cards / filter bars on master.
-  static const double card = 8;
+  static const double card = 14;
 
   /// Panels (menu, overview sidebar) on master.
-  static const double panel = 6;
+  static const double panel = 8;
 
   /// Menu rows / overview bodies on master.
   static const double row = 5;
@@ -24,11 +24,11 @@ class AppRadius {
 /// Master type scale (MartianMono via appTheme). Sizes only; the font
 /// family stays whatever appTheme sets.
 class AppTypography {
-  static const double caption = 11;
-  static const double small = 12;
-  static const double body = 13;
-  static const double bodyLarge = 14;
-  static const double title = 16;
+  static const double caption = 9;
+  static const double small = 10;
+  static const double body = 11;
+  static const double bodyLarge = 12;
+  static const double title = 14;
 }
 
 class AppBreakpoints {

@@ -9,8 +9,7 @@ import '../../tokens/tokens.dart';
 
 /// One option of an [AppSegmentedControl].
 class AppSegment<T> {
-  const AppSegment(
-      {required this.value, required this.label, this.semanticLabel});
+  const AppSegment({required this.value, required this.label, this.semanticLabel});
 
   final T value;
   final String label;
@@ -52,8 +51,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
   List<GlobalKey> _keys = <GlobalKey>[];
 
   bool get _interactive => widget.enabled && widget.onChanged != null;
-  int get _selectedIndex => widget.segments
-      .indexWhere((AppSegment<T> s) => s.value == widget.selected);
+  int get _selectedIndex => widget.segments.indexWhere((AppSegment<T> s) => s.value == widget.selected);
 
   @override
   void initState() {
@@ -69,8 +67,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
     if (oldWidget.selected != widget.selected) _scrollSelectedIntoView();
   }
 
-  void _syncKeys() => _keys =
-      List<GlobalKey>.generate(widget.segments.length, (_) => GlobalKey());
+  void _syncKeys() => _keys = List<GlobalKey>.generate(widget.segments.length, (_) => GlobalKey());
 
   void _scrollSelectedIntoView() {
     if (!widget.isScrollable) return;
@@ -78,15 +75,13 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
       if (!mounted || _selectedIndex < 0) return;
       final BuildContext? segment = _keys[_selectedIndex].currentContext;
       if (segment != null) {
-        Scrollable.ensureVisible(segment,
-            alignment: 0.5, duration: const Duration(milliseconds: 200));
+        Scrollable.ensureVisible(segment, alignment: 0.5, duration: const Duration(milliseconds: 200));
       }
     });
   }
 
   void _select(int index) {
-    if (!_interactive || widget.segments[index].value == widget.selected)
-      return;
+    if (!_interactive || widget.segments[index].value == widget.selected) return;
     if (widget.analyticsLabel != null) {
       DsAnalytics.componentSelect('segmented_control', widget.analyticsLabel!);
     }
@@ -97,9 +92,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
     if (!_interactive || event is KeyUpEvent) return KeyEventResult.ignored;
     final int current = _selectedIndex < 0 ? 0 : _selectedIndex;
     final int? next = switch (event.logicalKey) {
-      LogicalKeyboardKey.arrowRight ||
-      LogicalKeyboardKey.arrowDown =>
-        (current + 1) % widget.segments.length,
+      LogicalKeyboardKey.arrowRight || LogicalKeyboardKey.arrowDown => (current + 1) % widget.segments.length,
       LogicalKeyboardKey.arrowLeft ||
       LogicalKeyboardKey.arrowUp =>
         (current - 1 + widget.segments.length) % widget.segments.length,
@@ -118,16 +111,14 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
   // scroll when labels cannot fit at that equal width.
   Widget _row(double available) {
     final int count = widget.segments.length;
-    final double equal =
-        available.isFinite ? (available - 4 - _gap * (count - 1)) / count : 0;
+    final double equal = available.isFinite ? (available - 4 - _gap * (count - 1)) / count : 0;
     double width(int i) {
       // Measure with the inherited style (MartianMono) and text scaler,
       // bold for the selected state, or labels get trimmed.
       final TextPainter painter = TextPainter(
         text: TextSpan(
           text: widget.segments[i].label,
-          style: DefaultTextStyle.of(context).style.copyWith(
-              fontSize: AppTypography.body, fontWeight: FontWeight.w700),
+          style: DefaultTextStyle.of(context).style.copyWith(fontSize: AppTypography.body, fontWeight: FontWeight.w700),
         ),
         textDirection: Directionality.of(context),
         textScaler: MediaQuery.textScalerOf(context),
@@ -140,10 +131,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
       children: <Widget>[
         for (int i = 0; i < count; i++) ...<Widget>[
           if (i > 0) const SizedBox(width: _gap),
-          if (widget.isScrollable)
-            SizedBox(width: width(i), child: _segment(i))
-          else
-            Expanded(child: _segment(i)),
+          if (widget.isScrollable) SizedBox(width: width(i), child: _segment(i)) else Expanded(child: _segment(i)),
         ],
       ],
     );
@@ -156,7 +144,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
         color: AppColors.bgPaper,
-        borderRadius: BorderRadius.circular(AppRadius.card),
+        borderRadius: BorderRadius.circular(AppRadius.panel),
       ),
       child: LayoutBuilder(
         builder: (_, BoxConstraints constraints) => widget.isScrollable
@@ -174,8 +162,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
       child: Opacity(opacity: _interactive ? 1 : 0.5, child: track),
     );
     if (widget.semanticLabel == null) return control;
-    return Semantics(
-        container: true, label: widget.semanticLabel, child: control);
+    return Semantics(container: true, label: widget.semanticLabel, child: control);
   }
 
   Widget _segment(int index) {
@@ -194,20 +181,18 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
           color: Colors.transparent,
           child: InkWell(
             onTap: _interactive ? () => _select(index) : null,
-            borderRadius: BorderRadius.circular(AppRadius.row),
+            borderRadius: BorderRadius.circular(AppRadius.panel),
             hoverColor: AppColors.bgHover,
             splashColor: AppColors.bgHover,
             highlightColor: Colors.transparent,
-            mouseCursor:
-                _interactive ? SystemMouseCursors.click : MouseCursor.defer,
+            mouseCursor: _interactive ? SystemMouseCursors.click : MouseCursor.defer,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 100),
-              constraints: BoxConstraints(
-                  minHeight: 40, minWidth: widget.isScrollable ? 72 : 0),
+              constraints: BoxConstraints(minHeight: 40, minWidth: widget.isScrollable ? 72 : 0),
               padding: const EdgeInsets.symmetric(horizontal: 14),
               decoration: BoxDecoration(
                 color: selected ? AppColors.bgHover : Colors.transparent,
-                borderRadius: BorderRadius.circular(AppRadius.row),
+                borderRadius: BorderRadius.circular(AppRadius.panel - 1),
               ),
               alignment: Alignment.center,
               child: Text(
