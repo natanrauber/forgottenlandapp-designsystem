@@ -9,8 +9,8 @@ class WebImage extends StatelessWidget {
     this.width,
     this.borderRadius = BorderRadius.zero,
     this.borderThickness = 0,
-    this.borderColor = AppColors.bgDefault,
-    this.backgroundColor = AppColors.bgDefault,
+    this.borderColor,
+    this.backgroundColor,
   });
 
   final String? src;
@@ -19,8 +19,8 @@ class WebImage extends StatelessWidget {
   final double? width;
   final BorderRadiusGeometry borderRadius;
   final double borderThickness;
-  final Color borderColor;
-  final Color backgroundColor;
+  final Color? borderColor;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -28,15 +28,15 @@ class WebImage extends StatelessWidget {
         height: height,
         width: _width,
         decoration: BoxDecoration(
-          color: borderColor,
+          color: borderColor ?? context.colors.bgDefault,
           borderRadius: borderRadius,
         ),
         child: ClipRRect(
           borderRadius: borderRadius,
           child: src == null
-              ? _placeHolder()
+              ? _placeHolder(context)
               : ColoredBox(
-                  color: backgroundColor,
+                  color: backgroundColor ?? context.colors.bgDefault,
                   child: Image.network(
                     src!,
                     fit: fit,
@@ -51,9 +51,9 @@ class WebImage extends StatelessWidget {
     return null;
   }
 
-  Widget _placeHolder() => Center(
+  Widget _placeHolder(BuildContext context) => Center(
         child: Container(
-          color: AppColors.bgDefault,
+          color: context.colors.bgDefault,
         ),
       );
 }

@@ -15,7 +15,7 @@ class LoadingIndicator extends StatelessWidget {
         label: label,
         liveRegion: true,
         child: CircularProgressIndicator(
-          color: AppColors.textSecondary.withValues(alpha: 0.5),
+          color: context.colors.textSecondary.withValues(alpha: 0.5),
         ),
       );
 }
@@ -41,9 +41,9 @@ class EmptyState extends StatelessWidget {
             ],
             Text(
               message,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: AppTypography.small,
-                  color: AppColors.textSecondary),
+                  color: context.colors.textSecondary),
             ),
           ],
         ),
@@ -68,7 +68,7 @@ class SectionHeader extends StatelessWidget {
               Expanded(
                 child: SelectableText(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: AppTypography.body, height: 22 / 13),
                 ),
               ),

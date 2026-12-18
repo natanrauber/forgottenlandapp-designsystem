@@ -65,13 +65,13 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
                   itemBuilder: _popupItemBuilder,
                   containerBuilder: (_, Widget child) => Container(
                     decoration: BoxDecoration(
-                      color: AppColors.bgDefault,
+                      color: context.colors.bgDefault,
                       borderRadius: BorderRadius.circular(AppRadius.panel),
                     ),
                     child: child,
                   ),
-                  dialogProps: const DialogProps(
-                    backgroundColor: AppColors.bgDefault,
+                  dialogProps: DialogProps(
+                    backgroundColor: context.colors.bgDefault,
                   ),
                   searchFieldProps: _searchFieldProps,
                   emptyBuilder: _emptyBuilder,
@@ -90,10 +90,10 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: !widget.enabled
-                          ? AppColors.textSecondary.withValues(alpha: 0.5)
+                          ? context.colors.textSecondary.withValues(alpha: 0.5)
                           : widget.loading
-                              ? AppColors.textSecondary
-                              : AppColors.textPrimary,
+                              ? context.colors.textSecondary
+                              : context.colors.textPrimary,
                     ),
                   ),
                 ),
@@ -112,7 +112,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
         floatingLabelStyle: TextStyle(
           fontSize: 12,
           height: 1,
-          color: widget.enabled ? AppColors.primary : AppColors.textSecondary.withValues(alpha: 0.5),
+          color: widget.enabled ? AppColors.primary : context.colors.textSecondary.withValues(alpha: 0.5),
         ),
       );
 
@@ -126,17 +126,17 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
                 color: !widget.enabled
                     ? Colors.transparent
                     : widget.loading
-                        ? AppColors.textSecondary
+                        ? context.colors.textSecondary
                         : AppColors.primary,
               ),
       );
 
-  Widget _loading() => const SizedBox(
+  Widget _loading() => SizedBox(
         height: 14,
         width: 14,
         child: CircularProgressIndicator(
           strokeWidth: 2,
-          color: AppColors.textSecondary,
+          color: context.colors.textSecondary,
         ),
       );
 
@@ -158,7 +158,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
             child: Text(
               value.toString(),
               style: TextStyle(
-                color: value == widget.selectedItem ? AppColors.primary : AppColors.textPrimary,
+                color: value == widget.selectedItem ? AppColors.primary : context.colors.textPrimary,
               ),
             ),
           );
@@ -167,14 +167,14 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
         cursorColor: Colors.white,
         padding: const EdgeInsets.all(12),
         style: appTheme().textTheme.bodyMedium?.copyWith(
-              color: AppColors.textPrimary,
+              color: context.colors.textPrimary,
             ),
         decoration: InputDecoration(
           filled: true,
-          fillColor: AppColors.bgPaper,
+          fillColor: context.colors.bgPaper,
           hintText: 'Search',
           hintStyle: appTheme().textTheme.bodyMedium?.copyWith(
-                color: AppColors.textSecondary.withValues(alpha: 0.5),
+                color: context.colors.textSecondary.withValues(alpha: 0.5),
               ),
         ),
       );
@@ -185,7 +185,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
             child: Text(
               'No data found',
               style: appTheme().textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textSecondary.withValues(alpha: 0.5),
+                    color: context.colors.textSecondary.withValues(alpha: 0.5),
                   ),
             ),
           );
