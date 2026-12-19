@@ -111,12 +111,12 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
   InputDecoration get _dropdownSearchDecoration => InputDecoration(
         constraints: const BoxConstraints(minHeight: AppSize.control),
         filled: true,
-        fillColor: _hover && widget.enabled && !widget.loading ? context.colors.bgHover : context.colors.bgPaper,
+        fillColor: _hover && widget.enabled && !widget.loading ? context.colors.bgHover : context.colors.bgDefault,
         enabledBorder: OutlineInputBorder(
           borderRadius: const BorderRadius.all(Radius.circular(AppRadius.panel)),
           borderSide: BorderSide(
               color: context.colors.textSecondary
-                  .withValues(alpha: _hover && widget.enabled ? 0.7 : 0.35)),
+                  .withValues(alpha: _hover && widget.enabled ? 0.8 : 0.5)),
         ),
         labelText: widget.labelText,
         labelStyle: TextStyle(

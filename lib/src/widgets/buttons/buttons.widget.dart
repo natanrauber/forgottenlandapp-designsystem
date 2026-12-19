@@ -51,7 +51,7 @@ class PrimaryButton extends StatelessWidget {
       ));
 }
 
-class SecondaryButton extends StatelessWidget {
+class SecondaryButton extends StatefulWidget {
   const SecondaryButton({
     required this.text,
     required this.onTap,
@@ -61,24 +61,33 @@ class SecondaryButton extends StatelessWidget {
   final dynamic Function()? onTap;
 
   @override
+  State<SecondaryButton> createState() => _SecondaryButtonState();
+}
+
+class _SecondaryButtonState extends State<SecondaryButton> {
+  bool _hover = false;
+
+  @override
   Widget build(BuildContext context) => SelectionContainer.disabled(child: MouseRegion(
+        onEnter: (_) => setState(() => _hover = true),
+        onExit: (_) => setState(() => _hover = false),
         cursor: SystemMouseCursors.click,
         child: GestureDetector(
           onTap: () {
             dismissKeyboard(context);
-            onTap?.call();
+            widget.onTap?.call();
           },
           child: Container(
             height: AppSize.control,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: context.colors.bgPaper,
+              color: _hover ? context.colors.bgHover : context.colors.bgDefault,
               border: Border.all(
-                  color: context.colors.textSecondary.withValues(alpha: 0.35)),
+                  color: context.colors.textSecondary.withValues(alpha: _hover ? 0.8 : 0.5)),
               borderRadius: BorderRadius.circular(AppRadius.panel),
             ),
             child: Text(
-              text,
+              widget.text,
               style: TextStyle(
                 fontSize: AppTypography.title,
                 height: 1,

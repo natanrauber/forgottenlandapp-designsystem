@@ -6,7 +6,7 @@ import '../../designsystem.dart';
 OutlineInputBorder _inputBorder(AppThemeTokens colors) => OutlineInputBorder(
       borderRadius: const BorderRadius.all(Radius.circular(AppRadius.panel)),
       borderSide:
-          BorderSide(color: colors.textSecondary.withValues(alpha: 0.35)),
+          BorderSide(color: colors.textSecondary.withValues(alpha: 0.5)),
     );
 OutlineInputBorder _inputFocusedBorder(AppThemeTokens colors) =>
     OutlineInputBorder(
@@ -82,7 +82,7 @@ ThemeData appTheme([Brightness brightness = Brightness.dark]) {
         constraints: const BoxConstraints(minHeight: AppSize.control),
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: (AppSize.control - AppTypography.title) / 2 - 1),
-        fillColor: colors.bgPaper,
+        fillColor: colors.bgDefault,
         alignLabelWithHint: true,
         labelStyle: TextStyle(color: AppColors.primary),
         floatingLabelStyle: TextStyle(color: AppColors.primary),

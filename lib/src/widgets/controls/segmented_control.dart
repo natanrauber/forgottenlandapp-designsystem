@@ -143,9 +143,9 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.xxs),
       decoration: BoxDecoration(
-        color: context.colors.bgPaper,
+        color: context.colors.bgDefault,
         border: Border.all(
-            color: context.colors.textSecondary.withValues(alpha: 0.35)),
+            color: context.colors.textSecondary.withValues(alpha: 0.5)),
         borderRadius: BorderRadius.circular(AppRadius.panel),
       ),
       child: LayoutBuilder(
