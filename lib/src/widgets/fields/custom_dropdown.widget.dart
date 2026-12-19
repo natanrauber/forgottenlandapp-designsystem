@@ -84,7 +84,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
 
               IgnorePointer(
                 child: Padding(
-                  padding: const EdgeInsets.only(left: 12, top: 15, right: 32),
+                  padding: const EdgeInsets.only(left: AppSpacing.md, top: 15, right: AppSpacing.xxxl),
                   child: Text(
                     (widget.selectedItem ?? '').toString(),
                     overflow: TextOverflow.ellipsis,
@@ -110,7 +110,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
           color: AppColors.primary,
         ),
         floatingLabelStyle: TextStyle(
-          fontSize: 12,
+          fontSize: AppTypography.bodyLarge,
           height: 1,
           color: widget.enabled ? AppColors.primary : AppColors.textSecondary.withValues(alpha: 0.5),
         ),
@@ -134,10 +134,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
   Widget _loading() => const SizedBox(
         height: 14,
         width: 14,
-        child: CircularProgressIndicator(
-          strokeWidth: 2,
-          color: AppColors.textSecondary,
-        ),
+        child: LoadingIndicator(color: AppColors.textSecondary, strokeWidth: 2),
       );
 
   SizedBox _dropdownBuilder(BuildContext context, T? value) => SizedBox(
@@ -164,8 +161,8 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
           );
 
   TextFieldProps get _searchFieldProps => TextFieldProps(
-        cursorColor: Colors.white,
-        padding: const EdgeInsets.all(12),
+        cursorColor: AppColors.white,
+        padding: const EdgeInsets.all(AppSpacing.md),
         style: appTheme().textTheme.bodyMedium?.copyWith(
               color: AppColors.textPrimary,
             ),
@@ -181,7 +178,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
 
   Padding Function(BuildContext context, String? searchEntry) get _emptyBuilder =>
       (BuildContext context, String? searchEntry) => Padding(
-            padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 25),
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.legacy5, horizontal: 25),
             child: Text(
               'No data found',
               style: appTheme().textTheme.bodyMedium?.copyWith(

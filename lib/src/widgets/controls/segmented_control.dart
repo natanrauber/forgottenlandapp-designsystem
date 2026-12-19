@@ -141,7 +141,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
   Widget build(BuildContext context) {
     final Widget track = Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(2),
+      padding: const EdgeInsets.all(AppSpacing.xxs),
       decoration: BoxDecoration(
         color: AppColors.bgPaper,
         borderRadius: BorderRadius.circular(AppRadius.panel),

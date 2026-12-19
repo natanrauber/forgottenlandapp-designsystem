@@ -6,22 +6,12 @@ class AppColors {
   static const Color red = Color(0xFFDB4437);
   static const Color yellow = Color(0xFFF4B400);
   static const Color lightBlue = Color(0xFF5FF7F7);
+  static const Color orange = Color(0xFFFF9800);
+  static const Color white = Color(0xFFFFFFFF);
 
-  static const Color grey1 = Color(0XFFFAFAFA); // FAFAFA
-  static const Color grey2 = Color(0XFFD1D1D1); // D1D1D1
-  static const Color grey3 = Color(0XFF5F5F5F); // F5F5F5
 
   static const Color black = Color(0xFF000000);
-  static const Color black05 = Color(0x0C000000);
-  static const Color black10 = Color(0x19000000);
-  static const Color black20 = Color(0x33000000);
-  static const Color black30 = Color(0x4C000000);
-  static const Color black40 = Color(0x66000000);
-  static const Color black50 = Color(0x7F000000);
-  static const Color black60 = Color(0x99000000);
-  static const Color black70 = Color(0xB2000000);
-  static const Color black80 = Color(0xCC000000);
-  static const Color black90 = Color(0xE5000000);
+  static const Color black87 = Color(0xDD000000);
 
   static const Color primary = Color(0xFFFFD54F);
 

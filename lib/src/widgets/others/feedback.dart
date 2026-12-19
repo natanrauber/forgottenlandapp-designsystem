@@ -6,16 +6,19 @@ import '../../tokens/tokens.dart';
 /// Spinner in the master overview style (secondary grey, half alpha),
 /// with a semantics label so assistive tech announces loading.
 class LoadingIndicator extends StatelessWidget {
-  const LoadingIndicator({super.key, this.label = 'Loading'});
+  const LoadingIndicator({super.key, this.label = 'Loading', this.color, this.strokeWidth});
 
   final String label;
+  final Color? color;
+  final double? strokeWidth;
 
   @override
   Widget build(BuildContext context) => Semantics(
         label: label,
         liveRegion: true,
         child: CircularProgressIndicator(
-          color: AppColors.textSecondary.withValues(alpha: 0.5),
+          color: color ?? AppColors.textSecondary.withValues(alpha: 0.5),
+          strokeWidth: strokeWidth ?? 4,
         ),
       );
 }
@@ -37,12 +40,12 @@ class EmptyState extends StatelessWidget {
           children: <Widget>[
             if (leading != null) ...<Widget>[
               leading!,
-              const SizedBox(width: AppSpacing.md)
+              const SizedBox(width: AppSpacing.legacy10)
             ],
             Text(
               message,
               style: const TextStyle(
-                  fontSize: AppTypography.small,
+                  fontSize: AppTypography.bodyLarge,
                   color: AppColors.textSecondary),
             ),
           ],
@@ -50,7 +53,7 @@ class EmptyState extends StatelessWidget {
       );
 }
 
-/// Section title in the master overview style (13px, 22px line).
+/// Section title in the master overview style (11px, 22px line).
 class SectionHeader extends StatelessWidget {
   const SectionHeader(this.title, {super.key, this.trailing});
 
@@ -62,14 +65,14 @@ class SectionHeader extends StatelessWidget {
         header: true,
         child: Container(
           height: 22,
-          padding: const EdgeInsets.only(left: 3),
+          padding: const EdgeInsets.only(left: AppSpacing.legacy3),
           child: Row(
             children: <Widget>[
               Expanded(
                 child: SelectableText(
                   title,
                   style: const TextStyle(
-                      fontSize: AppTypography.body, height: 22 / 13),
+                      fontSize: AppTypography.body, height: 22 / 11),
                 ),
               ),
               if (trailing != null) trailing!,
@@ -81,7 +84,7 @@ class SectionHeader extends StatelessWidget {
 
 /// Small live/online dot. Decorative; excluded from semantics.
 class LiveDot extends StatelessWidget {
-  const LiveDot({super.key, this.color = AppColors.green, this.size = 8});
+  const LiveDot({super.key, this.color = AppColors.green, this.size = 10});
 
   final Color color;
   final double size;

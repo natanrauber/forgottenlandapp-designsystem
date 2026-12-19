@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/colors.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -8,7 +9,7 @@ class SvgImage extends StatefulWidget {
     this.width,
     this.asset,
     this.icon,
-    this.iconColor = Colors.white,
+    this.iconColor = AppColors.white,
     this.backgroundColor = Colors.transparent,
     this.iconSize,
     this.radius = 0,

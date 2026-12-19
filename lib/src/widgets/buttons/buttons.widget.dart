@@ -34,15 +34,12 @@ class PrimaryButton extends StatelessWidget {
                 ? const SizedBox(
                     height: 20,
                     width: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 3,
-                      color: AppColors.bgDefault,
-                    ),
+                    child: LoadingIndicator(color: AppColors.bgDefault, strokeWidth: 3),
                   )
                 : Text(
                     text,
                     style: const TextStyle(
-                      fontSize: 14,
+                      fontSize: AppTypography.title,
                       height: 1,
                       fontWeight: FontWeight.w700,
                       color: AppColors.bgDefault,
@@ -65,7 +62,7 @@ class SecondaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         alignment: Alignment.center,
-        padding: const EdgeInsets.only(top: 20, bottom: 34),
+        padding: const EdgeInsets.only(top: AppSpacing.xl, bottom: 34),
         child: GestureDetector(
           onTap: () {
             dismissKeyboard(context);

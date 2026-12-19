@@ -3,6 +3,15 @@ import 'package:flutter/services.dart';
 
 import '../../designsystem.dart';
 
+const OutlineInputBorder _inputBorder = OutlineInputBorder(
+  borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
+  borderSide: BorderSide(color: AppColors.bgPaper),
+);
+const OutlineInputBorder _inputErrorBorder = OutlineInputBorder(
+  borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
+  borderSide: BorderSide(color: AppColors.red),
+);
+
 ThemeData appTheme() => ThemeData(
       brightness: Brightness.light,
 
@@ -16,10 +25,10 @@ ThemeData appTheme() => ThemeData(
         secondary: AppColors.yellow,
         surface: AppColors.bgDefault,
         error: AppColors.red,
-        onPrimary: Colors.white,
-        onSecondary: Colors.white,
-        onSurface: Colors.black,
-        onError: Colors.white,
+        onPrimary: AppColors.white,
+        onSecondary: AppColors.white,
+        onSurface: AppColors.black,
+        onError: AppColors.white,
         brightness: Brightness.light,
       ),
 
@@ -38,14 +47,14 @@ ThemeData appTheme() => ThemeData(
       textTheme: const TextTheme(
         //
         titleMedium: TextStyle(
-          fontSize: 14,
+          fontSize: AppTypography.title,
           height: 22 / 14,
           fontWeight: FontWeight.w400,
           color: AppColors.textPrimary,
         ),
 
         bodyMedium: TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.body,
           height: 22 / 11,
           fontWeight: FontWeight.w400,
           color: AppColors.textPrimary,
@@ -65,30 +74,12 @@ ThemeData appTheme() => ThemeData(
         alignLabelWithHint: true,
         labelStyle: TextStyle(color: AppColors.primary),
         floatingLabelStyle: TextStyle(color: AppColors.primary),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
-          borderSide: BorderSide(color: AppColors.bgPaper),
-        ),
-        disabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
-          borderSide: BorderSide(color: AppColors.bgPaper),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
-          borderSide: BorderSide(color: AppColors.bgPaper),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
-          borderSide: BorderSide(color: AppColors.bgPaper),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
-          borderSide: BorderSide(color: AppColors.red),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
-          borderSide: BorderSide(color: AppColors.red),
-        ),
+        border: _inputBorder,
+        disabledBorder: _inputBorder,
+        enabledBorder: _inputBorder,
+        focusedBorder: _inputBorder,
+        errorBorder: _inputErrorBorder,
+        focusedErrorBorder: _inputErrorBorder,
       ),
 
       /// dialog theme

@@ -1,5 +1,7 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
+import '../others/feedback.dart';
+import '../../tokens/tokens.dart';
 import 'package:flutter/services.dart';
 import '../../theme/colors.dart';
 
@@ -74,7 +76,7 @@ class CustomTextField extends StatelessWidget {
   Color get _color => enabled && !loading ? AppColors.textPrimary : AppColors.textSecondary;
 
   TextStyle get _textStyle => TextStyle(
-        fontSize: 11,
+        fontSize: AppTypography.body,
         height: 1,
         color: _color,
       );
@@ -82,9 +84,9 @@ class CustomTextField extends StatelessWidget {
   InputDecoration get _decoration => InputDecoration(
         filled: true,
         labelText: label,
-        labelStyle: const TextStyle(color: AppColors.textSecondary, fontSize: 11, height: 1),
+        labelStyle: const TextStyle(color: AppColors.textSecondary, fontSize: AppTypography.body, height: 1),
         floatingLabelStyle: const TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.body,
           height: 1,
           color: AppColors.primary,
         ),
@@ -93,15 +95,12 @@ class CustomTextField extends StatelessWidget {
       );
 
   Widget _loading() => Container(
-        margin: const EdgeInsets.only(right: 12),
+        margin: const EdgeInsets.only(right: AppSpacing.md),
         alignment: Alignment.centerRight,
         child: const SizedBox(
           height: 14,
           width: 14,
-          child: CircularProgressIndicator(
-            strokeWidth: 2,
-            color: AppColors.textSecondary,
-          ),
+          child: LoadingIndicator(color: AppColors.textSecondary, strokeWidth: 2),
         ),
       );
 }

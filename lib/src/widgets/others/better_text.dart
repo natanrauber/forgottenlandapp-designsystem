@@ -1,4 +1,5 @@
 import 'package:flutter/gestures.dart';
+import '../../tokens/tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
@@ -39,7 +40,7 @@ Map<String, Map<String, dynamic>> _tags = <String, Map<String, dynamic>>{
   },
   '<orange>': <String, dynamic>{
     'regex': '<orange>(.*?)<orange>',
-    'style': const TextStyle(color: Colors.orange, decorationColor: Colors.orange),
+    'style': const TextStyle(color: AppColors.orange, decorationColor: AppColors.orange),
   },
   '<red>': <String, dynamic>{
     'regex': '<red>(.*?)<red>',
@@ -47,11 +48,11 @@ Map<String, Map<String, dynamic>> _tags = <String, Map<String, dynamic>>{
   },
   '<white>': <String, dynamic>{
     'regex': '<white>(.*?)<white>',
-    'style': const TextStyle(color: Colors.white, decorationColor: Colors.white),
+    'style': const TextStyle(color: AppColors.white, decorationColor: AppColors.white),
   },
   '<small>': <String, dynamic>{
     'regex': '<small>(.*?)<small>',
-    'style': const TextStyle(fontSize: 12),
+    'style': const TextStyle(fontSize: AppTypography.bodyLarge),
   },
   '<u>': <String, dynamic>{
     'regex': '<u>(.*?)<u>',
