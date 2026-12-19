@@ -24,7 +24,7 @@ class PrimaryButton extends StatelessWidget {
             onTap?.call();
           },
           child: Container(
-            height: 48,
+            height: AppSize.control,
             decoration: BoxDecoration(
               color: color ?? AppColors.primary,
               borderRadius: BorderRadius.circular(AppRadius.panel),
@@ -62,7 +62,7 @@ class SecondaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         alignment: Alignment.center,
-        padding: const EdgeInsets.only(top: AppSpacing.xl, bottom: 34),
+        height: AppSize.control,
         child: GestureDetector(
           onTap: () {
             dismissKeyboard(context);

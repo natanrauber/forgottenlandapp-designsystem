@@ -188,7 +188,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
             mouseCursor: _interactive ? SystemMouseCursors.click : MouseCursor.defer,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 100),
-              constraints: BoxConstraints(minHeight: 44, minWidth: widget.isScrollable ? 72 : 0),
+              constraints: BoxConstraints(minHeight: AppSize.control - AppSpacing.xxs * 2, minWidth: widget.isScrollable ? 72 : 0),
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               decoration: BoxDecoration(
                 color: selected ? context.colors.bgHover : Colors.transparent,

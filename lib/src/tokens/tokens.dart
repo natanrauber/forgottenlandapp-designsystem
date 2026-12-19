@@ -34,7 +34,6 @@ class AppRadius {
 /// Master type scale (MartianMono via appTheme). Sizes only; the font
 /// family stays whatever appTheme sets.
 class AppTypography {
-  static const double caption = 9;
   static const double small = 10;
   static const double body = 11;
   static const double bodyLarge = 12;
@@ -51,11 +50,12 @@ class AppBreakpoints {
 }
 
 class AppIconSize {
-  static const double xs = 12;
-  static const double sm = 14;
   static const double md = 16;
   static const double lg = 18;
-  static const double xl = 20;
-  static const double xxl = 22;
-  static const double menu = 24;
+}
+
+/// Shared height for buttons, text fields, dropdowns and segmented
+/// controls, so they align when placed side by side.
+class AppSize {
+  static const double control = 48;
 }

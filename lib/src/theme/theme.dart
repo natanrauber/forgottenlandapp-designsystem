@@ -73,6 +73,9 @@ ThemeData appTheme([Brightness brightness = Brightness.dark]) {
 
       /// text input
       inputDecorationTheme: InputDecorationTheme(
+        constraints: const BoxConstraints(minHeight: AppSize.control),
+        isDense: true,
+        contentPadding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.sm),
         fillColor: colors.bgPaper,
         alignLabelWithHint: true,
         labelStyle: TextStyle(color: AppColors.primary),
