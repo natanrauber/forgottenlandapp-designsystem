@@ -507,6 +507,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
             context,
             'AppSegmentedControl',
             AppSegmentedControl<String>(
+              isScrollable: true,
               segments: const <AppSegment<String>>[
                 AppSegment<String>(value: 'All', label: 'All'),
                 AppSegment<String>(value: 'Normal', label: 'Normal'),
@@ -725,7 +726,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
       ('copy', CupertinoIcons.doc_on_doc),
       ('circle', Icons.circle_outlined),
     ];
-    return _grid(minWidth: 120, <Widget>[
+    return _grid(minWidth: 150, <Widget>[
       for (final (String, IconData) i in icons)
         Container(
           padding: const EdgeInsets.all(AppSpacing.lg),
@@ -738,6 +739,8 @@ class _PortfolioAppState extends State<PortfolioApp> {
             Icon(i.$2, size: AppIconSize.lg, color: AppColors.primary),
             const SizedBox(height: AppSpacing.sm),
             Text(i.$1,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     fontSize: AppTypography.small,
