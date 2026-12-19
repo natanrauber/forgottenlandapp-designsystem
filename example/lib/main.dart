@@ -395,8 +395,11 @@ class _PortfolioAppState extends State<PortfolioApp> {
                   padding: const EdgeInsets.symmetric(vertical: 3),
                   child: Row(children: <Widget>[
                     SizedBox(
-                        width: 36,
+                        width: 56,
                         child: Text(s.$1,
+                            maxLines: 1,
+                            softWrap: false,
+                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                                 fontSize: AppTypography.small,
                                 color: context.colors.textSecondary))),
@@ -513,6 +516,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
                 AppSegment<String>(value: 'Normal', label: 'Normal'),
                 AppSegment<String>(value: 'Bosses', label: 'Bosses'),
                 AppSegment<String>(value: 'Quest', label: 'Quest'),
+                AppSegment<String>(value: 'Inaccessible', label: 'Inaccessible'),
               ],
               selected: _segment,
               onChanged: (String? v) =>
