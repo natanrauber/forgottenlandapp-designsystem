@@ -264,7 +264,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
       );
 
   String _hex(Color color) =>
-      '#${color.toARGB32().toRadixString(16).padLeft(8, '0').substring(2).toUpperCase()}';
+      '#${color.value.toRadixString(16).padLeft(8, '0').substring(2).toUpperCase()}';
 
   Widget _swatch(BuildContext context, String name, Color color,
           [String? note]) =>
