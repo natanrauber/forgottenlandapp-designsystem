@@ -55,9 +55,9 @@ class CustomTextField extends StatelessWidget {
               enabled: enabled && !loading,
               controller: controller,
               obscureText: obscureText,
-              decoration: _decoration,
+              decoration: _decoration(context),
               keyboardType: keyboardType,
-              style: _textStyle,
+              style: _textStyle(context),
               inputFormatters: formatters,
               validator: validator,
               autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -69,38 +69,38 @@ class CustomTextField extends StatelessWidget {
 
           if (suffixIcon != null && !loading) suffixIcon!,
 
-          if (loading) _loading(),
+          if (loading) _loading(context),
         ],
       );
 
-  Color get _color => enabled && !loading ? AppColors.textPrimary : AppColors.textSecondary;
+  Color _color(BuildContext context) => enabled && !loading ? context.colors.textPrimary : context.colors.textSecondary;
 
-  TextStyle get _textStyle => TextStyle(
+  TextStyle _textStyle(BuildContext context) => TextStyle(
         fontSize: AppTypography.body,
         height: 1,
-        color: _color,
+        color: _color(context),
       );
 
-  InputDecoration get _decoration => InputDecoration(
+  InputDecoration _decoration(BuildContext context) => InputDecoration(
         filled: true,
         labelText: label,
-        labelStyle: const TextStyle(color: AppColors.textSecondary, fontSize: AppTypography.body, height: 1),
+        labelStyle: TextStyle(color: context.colors.textSecondary, fontSize: AppTypography.body, height: 1),
         floatingLabelStyle: const TextStyle(
           fontSize: AppTypography.body,
           height: 1,
           color: AppColors.primary,
         ),
         prefixText: prefixText,
-        prefixStyle: _textStyle,
+        prefixStyle: _textStyle(context),
       );
 
-  Widget _loading() => Container(
+  Widget _loading(BuildContext context) => Container(
         margin: const EdgeInsets.only(right: AppSpacing.md),
         alignment: Alignment.centerRight,
-        child: const SizedBox(
+        child: SizedBox(
           height: 14,
           width: 14,
-          child: LoadingIndicator(color: AppColors.textSecondary, strokeWidth: 2),
+          child: LoadingIndicator(color: context.colors.textSecondary, strokeWidth: 2),
         ),
       );
 }

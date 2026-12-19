@@ -3,36 +3,39 @@ import 'package:flutter/services.dart';
 
 import '../../designsystem.dart';
 
-const OutlineInputBorder _inputBorder = OutlineInputBorder(
-  borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
-  borderSide: BorderSide(color: AppColors.bgPaper),
-);
+OutlineInputBorder _inputBorder(AppThemeTokens colors) => OutlineInputBorder(
+      borderRadius: const BorderRadius.all(Radius.circular(AppRadius.panel)),
+      borderSide: BorderSide(color: colors.bgPaper),
+    );
 const OutlineInputBorder _inputErrorBorder = OutlineInputBorder(
   borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
   borderSide: BorderSide(color: AppColors.red),
 );
 
-ThemeData appTheme() => ThemeData(
-      brightness: Brightness.light,
-
+ThemeData appTheme([Brightness brightness = Brightness.dark]) {
+  final AppThemeTokens colors =
+      brightness == Brightness.light ? AppThemeTokens.light : AppThemeTokens.dark;
+  return ThemeData(
+      brightness: brightness,
+      extensions: <ThemeExtension<dynamic>>[colors],
       fontFamily: 'MartianMono',
 
       primaryColor: AppColors.primary,
       primaryColorLight: AppColors.primary,
 
-      colorScheme: const ColorScheme(
+      colorScheme: ColorScheme(
         primary: AppColors.primary,
         secondary: AppColors.yellow,
-        surface: AppColors.bgDefault,
+        surface: colors.bgDefault,
         error: AppColors.red,
         onPrimary: AppColors.white,
         onSecondary: AppColors.white,
-        onSurface: AppColors.black,
+        onSurface: colors.textPrimary,
         onError: AppColors.white,
-        brightness: Brightness.light,
+        brightness: brightness,
       ),
 
-      scaffoldBackgroundColor: AppColors.bgDefault,
+      scaffoldBackgroundColor: colors.bgDefault,
 
       iconTheme: const IconThemeData(color: AppColors.primary),
 
@@ -44,20 +47,20 @@ ThemeData appTheme() => ThemeData(
       ),
 
       /// text theme
-      textTheme: const TextTheme(
+      textTheme: TextTheme(
         //
         titleMedium: TextStyle(
           fontSize: AppTypography.title,
           height: 22 / 14,
           fontWeight: FontWeight.w400,
-          color: AppColors.textPrimary,
+          color: colors.textPrimary,
         ),
 
         bodyMedium: TextStyle(
           fontSize: AppTypography.body,
           height: 22 / 11,
           fontWeight: FontWeight.w400,
-          color: AppColors.textPrimary,
+          color: colors.textPrimary,
         ),
       ),
 
@@ -69,15 +72,15 @@ ThemeData appTheme() => ThemeData(
       ),
 
       /// text input
-      inputDecorationTheme: const InputDecorationTheme(
-        fillColor: AppColors.bgPaper,
+      inputDecorationTheme: InputDecorationTheme(
+        fillColor: colors.bgPaper,
         alignLabelWithHint: true,
         labelStyle: TextStyle(color: AppColors.primary),
         floatingLabelStyle: TextStyle(color: AppColors.primary),
-        border: _inputBorder,
-        disabledBorder: _inputBorder,
-        enabledBorder: _inputBorder,
-        focusedBorder: _inputBorder,
+        border: _inputBorder(colors),
+        disabledBorder: _inputBorder(colors),
+        enabledBorder: _inputBorder(colors),
+        focusedBorder: _inputBorder(colors),
         errorBorder: _inputErrorBorder,
         focusedErrorBorder: _inputErrorBorder,
       ),
@@ -88,8 +91,9 @@ ThemeData appTheme() => ThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.panel)),
       ),
 
-      dividerTheme: const DividerThemeData(
+      dividerTheme: DividerThemeData(
         thickness: 1,
-        color: AppColors.bgPaper,
+        color: colors.bgPaper,
       ),
     );
+}

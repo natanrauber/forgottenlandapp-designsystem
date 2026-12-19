@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import '../../theme/colors.dart';
 
-const LinearGradient _shimmerGradient = LinearGradient(
+LinearGradient _shimmerGradient(BuildContext context) => LinearGradient(
   colors: <Color>[
-    AppColors.bgPaper,
-    AppColors.bgDefault,
-    AppColors.bgPaper,
+    context.colors.bgPaper,
+    context.colors.bgDefault,
+    context.colors.bgPaper,
   ],
   stops: <double>[
     0.1,
@@ -48,10 +48,10 @@ class ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
   }
 
   LinearGradient get gradient => LinearGradient(
-        colors: _shimmerGradient.colors,
-        stops: _shimmerGradient.stops,
-        begin: _shimmerGradient.begin,
-        end: _shimmerGradient.end,
+        colors: _shimmerGradient(context).colors,
+        stops: _shimmerGradient(context).stops,
+        begin: _shimmerGradient(context).begin,
+        end: _shimmerGradient(context).end,
         transform: _SlidingGradientTransform(slidePercent: _shimmerController.value),
       );
 

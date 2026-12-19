@@ -143,7 +143,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.xxs),
       decoration: BoxDecoration(
-        color: AppColors.bgPaper,
+        color: context.colors.bgPaper,
         borderRadius: BorderRadius.circular(AppRadius.panel),
       ),
       child: LayoutBuilder(
@@ -182,8 +182,8 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
           child: InkWell(
             onTap: _interactive ? () => _select(index) : null,
             borderRadius: BorderRadius.circular(AppRadius.panel),
-            hoverColor: AppColors.bgHover,
-            splashColor: AppColors.bgHover,
+            hoverColor: context.colors.bgHover,
+            splashColor: context.colors.bgHover,
             highlightColor: Colors.transparent,
             mouseCursor: _interactive ? SystemMouseCursors.click : MouseCursor.defer,
             child: AnimatedContainer(
@@ -191,7 +191,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
               constraints: BoxConstraints(minHeight: 40, minWidth: widget.isScrollable ? 72 : 0),
               padding: const EdgeInsets.symmetric(horizontal: 14),
               decoration: BoxDecoration(
-                color: selected ? AppColors.bgHover : Colors.transparent,
+                color: selected ? context.colors.bgHover : Colors.transparent,
                 borderRadius: BorderRadius.circular(AppRadius.panel - 1),
               ),
               alignment: Alignment.center,
@@ -202,7 +202,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
                 style: TextStyle(
                   fontSize: AppTypography.body,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-                  color: selected ? AppColors.primary : AppColors.textSecondary,
+                  color: selected ? AppColors.primary : context.colors.textSecondary,
                 ),
               ),
             ),
