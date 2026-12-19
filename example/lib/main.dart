@@ -483,7 +483,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
             )),
       ]);
 
-  Widget _components(BuildContext context) => _grid(minWidth: 300, <Widget>[
+  Widget _components(BuildContext context) => _grid(minWidth: 340, <Widget>[
         _card(
             context,
             'PrimaryButton / SecondaryButton',

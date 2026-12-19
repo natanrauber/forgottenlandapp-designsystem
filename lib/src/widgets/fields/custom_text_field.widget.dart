@@ -46,7 +46,7 @@ class CustomTextField extends StatelessWidget {
   final bool loading;
 
   @override
-  Widget build(BuildContext context) => SelectionContainer.disabled(child: Stack(
+  Widget build(BuildContext context) => SelectionContainer.disabled(child: SizedBox(height: AppSize.control, child: Stack(
         alignment: Alignment.centerRight,
         children: <Widget>[
           //
@@ -71,7 +71,7 @@ class CustomTextField extends StatelessWidget {
 
           if (loading) _loading(context),
         ],
-      ));
+      )));
 
   Color _color(BuildContext context) => enabled && !loading ? context.colors.textPrimary : context.colors.textSecondary;
 

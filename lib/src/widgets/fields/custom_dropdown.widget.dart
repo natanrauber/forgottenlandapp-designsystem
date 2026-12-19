@@ -48,7 +48,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
         cursor: widget.enabled && !widget.loading ? SystemMouseCursors.click : MouseCursor.defer,
         child: GestureDetector(
           onTap: () => dismissKeyboard(context),
-          child: Stack(
+          child: SizedBox(height: AppSize.control, child: Stack(
             children: <Widget>[
               //
               DropdownSearch<T>(
@@ -104,7 +104,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
                 ),
               ),
             ],
-          ),
+          )),
         ),
       ));
 
