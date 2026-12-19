@@ -1,4 +1,7 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 
 /// Portfolio built from the actual design-system widgets and tokens —
@@ -35,7 +38,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
         title: 'Forgotten Land — Design System',
         theme: appTheme(_brightness),
         themeAnimationDuration: const Duration(milliseconds: 250),
-        home: Scaffold(
+        home: SelectionArea(child: Scaffold(
           appBar: AppBar(
             centerTitle: false,
             titleSpacing: AppSpacing.xl,
@@ -102,10 +105,12 @@ class _PortfolioAppState extends State<PortfolioApp> {
                           _components(context)),
                       _section(
                           context,
-                          'EventStyle',
-                          'Level up green · level down and death share the '
-                              'same red · provisional clock orange.',
-                          _events(context)),
+                          'PlayerEntryCard',
+                          'One base for events and highscores — only the '
+                              'leading (icon / rank) and accent colors differ.',
+                          _playerRows(context)),
+                      _section(context, 'Icons',
+                          'Every icon used in app + DS.', _icons(context)),
                       _footer(context),
                     ],
                   ),
@@ -114,38 +119,13 @@ class _PortfolioAppState extends State<PortfolioApp> {
             ),
           ),
         ),
+        ),
       );
 
-  /// Sun/moon switch in the app header style: dark track, primary
-  /// thumb, same in both themes.
-  Widget _themeSwitch() => Semantics(
-        button: true,
-        label: 'Toggle light/dark theme',
-        child: GestureDetector(
-          onTap: () => setState(
-              () => _brightness = _light ? Brightness.dark : Brightness.light),
-          child: Container(
-            width: 44,
-            height: 24,
-            decoration: BoxDecoration(
-              color: AppColors.bgDefault,
-              borderRadius: BorderRadius.circular(AppRadius.pill),
-            ),
-            child: AnimatedAlign(
-              duration: const Duration(milliseconds: 200),
-              alignment: _light ? Alignment.centerRight : Alignment.centerLeft,
-              child: Container(
-                width: 20,
-                height: 20,
-                margin: const EdgeInsets.all(AppSpacing.xxs),
-                decoration: const BoxDecoration(
-                    color: AppColors.primary, shape: BoxShape.circle),
-                child: Icon(_light ? Icons.wb_sunny : Icons.nightlight_round,
-                    size: 12, color: AppColors.black),
-              ),
-            ),
-          ),
-        ),
+  Widget _themeSwitch() => ThemeSwitch(
+        isLight: _light,
+        onChanged: (bool v) =>
+            setState(() => _brightness = v ? Brightness.light : Brightness.dark),
       );
 
   Widget _hero(BuildContext context) => Column(
@@ -185,7 +165,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
   Widget _section(
           BuildContext context, String title, String? sub, Widget child) =>
       Padding(
-        padding: const EdgeInsets.only(top: 40),
+        padding: const EdgeInsets.only(top: 56),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
@@ -199,7 +179,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
               const SizedBox(height: AppSpacing.xs),
               Text(sub, style: _sub(context)),
             ],
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.xl),
             child,
           ],
         ),
@@ -209,7 +189,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
       context.colors.textPrimary.withValues(alpha: 0.08);
 
   Widget _card(BuildContext context, String title, Widget child) => Container(
-        padding: const EdgeInsets.all(AppSpacing.lg),
+        padding: const EdgeInsets.all(AppSpacing.xl),
         decoration: BoxDecoration(
           color: context.colors.bgPaper,
           border: Border.all(color: _line(context)),
@@ -224,7 +204,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
                     height: 1.4,
                     fontWeight: FontWeight.w600,
                     color: context.colors.textPrimary)),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.md),
             child,
           ],
         ),
@@ -234,21 +214,21 @@ class _PortfolioAppState extends State<PortfolioApp> {
   /// equal-width columns, equal-height rows.
   Widget _grid(List<Widget> children, {double minWidth = 240}) => LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
-          final int columns = ((constraints.maxWidth + AppSpacing.md) /
-                  (minWidth + AppSpacing.md))
+          final int columns = ((constraints.maxWidth + AppSpacing.lg) /
+                  (minWidth + AppSpacing.lg))
               .floor()
               .clamp(1, children.length)
               .toInt();
           return Column(
             children: <Widget>[
               for (int i = 0; i < children.length; i += columns) ...<Widget>[
-                if (i > 0) const SizedBox(height: AppSpacing.md),
+                if (i > 0) const SizedBox(height: AppSpacing.lg),
                 IntrinsicHeight(
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
                       for (int j = 0; j < columns; j++) ...<Widget>[
-                        if (j > 0) const SizedBox(width: AppSpacing.md),
+                        if (j > 0) const SizedBox(width: AppSpacing.lg),
                         Expanded(
                             child: i + j < children.length
                                 ? children[i + j]
@@ -495,7 +475,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
             )),
       ]);
 
-  Widget _components(BuildContext context) => _grid(<Widget>[
+  Widget _components(BuildContext context) => _grid(minWidth: 300, <Widget>[
         _card(
             context,
             'PrimaryButton / SecondaryButton',
@@ -606,7 +586,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
   Widget _clickRow(BuildContext context, IconData icon, String label) =>
       ClickableContainer(
         onTap: () {},
-        height: 36,
+        height: 44,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
         alignment: Alignment.centerLeft,
         hoverColor: context.colors.bgHover,
@@ -625,74 +605,140 @@ class _PortfolioAppState extends State<PortfolioApp> {
         ]),
       );
 
-  Widget _events(BuildContext context) => Container(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        decoration: BoxDecoration(
-          color: context.colors.bgPaper,
-          border: Border.all(color: _line(context)),
-          borderRadius: BorderRadius.circular(AppRadius.panel),
-        ),
-        child: Column(
-          children: <Widget>[
-            _eventRow(context, 'advancement', '+1 level', 'Antica · Today',
-                provisional: true),
-            _eventRow(context, 'regression', '-1 level', 'Antica · Today',
-                provisional: true),
-            _eventRow(
-                context, 'death', 'Death', 'Died at Level 39 by minotaur.'),
-          ],
-        ),
-      );
+  Widget _playerRows(BuildContext context) => _grid(minWidth: 340, <Widget>[
+        _card(
+            context,
+            'Events',
+            Column(children: <Widget>[
+              _eventRow(context, 0, 'advancement', '+1 level', 'Antica · Today',
+                  provisional: true),
+              _eventRow(context, 1, 'regression', '-1 level', 'Antica · Today',
+                  provisional: true),
+              _eventRow(context, 2, 'death', 'Death',
+                  'Died at Level 39 by minotaur.'),
+            ])),
+        _card(
+            context,
+            'Highscores',
+            Column(children: <Widget>[
+              _highscoreRow(context, 0, '1', 'Experience <blue>1,234,567<blue>'),
+              _highscoreRow(context, 1, '2', 'Online time <yellow>3h20m<yellow>'),
+              _highscoreRow(context, 2, '3', 'Total points <green>+42<green>'),
+            ])),
+      ]);
 
-  Widget _eventRow(BuildContext context, String type, String value, String sub,
-      {bool provisional = false}) {
-    final EventStyle style = EventStyle.of(type);
-    return ClickableContainer(
-      onTap: () {},
-      padding: const EdgeInsets.all(AppSpacing.sm),
-      hoverColor: context.colors.bgHover,
-      decoration:
-          BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.row)),
-      child: Row(
+  Widget _rowText(BuildContext context, String title, String sub) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Icon(style.icon, size: AppIconSize.lg, color: style.color),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text('John Doe',
-                    style: TextStyle(
-                        fontSize: AppTypography.body,
-                        height: 1.4,
-                        fontWeight: FontWeight.w700,
-                        color: context.colors.textPrimary)),
-                Row(children: <Widget>[
-                  Flexible(
-                    child: Text(sub,
-                        style: TextStyle(
-                            fontSize: AppTypography.small,
-                            height: 1.6,
-                            color: context.colors.textSecondary)),
-                  ),
-                  if (provisional) ...<Widget>[
-                    const SizedBox(width: AppSpacing.xs),
-                    const Icon(Icons.schedule,
-                        size: 12, color: AppColors.orange),
-                  ],
-                ]),
-              ],
-            ),
-          ),
-          Text(value,
+          Text(title,
               style: TextStyle(
                   fontSize: AppTypography.body,
                   height: 1.4,
                   fontWeight: FontWeight.w700,
-                  color: style.color)),
+                  color: context.colors.textPrimary)),
+          BetterText(sub,
+              selectable: false,
+              style: TextStyle(
+                  fontSize: AppTypography.small,
+                  height: 1.6,
+                  color: context.colors.textSecondary)),
         ],
-      ),
+      );
+
+  Widget _eventRow(BuildContext context, int index, String type, String value,
+      String sub,
+      {bool provisional = false}) {
+    final EventStyle style = EventStyle.of(type);
+    return PlayerEntryCard(
+      index: index,
+      itemCount: 3,
+      onTap: () {},
+      leading: Icon(style.icon, size: AppIconSize.lg, color: style.color),
+      child: Row(children: <Widget>[
+        Expanded(
+            child: _rowText(context, 'John Doe',
+                provisional ? '$sub  ◷' : sub)),
+        Text(value,
+            style: TextStyle(
+                fontSize: AppTypography.body,
+                height: 1.4,
+                fontWeight: FontWeight.w700,
+                color: style.color)),
+      ]),
     );
+  }
+
+  Widget _highscoreRow(
+          BuildContext context, int index, String rank, String value) =>
+      PlayerEntryCard(
+        index: index,
+        itemCount: 3,
+        onTap: () {},
+        child: Row(children: <Widget>[
+          RankBadge(rank),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(child: _rowText(context, 'John Doe', '40 Antica')),
+          BetterText(value, selectable: false),
+        ]),
+      );
+
+  Widget _icons(BuildContext context) {
+    final List<(String, IconData)> icons = <(String, IconData)>[
+      ('home', CupertinoIcons.home),
+      ('chart_bar', CupertinoIcons.chart_bar_alt_fill),
+      ('chartLine', FontAwesomeIcons.chartLine),
+      ('trophy', FontAwesomeIcons.trophy),
+      ('solidClock', FontAwesomeIcons.solidClock),
+      ('bell', CupertinoIcons.bell_fill),
+      ('check', CupertinoIcons.check_mark_circled_solid),
+      ('person', CupertinoIcons.person_fill),
+      ('money', CupertinoIcons.money_dollar_circle_fill),
+      ('book', FontAwesomeIcons.book),
+      ('doc', CupertinoIcons.doc_text_fill),
+      ('paw', FontAwesomeIcons.paw),
+      ('shield', CupertinoIcons.shield_lefthalf_fill),
+      ('search', CupertinoIcons.search),
+      ('share', CupertinoIcons.share),
+      ('chevron_down', CupertinoIcons.chevron_down),
+      ('chevron_up', CupertinoIcons.chevron_up),
+      ('chevron_right', CupertinoIcons.chevron_right),
+      ('eye', CupertinoIcons.eye_fill),
+      ('link', CupertinoIcons.link),
+      ('photo', CupertinoIcons.photo_on_rectangle),
+      ('arrow_up_right', CupertinoIcons.arrow_up_right_square),
+      ('sun', CupertinoIcons.sun_max_fill),
+      ('moon', CupertinoIcons.moon_fill),
+      ('trending_up', Icons.trending_up),
+      ('trending_down', Icons.trending_down),
+      ('skull', MdiIcons.skull),
+      ('schedule', Icons.schedule),
+      ('refresh', Icons.refresh),
+      ('info', Icons.info_outline),
+      ('copy', Icons.copy),
+      ('person_outline', Icons.person),
+      ('circle', Icons.circle_outlined),
+    ];
+    return _grid(minWidth: 120, <Widget>[
+      for (final (String, IconData) i in icons)
+        Container(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          decoration: BoxDecoration(
+            color: context.colors.bgPaper,
+            border: Border.all(color: _line(context)),
+            borderRadius: BorderRadius.circular(AppRadius.card),
+          ),
+          child: Column(children: <Widget>[
+            Icon(i.$2, size: AppIconSize.lg, color: AppColors.primary),
+            const SizedBox(height: AppSpacing.sm),
+            Text(i.$1,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    fontSize: AppTypography.small,
+                    height: 1.4,
+                    color: context.colors.textSecondary)),
+          ]),
+        ),
+    ]);
   }
 
   Widget _footer(BuildContext context) => Container(
