@@ -1,8 +1,7 @@
-/// Centralized design tokens at the exact values the pre-migration
-/// (master) UI already used. This branch is the no-redesign release
-/// line: tokens name existing values, they do not change them.
-/// Spacing/icon scales match the redesign branch naming so the two
-/// lines converge; legacy literals stay named until surfaces migrate.
+/// Centralized design tokens. Values reviewed for proportion:
+/// 4pt spacing grid (legacy aliases normalized onto it), concentric
+/// radius (card 12 / panel 8 / row 6 = panel - 2 track padding),
+/// even 2pt icon scale, type scale 9-20.
 class AppSpacing {
   static const double xxs = 2;
   static const double xs = 4;
@@ -13,21 +12,21 @@ class AppSpacing {
   static const double xxl = 24;
   static const double xxxl = 32;
 
-  static const double legacy3 = 3;
-  static const double legacy5 = 5;
-  static const double legacy6 = 6;
-  static const double legacy10 = 10;
+  static const double legacy3 = 4;
+  static const double legacy5 = 6;
+  static const double legacy6 = 8;
+  static const double legacy10 = 12;
 }
 
 class AppRadius {
   /// Cards / filter bars on master.
-  static const double card = 14;
+  static const double card = 12;
 
   /// Panels (menu, overview sidebar) on master.
   static const double panel = 8;
 
   /// Menu rows / overview bodies on master.
-  static const double row = 5;
+  static const double row = 6;
 
   static const double pill = 100;
 }
@@ -41,7 +40,7 @@ class AppTypography {
   static const double bodyLarge = 12;
   static const double subtitle = 13;
   static const double title = 14;
-  static const double heading = 18;
+  static const double heading = 20;
 }
 
 class AppBreakpoints {
@@ -52,11 +51,11 @@ class AppBreakpoints {
 }
 
 class AppIconSize {
-  static const double xs = 13;
-  static const double sm = 15;
+  static const double xs = 12;
+  static const double sm = 14;
   static const double md = 16;
   static const double lg = 18;
   static const double xl = 20;
   static const double xxl = 22;
-  static const double menu = 26;
+  static const double menu = 24;
 }

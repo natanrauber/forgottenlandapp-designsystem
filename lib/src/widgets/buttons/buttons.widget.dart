@@ -24,7 +24,7 @@ class PrimaryButton extends StatelessWidget {
             onTap?.call();
           },
           child: Container(
-            height: 50,
+            height: 48,
             decoration: BoxDecoration(
               color: color ?? AppColors.primary,
               borderRadius: BorderRadius.circular(AppRadius.panel),
