@@ -1,0 +1,21 @@
+name: forgottenlandapp_designsystem_example
+description: Forgotten Land design system portfolio, built from the actual DS widgets.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: 3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.0
+  forgottenlandapp_designsystem:
+    path: ../
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: MartianMono
+      fonts:
+        - asset: assets/fonts/MartianMono.ttf

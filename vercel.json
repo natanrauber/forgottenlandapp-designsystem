@@ -1,0 +1,5 @@
+{
+  "installCommand": "bash tool/vercel.sh install",
+  "buildCommand": "bash tool/vercel.sh build",
+  "outputDirectory": "example/build/web"
+}
