@@ -5,7 +5,13 @@ import '../../designsystem.dart';
 
 OutlineInputBorder _inputBorder(AppThemeTokens colors) => OutlineInputBorder(
       borderRadius: const BorderRadius.all(Radius.circular(AppRadius.panel)),
-      borderSide: BorderSide(color: colors.bgPaper),
+      borderSide:
+          BorderSide(color: colors.textSecondary.withValues(alpha: 0.35)),
+    );
+OutlineInputBorder _inputFocusedBorder(AppThemeTokens colors) =>
+    OutlineInputBorder(
+      borderRadius: const BorderRadius.all(Radius.circular(AppRadius.panel)),
+      borderSide: const BorderSide(color: AppColors.primary),
     );
 const OutlineInputBorder _inputErrorBorder = OutlineInputBorder(
   borderRadius: BorderRadius.all(Radius.circular(AppRadius.panel)),
@@ -37,7 +43,7 @@ ThemeData appTheme([Brightness brightness = Brightness.dark]) {
 
       scaffoldBackgroundColor: colors.bgDefault,
 
-      iconTheme: const IconThemeData(color: AppColors.primary),
+      iconTheme: const IconThemeData(color: AppColors.primary, size: AppIconSize.xxl),
 
       appBarTheme: const AppBarTheme(
         centerTitle: true,
@@ -83,7 +89,7 @@ ThemeData appTheme([Brightness brightness = Brightness.dark]) {
         border: _inputBorder(colors),
         disabledBorder: _inputBorder(colors),
         enabledBorder: _inputBorder(colors),
-        focusedBorder: _inputBorder(colors),
+        focusedBorder: _inputFocusedBorder(colors),
         errorBorder: _inputErrorBorder,
         focusedErrorBorder: _inputErrorBorder,
       ),

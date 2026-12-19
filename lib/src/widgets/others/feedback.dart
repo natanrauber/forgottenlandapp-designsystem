@@ -40,7 +40,7 @@ class EmptyState extends StatelessWidget {
           children: <Widget>[
             if (leading != null) ...<Widget>[
               leading!,
-              const SizedBox(width: AppSpacing.legacy10)
+              const SizedBox(width: AppSpacing.md)
             ],
             Text(
               message,
@@ -65,7 +65,7 @@ class SectionHeader extends StatelessWidget {
         header: true,
         child: Container(
           height: 22,
-          padding: const EdgeInsets.only(left: AppSpacing.legacy3),
+          padding: const EdgeInsets.only(left: AppSpacing.xs),
           child: Row(
             children: <Widget>[
               Expanded(

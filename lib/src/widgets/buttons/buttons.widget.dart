@@ -27,6 +27,7 @@ class PrimaryButton extends StatelessWidget {
             height: AppSize.control,
             decoration: BoxDecoration(
               color: color ?? AppColors.primary,
+              border: Border.all(color: color ?? AppColors.primary),
               borderRadius: BorderRadius.circular(AppRadius.panel),
             ),
             alignment: Alignment.center,
@@ -60,19 +61,30 @@ class SecondaryButton extends StatelessWidget {
   final dynamic Function()? onTap;
 
   @override
-  Widget build(BuildContext context) => Container(
-        alignment: Alignment.center,
-        height: AppSize.control,
+  Widget build(BuildContext context) => MouseRegion(
+        cursor: SystemMouseCursors.click,
         child: GestureDetector(
           onTap: () {
             dismissKeyboard(context);
             onTap?.call();
           },
-          child: SelectableText(
-            text,
-            style: const TextStyle(
-              height: 1,
-              fontWeight: FontWeight.w700,
+          child: Container(
+            height: AppSize.control,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: context.colors.bgPaper,
+              border: Border.all(
+                  color: context.colors.textSecondary.withValues(alpha: 0.35)),
+              borderRadius: BorderRadius.circular(AppRadius.panel),
+            ),
+            child: Text(
+              text,
+              style: TextStyle(
+                fontSize: AppTypography.title,
+                height: 1,
+                fontWeight: FontWeight.w700,
+                color: context.colors.textPrimary,
+              ),
             ),
           ),
         ),

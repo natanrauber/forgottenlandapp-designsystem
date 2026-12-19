@@ -1,7 +1,7 @@
-/// Centralized design tokens. Values reviewed for proportion:
-/// 4pt spacing grid (legacy aliases normalized onto it), concentric
-/// radius (card 12 / panel 8 / row 6 = panel - 2 track padding),
-/// even 2pt icon scale, type scale 9-20.
+/// Centralized design tokens, only values used by the app:
+/// 4pt spacing grid (+ compact 6), concentric radius
+/// (card 12 / panel 8 / row 6 = panel - 2 track padding),
+/// even 2pt icon scale, type scale 10-20.
 class AppSpacing {
   static const double xxs = 2;
   static const double xs = 4;
@@ -12,10 +12,8 @@ class AppSpacing {
   static const double xxl = 24;
   static const double xxxl = 32;
 
-  static const double legacy3 = 4;
-  static const double legacy5 = 6;
-  static const double legacy6 = 8;
-  static const double legacy10 = 12;
+  /// Between xs and sm; dense rows/gaps.
+  static const double compact = 6;
 }
 
 class AppRadius {
@@ -49,9 +47,19 @@ class AppBreakpoints {
   static const double wide = 1280;
 }
 
+/// Even 2pt scale. Inline icons xs-xl, header/default xxl,
+/// menu/feature are the home feature-icon bases (resizeBy adjusts
+/// optical weight per glyph), empty is reload/empty-state art.
 class AppIconSize {
+  static const double xs = 12;
+  static const double sm = 14;
   static const double md = 16;
   static const double lg = 18;
+  static const double xl = 20;
+  static const double xxl = 24;
+  static const double menu = 22;
+  static const double feature = 30;
+  static const double empty = 40;
 }
 
 /// Shared height for buttons, text fields, dropdowns and segmented

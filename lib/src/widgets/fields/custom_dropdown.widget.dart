@@ -89,6 +89,8 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
                     (widget.selectedItem ?? '').toString(),
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
+                      fontSize: AppTypography.title,
+                      height: 1,
                       color: !widget.enabled
                           ? context.colors.textSecondary.withValues(alpha: 0.5)
                           : widget.loading
@@ -106,11 +108,13 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
   InputDecoration get _dropdownSearchDecoration => InputDecoration(
         filled: true,
         labelText: widget.labelText,
-        labelStyle: const TextStyle(
-          color: AppColors.primary,
+        labelStyle: TextStyle(
+          fontSize: AppTypography.title,
+          height: 1,
+          color: context.colors.textSecondary,
         ),
         floatingLabelStyle: TextStyle(
-          fontSize: AppTypography.bodyLarge,
+          fontSize: AppTypography.small,
           height: 1,
           color: widget.enabled ? AppColors.primary : context.colors.textSecondary.withValues(alpha: 0.5),
         ),
@@ -122,7 +126,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
             ? _loading()
             : Icon(
                 CupertinoIcons.chevron_down,
-                size: 17,
+                size: AppIconSize.lg,
                 color: !widget.enabled
                     ? Colors.transparent
                     : widget.loading
@@ -155,6 +159,8 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
             child: Text(
               value.toString(),
               style: TextStyle(
+                fontSize: AppTypography.title,
+                height: 1,
                 color: value == widget.selectedItem ? AppColors.primary : context.colors.textPrimary,
               ),
             ),
@@ -178,7 +184,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
 
   Padding Function(BuildContext context, String? searchEntry) get _emptyBuilder =>
       (BuildContext context, String? searchEntry) => Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.legacy5, horizontal: 25),
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.compact, horizontal: 25),
             child: Text(
               'No data found',
               style: appTheme().textTheme.bodyMedium?.copyWith(

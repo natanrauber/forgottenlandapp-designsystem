@@ -328,7 +328,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
             ])
               Container(
                 padding:
-                    const EdgeInsets.symmetric(vertical: AppSpacing.legacy5),
+                    const EdgeInsets.symmetric(vertical: AppSpacing.compact),
                 decoration: BoxDecoration(
                     border: Border(bottom: BorderSide(color: _line(context)))),
                 child: Row(
@@ -389,6 +389,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
                 ('xl', AppSpacing.xl),
                 ('xxl', AppSpacing.xxl),
                 ('xxxl', AppSpacing.xxxl),
+                ('compact', AppSpacing.compact),
               ])
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 3),
@@ -450,15 +451,22 @@ class _PortfolioAppState extends State<PortfolioApp> {
         _card(
             context,
             'AppIconSize · AppSize',
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.end,
               children: <Widget>[
                 for (final (String, double) i in <(String, double)>[
+                  ('xs', AppIconSize.xs),
+                  ('sm', AppIconSize.sm),
                   ('md', AppIconSize.md),
                   ('lg', AppIconSize.lg),
+                  ('xl', AppIconSize.xl),
+                  ('xxl', AppIconSize.xxl),
+                  ('menu', AppIconSize.menu),
+                  ('feature', AppIconSize.feature),
+                  ('empty', AppIconSize.empty),
                 ]) ...<Widget>[
                   Column(children: <Widget>[
-                    Icon(Icons.star, size: i.$2, color: AppColors.primary),
+                    Icon(CupertinoIcons.star_fill, size: i.$2, color: AppColors.primary),
                     const SizedBox(height: AppSpacing.xs),
                     Text('${i.$1} ${i.$2.toInt()}',
                         style: TextStyle(
@@ -565,14 +573,14 @@ class _PortfolioAppState extends State<PortfolioApp> {
               padding: EdgeInsets.symmetric(vertical: AppSpacing.xxl),
               child: EmptyState(
                   message: 'No results found',
-                  leading: Icon(Icons.search, size: 26)),
+                  leading: Icon(CupertinoIcons.search, size: AppIconSize.xxl)),
             )),
         _card(
             context,
             'ClickableContainer',
             Column(children: <Widget>[
-              _clickRow(context, Icons.star, 'Highscores'),
-              _clickRow(context, Icons.schedule, 'Events'),
+              _clickRow(context, CupertinoIcons.star_fill, 'Highscores'),
+              _clickRow(context, CupertinoIcons.clock, 'Events'),
             ])),
         _card(
             context,
@@ -686,14 +694,14 @@ class _PortfolioAppState extends State<PortfolioApp> {
     final List<(String, IconData)> icons = <(String, IconData)>[
       ('home', CupertinoIcons.home),
       ('chart_bar', CupertinoIcons.chart_bar_alt_fill),
-      ('chartLine', FontAwesomeIcons.chartLine),
+      ('chart_bar_square', CupertinoIcons.chart_bar_square_fill),
       ('trophy', FontAwesomeIcons.trophy),
-      ('solidClock', FontAwesomeIcons.solidClock),
+      ('clock_fill', CupertinoIcons.clock_fill),
       ('bell', CupertinoIcons.bell_fill),
       ('check', CupertinoIcons.check_mark_circled_solid),
       ('person', CupertinoIcons.person_fill),
       ('money', CupertinoIcons.money_dollar_circle_fill),
-      ('book', FontAwesomeIcons.book),
+      ('book', CupertinoIcons.book_fill),
       ('doc', CupertinoIcons.doc_text_fill),
       ('paw', FontAwesomeIcons.paw),
       ('shield', CupertinoIcons.shield_lefthalf_fill),
@@ -711,11 +719,10 @@ class _PortfolioAppState extends State<PortfolioApp> {
       ('trending_up', Icons.trending_up),
       ('trending_down', Icons.trending_down),
       ('skull', MdiIcons.skull),
-      ('schedule', Icons.schedule),
-      ('refresh', Icons.refresh),
-      ('info', Icons.info_outline),
-      ('copy', Icons.copy),
-      ('person_outline', Icons.person),
+      ('clock', CupertinoIcons.clock),
+      ('refresh', CupertinoIcons.refresh),
+      ('info', CupertinoIcons.info_circle),
+      ('copy', CupertinoIcons.doc_on_doc),
       ('circle', Icons.circle_outlined),
     ];
     return _grid(minWidth: 120, <Widget>[

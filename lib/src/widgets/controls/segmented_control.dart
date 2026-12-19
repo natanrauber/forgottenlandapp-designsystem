@@ -118,7 +118,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
       final TextPainter painter = TextPainter(
         text: TextSpan(
           text: widget.segments[i].label,
-          style: DefaultTextStyle.of(context).style.copyWith(fontSize: AppTypography.body, fontWeight: FontWeight.w700),
+          style: DefaultTextStyle.of(context).style.copyWith(fontSize: AppTypography.title, fontWeight: FontWeight.w700),
         ),
         textDirection: Directionality.of(context),
         textScaler: MediaQuery.textScalerOf(context),
@@ -144,6 +144,8 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
       padding: const EdgeInsets.all(AppSpacing.xxs),
       decoration: BoxDecoration(
         color: context.colors.bgPaper,
+        border: Border.all(
+            color: context.colors.textSecondary.withValues(alpha: 0.35)),
         borderRadius: BorderRadius.circular(AppRadius.panel),
       ),
       child: LayoutBuilder(
@@ -188,7 +190,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
             mouseCursor: _interactive ? SystemMouseCursors.click : MouseCursor.defer,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 100),
-              constraints: BoxConstraints(minHeight: AppSize.control - AppSpacing.xxs * 2, minWidth: widget.isScrollable ? 72 : 0),
+              constraints: BoxConstraints(minHeight: AppSize.control - AppSpacing.xxs * 2 - 2, minWidth: widget.isScrollable ? 72 : 0),
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               decoration: BoxDecoration(
                 color: selected ? context.colors.bgHover : Colors.transparent,
@@ -200,7 +202,8 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: AppTypography.body,
+                  fontSize: AppTypography.title,
+                  height: 1,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
                   color: selected ? AppColors.primary : context.colors.textSecondary,
                 ),
