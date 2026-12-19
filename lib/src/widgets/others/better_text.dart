@@ -100,22 +100,18 @@ class BetterText extends StatelessWidget {
   final String? hyperlink;
 
   @override
-  Widget build(BuildContext context) => selectable
-      ? SelectableText.rich(
-          _buildTextSpan(),
-          textAlign: textAlign,
-          textDirection: textDirection,
-          maxLines: maxLines,
-          style: style,
-          scrollPhysics: const NeverScrollableScrollPhysics(),
-        )
-      : Text.rich(
-          _buildTextSpan(),
-          textAlign: textAlign,
-          textDirection: textDirection,
-          maxLines: maxLines,
-          style: style,
-        );
+  // Normal Text: the app-level SelectionArea makes it selectable
+  // without breaking hover on surrounding buttons/controls.
+  Widget build(BuildContext context) {
+    final Widget text = Text.rich(
+      _buildTextSpan(),
+      textAlign: textAlign,
+      textDirection: textDirection,
+      maxLines: maxLines,
+      style: style,
+    );
+    return selectable ? text : SelectionContainer.disabled(child: text);
+  }
 
   TextSpan _buildTextSpan() {
     Pattern pattern;

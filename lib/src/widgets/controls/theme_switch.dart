@@ -13,7 +13,7 @@ class ThemeSwitch extends StatelessWidget {
   final ValueChanged<bool> onChanged;
 
   @override
-  Widget build(BuildContext context) => Semantics(
+  Widget build(BuildContext context) => SelectionContainer.disabled(child: Semantics(
         button: true,
         label: 'Toggle light/dark theme',
         child: SizedBox(
@@ -49,5 +49,5 @@ class ThemeSwitch extends StatelessWidget {
             ),
           ),
         ),
-      );
+      ));
 }

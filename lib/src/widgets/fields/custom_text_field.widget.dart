@@ -46,7 +46,7 @@ class CustomTextField extends StatelessWidget {
   final bool loading;
 
   @override
-  Widget build(BuildContext context) => Stack(
+  Widget build(BuildContext context) => SelectionContainer.disabled(child: Stack(
         alignment: Alignment.centerRight,
         children: <Widget>[
           //
@@ -71,7 +71,7 @@ class CustomTextField extends StatelessWidget {
 
           if (loading) _loading(context),
         ],
-      );
+      ));
 
   Color _color(BuildContext context) => enabled && !loading ? context.colors.textPrimary : context.colors.textSecondary;
 
@@ -82,6 +82,7 @@ class CustomTextField extends StatelessWidget {
       );
 
   InputDecoration _decoration(BuildContext context) => InputDecoration(
+        constraints: const BoxConstraints(minHeight: AppSize.control),
         filled: true,
         labelText: label,
         labelStyle: TextStyle(color: context.colors.textSecondary, fontSize: AppTypography.title, height: 1),

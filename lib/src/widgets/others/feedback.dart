@@ -69,7 +69,7 @@ class SectionHeader extends StatelessWidget {
           child: Row(
             children: <Widget>[
               Expanded(
-                child: SelectableText(
+                child: Text(
                   title,
                   style: const TextStyle(
                       fontSize: AppTypography.body, height: 22 / 11),

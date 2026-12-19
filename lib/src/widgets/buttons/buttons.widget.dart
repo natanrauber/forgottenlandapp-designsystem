@@ -16,7 +16,7 @@ class PrimaryButton extends StatelessWidget {
   final Color? color;
 
   @override
-  Widget build(BuildContext context) => MouseRegion(
+  Widget build(BuildContext context) => SelectionContainer.disabled(child: MouseRegion(
         cursor: SystemMouseCursors.click,
         child: GestureDetector(
           onTap: () {
@@ -48,7 +48,7 @@ class PrimaryButton extends StatelessWidget {
                   ),
           ),
         ),
-      );
+      ));
 }
 
 class SecondaryButton extends StatelessWidget {
@@ -61,7 +61,7 @@ class SecondaryButton extends StatelessWidget {
   final dynamic Function()? onTap;
 
   @override
-  Widget build(BuildContext context) => MouseRegion(
+  Widget build(BuildContext context) => SelectionContainer.disabled(child: MouseRegion(
         cursor: SystemMouseCursors.click,
         child: GestureDetector(
           onTap: () {
@@ -88,5 +88,5 @@ class SecondaryButton extends StatelessWidget {
             ),
           ),
         ),
-      );
+      ));
 }

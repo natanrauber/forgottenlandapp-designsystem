@@ -38,7 +38,7 @@ class _ClickableContainerState extends State<ClickableContainer> {
   bool _hover = false;
 
   @override
-  Widget build(BuildContext context) => MouseRegion(
+  Widget build(BuildContext context) => SelectionContainer.disabled(child: MouseRegion(
         cursor: widget.enabled ? SystemMouseCursors.click : MouseCursor.defer,
         child: InkWell(
           onTap: widget.enabled ? widget.onTap : null,
@@ -57,5 +57,5 @@ class _ClickableContainerState extends State<ClickableContainer> {
             child: widget.child,
           ),
         ),
-      );
+      ));
 }

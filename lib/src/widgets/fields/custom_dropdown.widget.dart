@@ -39,9 +39,12 @@ class CustomDropdown<T> extends StatefulWidget {
 
 class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
   final FocusNode focusNode = FocusNode();
+  bool _hover = false;
 
   @override
-  Widget build(BuildContext context) => MouseRegion(
+  Widget build(BuildContext context) => SelectionContainer.disabled(child: MouseRegion(
+        onEnter: (_) => setState(() => _hover = true),
+        onExit: (_) => setState(() => _hover = false),
         cursor: widget.enabled && !widget.loading ? SystemMouseCursors.click : MouseCursor.defer,
         child: GestureDetector(
           onTap: () => dismissKeyboard(context),
@@ -103,10 +106,18 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
             ],
           ),
         ),
-      );
+      ));
 
   InputDecoration get _dropdownSearchDecoration => InputDecoration(
+        constraints: const BoxConstraints(minHeight: AppSize.control),
         filled: true,
+        fillColor: _hover && widget.enabled && !widget.loading ? context.colors.bgHover : context.colors.bgPaper,
+        enabledBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(AppRadius.panel)),
+          borderSide: BorderSide(
+              color: context.colors.textSecondary
+                  .withValues(alpha: _hover && widget.enabled ? 0.7 : 0.35)),
+        ),
         labelText: widget.labelText,
         labelStyle: TextStyle(
           fontSize: AppTypography.title,

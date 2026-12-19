@@ -81,7 +81,7 @@ ThemeData appTheme([Brightness brightness = Brightness.dark]) {
       inputDecorationTheme: InputDecorationTheme(
         constraints: const BoxConstraints(minHeight: AppSize.control),
         isDense: true,
-        contentPadding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.sm),
+        contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: (AppSize.control - AppTypography.title) / 2 - 1),
         fillColor: colors.bgPaper,
         alignLabelWithHint: true,
         labelStyle: TextStyle(color: AppColors.primary),

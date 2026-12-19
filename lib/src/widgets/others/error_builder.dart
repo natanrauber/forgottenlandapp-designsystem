@@ -23,7 +23,7 @@ class ErrorBuilder extends StatelessWidget {
               ),
             ),
             if (onTapReload != null)
-              MouseRegion(
+              SelectionContainer.disabled(child: MouseRegion(
                 cursor: SystemMouseCursors.click,
                 child: GestureDetector(
                   onTap: onTapReload,
@@ -36,7 +36,7 @@ class ErrorBuilder extends StatelessWidget {
                     ),
                   ),
                 ),
-              ),
+              )),
           ],
         ),
       );

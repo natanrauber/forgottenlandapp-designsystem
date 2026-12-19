@@ -158,11 +158,11 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
             : _row(constraints.maxWidth),
       ),
     );
-    final Widget control = Focus(
+    final Widget control = SelectionContainer.disabled(child: Focus(
       canRequestFocus: false,
       onKeyEvent: _handleKey,
       child: Opacity(opacity: _interactive ? 1 : 0.5, child: track),
-    );
+    ));
     if (widget.semanticLabel == null) return control;
     return Semantics(container: true, label: widget.semanticLabel, child: control);
   }
