@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../theme/colors.dart';
+import '../../tokens/tokens.dart';
 
 /// Light/dark switch shared by app header and DS portfolio: dark
 /// track, primary thumb, sun in light / moon in dark, same style in
@@ -43,6 +44,7 @@ class ThemeSwitch extends StatelessWidget {
                   s.contains(WidgetState.selected)
                       ? CupertinoIcons.sun_max_fill
                       : CupertinoIcons.moon_fill,
+                  size: AppIconSize.xxl,
                   color: AppColors.bgDefault,
                 ),
               ),

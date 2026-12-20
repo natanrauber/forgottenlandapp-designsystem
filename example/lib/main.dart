@@ -699,7 +699,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
 
   Widget _icons(BuildContext context) {
     final List<(String, IconData)> icons = <(String, IconData)>[
-      ('home', CupertinoIcons.home),
+      ('house_fill', CupertinoIcons.house_fill),
       ('chart_bar', CupertinoIcons.chart_bar_alt_fill),
       ('chart_bar_square', CupertinoIcons.chart_bar_square_fill),
       ('trophy', FontAwesomeIcons.trophy),
@@ -710,7 +710,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
       ('money', CupertinoIcons.money_dollar_circle_fill),
       ('book', CupertinoIcons.book_fill),
       ('doc', CupertinoIcons.doc_text_fill),
-      ('paw', FontAwesomeIcons.paw),
+      ('paw_solid', CupertinoIcons.paw_solid),
       ('shield', CupertinoIcons.shield_lefthalf_fill),
       ('search', CupertinoIcons.search),
       ('share', CupertinoIcons.share),
@@ -723,14 +723,14 @@ class _PortfolioAppState extends State<PortfolioApp> {
       ('arrow_up_right', CupertinoIcons.arrow_up_right_square),
       ('sun', CupertinoIcons.sun_max_fill),
       ('moon', CupertinoIcons.moon_fill),
-      ('trending_up', Icons.trending_up),
-      ('trending_down', Icons.trending_down),
+      ('arrow_up_right', CupertinoIcons.arrow_up_right),
+      ('arrow_down_right', CupertinoIcons.arrow_down_right),
       ('skull', MdiIcons.skull),
       ('clock', CupertinoIcons.clock),
       ('refresh', CupertinoIcons.refresh),
       ('info', CupertinoIcons.info_circle),
       ('copy', CupertinoIcons.doc_on_doc),
-      ('circle', Icons.circle_outlined),
+      ('circle', CupertinoIcons.circle),
     ];
     return _grid(minWidth: 150, <Widget>[
       for (final (String, IconData) i in icons)

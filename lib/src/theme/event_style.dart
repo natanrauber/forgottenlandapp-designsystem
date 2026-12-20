@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
@@ -15,13 +16,13 @@ class EventStyle {
   static EventStyle of(String? type) {
     switch (type) {
       case 'advancement':
-        return const EventStyle(AppColors.green, Icons.trending_up);
+        return const EventStyle(AppColors.green, CupertinoIcons.arrow_up_right);
       case 'regression':
-        return const EventStyle(AppColors.red, Icons.trending_down);
+        return const EventStyle(AppColors.red, CupertinoIcons.arrow_down_right);
       case 'death':
         return EventStyle(AppColors.red, MdiIcons.skull);
       default:
-        return const EventStyle(AppColors.textSecondary, Icons.circle_outlined);
+        return const EventStyle(AppColors.textSecondary, CupertinoIcons.circle);
     }
   }
 }
