@@ -25,6 +25,7 @@ class PrimaryButton extends StatelessWidget {
           },
           child: Container(
             height: AppSize.control,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             decoration: BoxDecoration(
               color: color ?? AppColors.primary,
               border: Border.all(color: color ?? AppColors.primary),
@@ -79,6 +80,7 @@ class _SecondaryButtonState extends State<SecondaryButton> {
           },
           child: Container(
             height: AppSize.control,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: _hover ? context.colors.bgHover : context.colors.bgDefault,
