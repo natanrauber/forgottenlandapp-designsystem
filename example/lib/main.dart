@@ -397,12 +397,14 @@ class _PortfolioAppState extends State<PortfolioApp> {
                     SizedBox(
                         width: 56,
                         child: Text(s.$1,
+                            textAlign: TextAlign.right,
                             maxLines: 1,
                             softWrap: false,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                                 fontSize: AppTypography.small,
                                 color: context.colors.textSecondary))),
+                    const SizedBox(width: AppSpacing.md),
                     Container(
                         width: s.$2 * 3,
                         height: AppSpacing.sm,
