@@ -49,6 +49,50 @@ class AppSegmentedControl<T> extends StatefulWidget {
 
 class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
   List<GlobalKey> _keys = <GlobalKey>[];
+  final ScrollController _scroll = ScrollController();
+  bool _fadeLeft = false;
+  bool _fadeRight = false;
+
+  void _updateFade() {
+    if (!_scroll.hasClients) return;
+    final ScrollPosition pos = _scroll.position;
+    final bool left = pos.pixels > 1;
+    final bool right = pos.pixels < pos.maxScrollExtent - 1;
+    if (left != _fadeLeft || right != _fadeRight) {
+      setState(() {
+        _fadeLeft = left;
+        _fadeRight = right;
+      });
+    }
+  }
+
+  Widget _fade(bool left) => Positioned(
+        left: left ? 0 : null,
+        right: left ? null : 0,
+        top: 0,
+        bottom: 0,
+        width: AppSpacing.xl,
+        child: IgnorePointer(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: left ? Alignment.centerLeft : Alignment.centerRight,
+                end: left ? Alignment.centerRight : Alignment.centerLeft,
+                colors: <Color>[
+                  context.colors.bgDefault,
+                  context.colors.bgDefault.withValues(alpha: 0),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   bool get _interactive => widget.enabled && widget.onChanged != null;
   int get _selectedIndex => widget.segments.indexWhere((AppSegment<T> s) => s.value == widget.selected);
@@ -58,6 +102,7 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
     super.initState();
     _syncKeys();
     _scrollSelectedIntoView();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _updateFade());
   }
 
   @override
@@ -151,10 +196,21 @@ class _AppSegmentedControlState<T> extends State<AppSegmentedControl<T>> {
       ),
       child: LayoutBuilder(
         builder: (_, BoxConstraints constraints) => widget.isScrollable
-            ? SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                physics: const BouncingScrollPhysics(),
-                child: _row(constraints.maxWidth),
+            ? NotificationListener<ScrollNotification>(
+                onNotification: (_) {
+                  _updateFade();
+                  return false;
+                },
+                child: Stack(children: <Widget>[
+                  SingleChildScrollView(
+                    controller: _scroll,
+                    scrollDirection: Axis.horizontal,
+                    physics: const BouncingScrollPhysics(),
+                    child: _row(constraints.maxWidth),
+                  ),
+                  if (_fadeLeft) _fade(true),
+                  if (_fadeRight) _fade(false),
+                ]),
               )
             : _row(constraints.maxWidth),
       ),
