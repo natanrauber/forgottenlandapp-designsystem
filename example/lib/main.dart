@@ -720,7 +720,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
       ('eye', CupertinoIcons.eye_fill),
       ('link', CupertinoIcons.link),
       ('photo', CupertinoIcons.photo_on_rectangle),
-      ('arrow_up_right', CupertinoIcons.arrow_up_right_square),
+      ('arrow_up_right_square', CupertinoIcons.arrow_up_right_square),
       ('sun', CupertinoIcons.sun_max_fill),
       ('moon', CupertinoIcons.moon_fill),
       ('arrow_up_right', CupertinoIcons.arrow_up_right),

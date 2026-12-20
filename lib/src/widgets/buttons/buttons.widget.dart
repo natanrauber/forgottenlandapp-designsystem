@@ -40,6 +40,8 @@ class PrimaryButton extends StatelessWidget {
                   )
                 : Text(
                     text,
+                    maxLines: 1,
+                    softWrap: false,
                     style: const TextStyle(
                       fontSize: AppTypography.title,
                       height: 1,
@@ -90,6 +92,8 @@ class _SecondaryButtonState extends State<SecondaryButton> {
             ),
             child: Text(
               widget.text,
+              maxLines: 1,
+              softWrap: false,
               style: TextStyle(
                 fontSize: AppTypography.title,
                 height: 1,
