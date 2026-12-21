@@ -7,5 +7,6 @@ export './images/web_image.dart';
 export './others/better_text.dart';
 export './others/clickable_container.dart';
 export './others/error_builder.dart';
+export './others/event_calendar_card.dart';
 export './others/shimmer_loading.dart';
 export './others/feedback.dart';
