@@ -90,9 +90,20 @@ class EventCalendarCard extends StatelessWidget {
           vertical: 8,
           horizontal: AppSpacing.lg,
         ),
-        color: index.isOdd
-            ? AppColors.bgPaper
-            : AppColors.bgPaper.withValues(alpha: 0.5),
+        decoration: BoxDecoration(
+          color: index.isOdd ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
+          borderRadius: index == 0
+              ? const BorderRadius.only(
+                  topLeft: Radius.circular(AppRadius.panel - 1),
+                  topRight: Radius.circular(AppRadius.panel - 1),
+                )
+              : index == entries.length - 1
+                  ? const BorderRadius.only(
+                      bottomLeft: Radius.circular(AppRadius.panel - 1),
+                      bottomRight: Radius.circular(AppRadius.panel - 1),
+                    )
+                  : null,
+        ),
         child: Row(
           children: <Widget>[
             SizedBox(
