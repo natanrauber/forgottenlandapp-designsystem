@@ -1,5 +1,20 @@
 import 'package:flutter/material.dart';
-import '../../theme/tokens.dart';
+import '../../theme/colors.dart';
+
+const LinearGradient _shimmerGradient = LinearGradient(
+  colors: <Color>[
+    AppColors.bgPaper,
+    AppColors.bgDefault,
+    AppColors.bgPaper,
+  ],
+  stops: <double>[
+    0.1,
+    0.3,
+    0.4,
+  ],
+  begin: Alignment(-1.5, -0.2),
+  end: Alignment(1.5, 0.2),
+);
 
 class Shimmer extends StatefulWidget {
   const Shimmer({
@@ -22,19 +37,8 @@ class ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
   void initState() {
     super.initState();
 
-    _shimmerController = AnimationController.unbounded(vsync: this);
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // Reduced motion: static placeholder, no sweeping gradient.
-    if (AppMotion.reducedMotion(context)) {
-      _shimmerController.stop();
-    } else if (!_shimmerController.isAnimating) {
-      _shimmerController.repeat(
-          min: -0.5, max: 1.5, period: const Duration(milliseconds: 1000));
-    }
+    _shimmerController = AnimationController.unbounded(vsync: this)
+      ..repeat(min: -0.5, max: 1.5, period: const Duration(milliseconds: 1000));
   }
 
   @override
@@ -43,17 +47,13 @@ class ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
     super.dispose();
   }
 
-  LinearGradient get gradient {
-    final AppThemeTokens colors = context.colors;
-    return LinearGradient(
-      colors: <Color>[colors.bgPaper, colors.bgDefault, colors.bgPaper],
-      stops: const <double>[0.1, 0.3, 0.4],
-      begin: const Alignment(-1.5, -0.2),
-      end: const Alignment(1.5, 0.2),
-      transform:
-          _SlidingGradientTransform(slidePercent: _shimmerController.value),
-    );
-  }
+  LinearGradient get gradient => LinearGradient(
+        colors: _shimmerGradient.colors,
+        stops: _shimmerGradient.stops,
+        begin: _shimmerGradient.begin,
+        end: _shimmerGradient.end,
+        transform: _SlidingGradientTransform(slidePercent: _shimmerController.value),
+      );
 
   bool get isSized => (context.findRenderObject()! as RenderBox).hasSize;
 

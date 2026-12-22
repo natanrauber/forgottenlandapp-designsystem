@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../theme/tokens.dart';
+import '../../theme/colors.dart';
 
 class WebImage extends StatelessWidget {
   const WebImage(
@@ -9,9 +9,8 @@ class WebImage extends StatelessWidget {
     this.width,
     this.borderRadius = BorderRadius.zero,
     this.borderThickness = 0,
-    this.borderColor,
-    this.backgroundColor,
-    this.semanticLabel,
+    this.borderColor = AppColors.bgDefault,
+    this.backgroundColor = AppColors.bgDefault,
   });
 
   final String? src;
@@ -20,41 +19,31 @@ class WebImage extends StatelessWidget {
   final double? width;
   final BorderRadiusGeometry borderRadius;
   final double borderThickness;
-  /// Null = themed bgDefault token.
-  final Color? borderColor;
-  final Color? backgroundColor;
-
-  /// Alt text for meaningful images (creature/NPC sprites);
-  /// null = decorative, excluded from semantics.
-  final String? semanticLabel;
+  final Color borderColor;
+  final Color backgroundColor;
 
   @override
-  Widget build(BuildContext context) {
-    final Widget image = Container(
+  Widget build(BuildContext context) => Container(
         padding: EdgeInsets.all(borderThickness),
         height: height,
         width: _width,
         decoration: BoxDecoration(
-          color: borderColor ?? context.colors.bgDefault,
+          color: borderColor,
           borderRadius: borderRadius,
         ),
         child: ClipRRect(
           borderRadius: borderRadius,
           child: src == null
-              ? _placeHolder(context)
+              ? _placeHolder()
               : ColoredBox(
-                  color: backgroundColor ?? context.colors.bgDefault,
+                  color: backgroundColor,
                   child: Image.network(
                     src!,
                     fit: fit,
-                    semanticLabel: semanticLabel,
-                    excludeFromSemantics: semanticLabel == null,
                   ),
                 ),
         ),
       );
-    return image;
-  }
 
   double? get _width {
     if (width != null) return width;
@@ -62,9 +51,9 @@ class WebImage extends StatelessWidget {
     return null;
   }
 
-  Widget _placeHolder(BuildContext context) => Center(
+  Widget _placeHolder() => Center(
         child: Container(
-          color: context.colors.bgDefault,
+          color: AppColors.bgDefault,
         ),
       );
 }
