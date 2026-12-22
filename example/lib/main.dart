@@ -109,6 +109,13 @@ class _PortfolioAppState extends State<PortfolioApp> {
                           'One base for events and highscores — only the '
                               'leading (icon / rank) and accent colors differ.',
                           _playerRows(context)),
+                      _section(
+                          context,
+                          'EventCalendarCard',
+                          'Titled panel of two-line event rows. The DS '
+                              'renders strings only; dates and status stay '
+                              'in the client.',
+                          _eventCalendar(context)),
                       _section(context, 'Icons',
                           'Every icon used in app + DS.', _icons(context)),
                       _footer(context),
@@ -642,6 +649,30 @@ class _PortfolioAppState extends State<PortfolioApp> {
             ])),
       ]);
 
+  Widget _eventCalendar(BuildContext context) =>
+      const EventCalendarCard(
+        title: 'Events calendar',
+        spacing: 0,
+        entries: <EventCalendarEntry>[
+          EventCalendarEntry(
+            name: 'Winterlight Solstice',
+            detail: 'Then 1 week of 2x respawn & regen',
+            range: 'Dec 22 - Jan 10',
+            status: 'Tomorrow',
+            icon: CupertinoIcons.snow,
+            color: AppColors.lightBlue,
+          ),
+          EventCalendarEntry(
+            name: 'Double XP & Skill',
+            detail: 'Offline training also doubled',
+            range: 'Dec 23-28',
+            status: 'In 2 days',
+            icon: CupertinoIcons.bolt_fill,
+            color: AppColors.yellow,
+          ),
+        ],
+      );
+
   Widget _rowText(BuildContext context, String title, String sub) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -702,6 +733,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
       ('house_fill', CupertinoIcons.house_fill),
       ('chart_bar', CupertinoIcons.chart_bar_alt_fill),
       ('bolt_fill', CupertinoIcons.bolt_fill),
+      ('snow', CupertinoIcons.snow),
       ('trophy', FontAwesomeIcons.trophy),
       ('clock_fill', CupertinoIcons.clock_fill),
       ('bell', CupertinoIcons.bell_fill),

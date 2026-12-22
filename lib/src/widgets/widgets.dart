@@ -8,6 +8,7 @@ export './images/svg_image.dart';
 export './images/web_image.dart';
 export './others/better_text.dart';
 export './others/clickable_container.dart';
+export './others/event_calendar_card.dart';
 export './others/player_entry_card.dart';
 export './others/error_builder.dart';
 export './others/shimmer_loading.dart';
